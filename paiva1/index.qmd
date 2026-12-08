@@ -1,32 +1,68 @@
 # Päivä 1: aloita tästä {#paiva1}
 
 ::: {.tavoitteet}
--   Ajat koodia Positronissa konsolissa ja Quarto-dokumentissa.
--   Katsot, mitä aineistossa on: `glimpse()`, `summary()`, `count()`.
--   Rakennat kuvaajan osista: aineisto, `aes()` ja geometria.
--   Viimeistelet kuvan ja tallennat sen.
+-   Tutustutaan Positronin käyttöliittymään
+-   Käydään läpi keskeiset komennot aineiston yleissilmäilyyn
+-   Opetellaan luomaan kuvaajia ggplot2-paketin avulla
 :::
 
+## Näin opiskelet päivän 1
+
+Päivän 1 voi opiskella kahdella tavalla. Molemmat kattavat saman sisällön.
+
+-   **Videoiden kanssa:** katso kunkin luvun alussa oleva opetusvideo, kirjoita koodit samalla omaan `paiva1.qmd`-muistikirjaasi ja tarkista kirjasta koodit ja selitykset tarvittaessa. Osioiden alussa olevat videomerkinnät kertovat, mikä video ja mikä aikaväli vastaa kyseistä tekstiä. Kun olet katsonut kohdan, voit silmäillä vastaavan tekstin nopeasti.
+-   **Pelkän kirjan avulla:** etene luvusta 1 lukuun 6 järjestyksessä ja tee jokaisen luvun harjoitukset. Videoilla näytetyt asiat, ruutukaappaukset ja koodiesimerkit on kirjoitettu auki tekstiin, joten videoita ei ole välttämätöntä katsoa.
+
+Kirjassa on kahdenlaisia merkintöjä:
+
+::: {.video-merkinta}
+▶ Video: Päivä 1, Osa 2 · 05:40–17:05
+:::
+
+Tämä osio käydään läpi videolla kyseisessä kohdassa. Kun videot on julkaistu, merkintää napsauttamalla video aukeaa suoraan oikeasta kohdasta.
+
+::: {.video-merkinta .kirja-vain}
+📖 Vain oppikirjassa
+:::
+
+Tämä osio täydentää videoita. Sitä ei käsitellä videoilla.
+
+## Kurssin tavoite ja päivän ohjelma
+
+{{< kurssivideo paiva1-osa1 otsikko="Päivä 1, Osa 1: Kurssisivu, muistikirja ja kurssin tavoitteet" kohdat="00:00–11:56" alku="0" >}}
+
+Kurssin tavoite on, että viet oman tutkimusaineistosi R:llä alusta loppuun: **tuonti** (Excel, SPSS, CSV), **siistiminen** (rajaukset, uudet muuttujat, puuttuvat tiedot), **analysointi** (kuvaajat, tunnusluvut, testit, mallit) ja **raportointi** (taulukot ja kuvat julkaisuun). Hyvä analyysi on
+
+-   **aikatehokas:** sama koodi toimii myös uudella tai päivitetyllä aineistolla,
+-   **toistettava ja tarkistettava:** jokainen vaihe on kirjattu koodiin, jolloin ohjaaja, tilastotieteilijä tai vertaisarvioija voi lukea ja ajaa saman analyysin ilman, että potilasaineistoa tarvitsee lähettää,
+-   **julkaisukelpoinen:** taulukot ja kuvaajat ovat valmiita artikkeliin.
+
+Kurssilla opetellaan pieni osa R:stä, mutta se riittää useimpiin kliinisiin tutkimusasetelmiin ja on hyvä pohja uusien menetelmien opetteluun. Painopiste on valmiiden pakettien käytössä, ei tilastotieteen teoriassa. Kun olet epävarma menetelmän valinnasta, konsultoi biostatistikkoa.
+
+Päivän 1 ohjelma etenee neljässä vaiheessa: **työympäristö** (R, Positron, Quarto ja paketit), **aineisto** (NEWS-aineisto, muuttujatyypit ja mitä kuva paljastaa), **ggplot2** (hajontakuvasta viimeisteltyyn ja tallennettuun kuvaan) ja **kertaus**. Päivän tuotoksena sinulla on oma Quarto-muistikirja ja vähintään yksi viimeistelty, tallennettu kuvaaja. Komentoja ei tarvitse muistaa ulkoa: ne löytyvät tästä kirjasta.
+
 ## Lataa päivän muistikirja
+
+Aloita lataamalla päivän muistikirjapohja ennen ensimmäistä lukua:
 
 ::: {.lataus}
 [Lataa paiva1.qmd](../lataukset/paiva1.qmd){download="paiva1.qmd"}
 :::
 
-1.  Tallenna tiedosto kurssikansioosi, esimerkiksi `Documents/r-kurssi`.
-2.  Avaa kansio Positronissa: **File → Open Folder**.
-3.  Avaa `paiva1.qmd` ja kirjoita oma nimesi riville `author`.
-4.  Aja ensimmäinen koodisolu: **Run Cell**.
+1.  Tallenna tiedosto omaan kurssikansioosi, esimerkiksi `Documents/r-kurssi`. (Jos tiedosto meni ensin *Lataukset*-kansioon, siirrä se kurssikansioosi.)
+2.  Avaa kurssikansio Positronissa: **File → Open Folder**.
+3.  Napsauta vasemmasta **Explorer**-paneelista `paiva1.qmd` auki ja kirjoita oma nimesi riville `author:`.
+4.  Aja tiedoston alussa oleva valmistelusolu painamalla solun yläreunasta **Run Cell**.
 
-Tiedostossa on valmiina otsikko, asetukset ja aineiston valmistelu. Kaiken muun koodin kirjoitat itse. Et tarvitse GitHub-tunnusta tai terminaalia.
+Tiedostossa on valmiina otsikko, asetukset ja aineiston valmistelukoodi. Kaiken muun koodin kirjoitat itse harjoitellessasi. Et tarvitse GitHub-tunnusta tai terminaalia.
 
 ::: {.callout-note collapse="true" title="Selain näyttää tiedoston tekstinä eikä lataa sitä"}
-Napsauta linkkiä hiiren oikealla painikkeella ja valitse **Tallenna linkki nimellä**. Tarkista, että tiedoston pääte on `.qmd` eikä `.txt`.
+Napsauta latauslinkkiä hiiren oikealla painikkeella ja valitse **Tallenna linkki nimellä**. Tarkista, että tiedoston pääte on `.qmd` eikä `.txt`.
 :::
 
 ## Jos lataus ei onnistu {#valmistelu}
 
-Voit käyttää myös dokumenttia, jonka teit ennakkovideon aikana. Lisää siihen uusi R-solu, kopioi alla oleva koodi soluun kokonaisena ja aja solu. Kopiointipainike on lohkon oikeassa yläkulmassa.
+Voit käyttää myös tyhjää Quarto-dokumenttia, jonka teit [ennakkotehtävässä](../ennen-kurssia.qmd). Lisää dokumenttiin uusi R-solu, kopioi alla oleva koodi soluun kokonaisena ja aja solu (**Run Cell**). Kopiointipainike on koodilohkon oikeassa yläkulmassa.
 
 ``` r
 # Synteettisen opetusaineiston valmistelu. Muokkaukset opetetaan päivänä 2.
@@ -50,25 +86,36 @@ news <- NHSRdatasets::synthetic_news_data |>
          syst, dias, pulse, temp, avpu, died, outcome)
 ```
 
-Lohko lataa tidyverse-paketit ja antaa aineiston luokille selkokieliset nimet, esimerkiksi 0 ja 1 → Female ja Male. Sen jälkeen aineistossa `news` on 1 000 riviä ja 14 saraketta. Miten lohko toimii, käydään läpi päivänä 2.
+Lohko lataa `tidyverse`-paketit ja antaa aineiston luokille selkokieliset nimet (esimerkiksi `0` ja `1` → `Female` ja `Male`). Sen jälkeen Positronin **Variables**-paneeliin ilmestyy aineisto `news`, jossa on 1 000 riviä ja 14 saraketta. Valmistelukoodin funktioita (`mutate()`, `factor()`, `select()`) ei tarvitse vielä ymmärtää. Ne käydään läpi päivänä 2.
 
-## Luennon aikana
+## Päivän 1 luvut ja niitä vastaavat videot
 
-[Avaa päivän koodiesimerkit](koodiesimerkit.qmd). Demokoodi näkyy luennon järjestyksessä. Avaa tehtävän mallikoodi, kun olet kokeillut itse.
-
-## Opetuksen jälkeen
+Päivän 1 opetus on tallennettu **kolmeen videoon**: Osa 1 (työympäristö ja aineisto), Osa 2 (ggplot2-kuvaajat) ja jatkovideo Osa 3 (syventävät ggplot2-aiheet). Kirjassa jatkovideon aiheet on sijoitettu niihin lukuihin, joihin ne asiasisällöltään kuuluvat. Jokaisessa tällaisessa osiossa on oma videomerkintänsä, joten näet aina, mistä videosta ja mistä kohdasta asia löytyy.
 
 ::: {.content-visible when-meta="julkaistu.paiva1"}
-Opetuksessa käydyt koodit ja tulokset ovat yhtenä tiedostona:
+| Luku | Sisältö | Vastaava video ja aikakohdat |
+|----|----|----|
+| [Aloita tästä](index.qmd) | Kurssisivu, muistikirjan lataus, kurssin tavoitteet | **Osa 1** `00:00–11:56` |
+| 1. [Työympäristö](tyoymparisto.qmd) | Positronin käyttöliittymä, konsoli, muuttujat, vektorit, funktiot, ohjeet, Quarto, Visual Editor, Preview ja paketit | **Osa 1** `11:56–34:20` ja `45:48–1:02:37` |
+| 2. [Aineisto](aineisto.qmd) | Valmistelusolu, `news`-aineisto, `glimpse()`, `summary()`, `count()`, Data Explorer, muuttujatyypit, EDA ja `skimr` | **Osa 1** `34:20–45:48` ja `1:02:37–1:16:34` · **Osa 2** `00:00–05:40` · **Osa 3** `25:26–25:58` |
+| 3. [Ensimmäinen kuvaaja](ensimmainen-kuvaaja.qmd) | `ggplot2`-kielioppi, hajontakuva, värit, `alpha`, `geom_smooth()`, `aes()`-periytyminen ja zoomaus | **Osa 2** `05:40–28:40` · **Osa 3** `10:02–11:49` |
+| 4. [Jakaumat ja ryhmät](jakaumat-ja-ryhmat.qmd) | Histogrammi, tiheyskuvaaja, pylväskuviot, `geom_col()`, `coord_flip()`, laatikkokuvio, `geom_jitter()` ja paneelit | **Osa 2** `28:40–49:36` · **Osa 3** `00:00–07:09` |
+| 5. [Viimeistely ja tallennus](viimeistely.qmd) | `labs()`, asteikot ja prosentit, värit ja paletit, mustavalkokuvat, teemat ja `ggsave()` | **Osa 2** `36:16` alkaen (teemat, ennen pylväskuvioita) ja `49:36–57:13` · **Osa 3** `07:09–25:26` |
+| 6. [Kertaus: arvaa koodi](kertaus.qmd) | Kymmenen kuvaa mallikoodeineen, mistä apua ja päivän yhteenveto | **Osa 2** `57:13–1:05:46` |
 
--   [Lue selaimessa](../lataukset/paiva1-esimerkit.html)
--   [Lataa muokattava Quarto-dokumentti](../lataukset/paiva1-esimerkit.qmd){download="paiva1-esimerkit.qmd"}
+Videoilla asiat tulevat paikoin eri järjestyksessä kuin kirjassa. Esimerkiksi valmistelusolu ja Data Explorer näytetään Osan 1 keskivaiheilla, mutta kirjassa ne ovat aineistoluvussa. Teemat esitellään Osassa 2 pylväskuvioiden yhteydessä, mutta kirjassa ne ovat viimeistelyluvussa.
 
-Tallenna kooste eri nimellä kuin oma muistikirjasi, jotta oma työsi säilyy. Päivän luvut ja luentotallenne lisätään kirjaan myöhemmin.
+### Koodihakemisto ja ladattava kooste
+
+Jos haluat tarkistaa nopeasti kaikki päivän koodit ilman pitkää tekstiä, löydät ne kahdesta paikasta:
+
+-   [Kaikki Päivän 1 koodiesimerkit yhdellä sivulla](koodiesimerkit.qmd) — nopea hakemisto kaikista demokoodeista ja harjoitusten malliratkaisuista
+-   [Päivän 1 kooste selaimessa (HTML)](../lataukset/paiva1-esimerkit.html) · [Lataa muokattava .qmd-kooste](../lataukset/paiva1-esimerkit.qmd){download="paiva1-esimerkit.qmd"} *(tallenna eri nimellä kuin oma `paiva1.qmd`-muistikirjasi, jotta omat muistiinpanosi säilyvät)*
 :::
 
 ::: {.content-hidden when-meta="julkaistu.paiva1"}
-Päivän koodit ja tulokset julkaistaan tässä opetuksen jälkeen. Luvut ja luentotallenne lisätään kirjaan myöhemmin.
+-   [Päivän 1 koodiesimerkit](koodiesimerkit.qmd) — demokoodit ja harjoitukset luennon järjestyksessä.
+-   Päivän 1 varsinaiset oppikirjaluvut ja valmis kooste avautuvat tähän opetuspäivän jälkeen.
 :::
 
 <!-- Luotu automaattisesti kirjan lähteistä. Muutokset tehdään lähdetiedostoon. -->

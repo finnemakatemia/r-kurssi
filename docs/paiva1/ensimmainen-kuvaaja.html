@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fi" xml:lang="fi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Ensimmäinen kuvaaja – Käytännönläheinen R kliinikolle</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../paiva1/jakaumat-ja-ryhmat.html" rel="next">
+<link href="../paiva1/aineisto.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8903823511f73cebfa7300b99f59be8b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3d9555593aa90efa1f2d9c5d611486c8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ei tuloksia",
+    "search-matching-documents-text": "tulokset",
+    "search-copy-link-title": "Kopioi linkki hakuun",
+    "search-hide-matches-text": "Piilota loput tulokset",
+    "search-more-match-text": "tulos tässä dokumentissa",
+    "search-more-matches-text": "tulosta tässä dokumentissa",
+    "search-clear-button-title": "Tyhjennä",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Peruuta",
+    "search-submit-button-title": "Lähetä",
+    "search-label": "Hae"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Vaihda sivupalkki" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../paiva1/index.html">Päivä 1 · Työympäristö ja kuvaajat</a></li><li class="breadcrumb-item"><a href="../paiva1/ensimmainen-kuvaaja.html"><span class="chapter-title">Ensimmäinen kuvaaja</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Vaihda sivupalkki" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Hae" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Käytännönläheinen R kliinikolle</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/finnemakatemia/r-kurssi" title="Lähdekoodi" class="quarto-navigation-tool px-1" aria-label="Lähdekoodi"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Hae"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tervetuloa</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Ennen kurssia</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Vaihda osio">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ennen-kurssia.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Asennukset ja ensimmäinen koodi</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Päivä 1 · Työympäristö ja kuvaajat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Vaihda osio">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Päivä 1: aloita tästä</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/tyoymparisto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Työympäristö</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/aineisto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Aineisto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/ensimmainen-kuvaaja.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Ensimmäinen kuvaaja</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/jakaumat-ja-ryhmat.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Jakaumat ja ryhmät</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/viimeistely.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Viimeistely ja tallennus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/kertaus.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kertaus: arvaa koodi</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/koodiesimerkit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Päivä 1 · Kaikki koodiesimerkit</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Seuraavat päivät</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Vaihda osio">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tulossa.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Päivät 2–5</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Liitteet</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Vaihda osio">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lataukset.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lataukset</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../liitteet/nappaimet.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Näppäinoikotiet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../liitteet/virheet.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kun koodi ei toimi</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../liitteet/projektit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kansiot ja projektit</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tällä sivulla</h2>
+   
+  <ul>
+  <li><a href="#kuvaajan-kielioppi" id="toc-kuvaajan-kielioppi" class="nav-link active" data-scroll-target="#kuvaajan-kielioppi">Kuvaajan kielioppi</a></li>
+  <li><a href="#hajontakuva-osa-kerrallaan" id="toc-hajontakuva-osa-kerrallaan" class="nav-link" data-scroll-target="#hajontakuva-osa-kerrallaan">Hajontakuva osa kerrallaan</a>
+  <ul class="collapse">
+  <li><a href="#miltä-ajaminen-näyttää-positronissa" id="toc-miltä-ajaminen-näyttää-positronissa" class="nav-link" data-scroll-target="#miltä-ajaminen-näyttää-positronissa">Miltä ajaminen näyttää Positronissa?</a></li>
+  </ul></li>
+  <li><a href="#väri-ja-muut-estetiikat" id="toc-väri-ja-muut-estetiikat" class="nav-link" data-scroll-target="#väri-ja-muut-estetiikat">Väri ja muut estetiikat</a>
+  <ul class="collapse">
+  <li><a href="#kiinteä-väri" id="toc-kiinteä-väri" class="nav-link" data-scroll-target="#kiinteä-väri">Kiinteä väri</a></li>
+  <li><a href="#läpinäkyvyys-muoto-ja-koko" id="toc-läpinäkyvyys-muoto-ja-koko" class="nav-link" data-scroll-target="#läpinäkyvyys-muoto-ja-koko">Läpinäkyvyys, muoto ja koko</a></li>
+  </ul></li>
+  <li><a href="#käyrä-ja-suora" id="toc-käyrä-ja-suora" class="nav-link" data-scroll-target="#käyrä-ja-suora">Käyrä ja suora</a></li>
+  <li><a href="#estetiikkojen-periytyminen-ja-zoomaus" id="toc-estetiikkojen-periytyminen-ja-zoomaus" class="nav-link" data-scroll-target="#estetiikkojen-periytyminen-ja-zoomaus">Estetiikkojen periytyminen ja zoomaus</a>
+  <ul class="collapse">
+  <li><a href="#missä-aes-on-siellä-se-vaikuttaa" id="toc-missä-aes-on-siellä-se-vaikuttaa" class="nav-link" data-scroll-target="#missä-aes-on-siellä-se-vaikuttaa">Missä <code>aes()</code> on, siellä se vaikuttaa</a></li>
+  <li><a href="#zoomaus" id="toc-zoomaus" class="nav-link" data-scroll-target="#zoomaus">Zoomaus: <code>coord_cartesian()</code> vs.&nbsp;<code>ylim()</code></a></li>
+  </ul></li>
+  <li><a href="#yhteenveto" id="toc-yhteenveto" class="nav-link" data-scroll-target="#yhteenveto">Yhteenveto</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/finnemakatemia/r-kurssi/blob/main/paiva1/ensimmainen-kuvaaja.qmd" class="toc-action"><i class="bi bi-github"></i>Näytä lähdekoodi</a></li><li><a href="https://github.com/finnemakatemia/r-kurssi/issues/new" class="toc-action"><i class="bi empty"></i>Ilmoita ongelmasta</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../paiva1/index.html">Päivä 1 · Työympäristö ja kuvaajat</a></li><li class="breadcrumb-item"><a href="../paiva1/ensimmainen-kuvaaja.html"><span class="chapter-title">Ensimmäinen kuvaaja</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="ensimmainen-kuvaaja" class="quarto-section-identifier"><span class="chapter-title">Ensimmäinen kuvaaja</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="tavoitteet">
+<ul>
+<li>Opitaan <code>ggplot2</code>-paketin kerroslogiikka ja rakennetaan ensimmäinen hajontakuva</li>
+<li>Tutustutaan väreihin, läpinäkyvyyteen, sovituskäyrään ja estetiikkojen periytymiseen</li>
+<li>Opetellaan rajaamaan kuvaajan akselia turvallisesti zoomaamalla</li>
+</ul>
+</div>
+<div class="kurssivideo-kehys"><div class="video-otsake">▶ <strong>Päivä 1, Osa 2: ggplot2-kielioppi, värit ja sovituskäyrä</strong> <span class="video-kohdat">(05:40–28:40)</span></div><div class="kurssivideo"><iframe src="https://www.youtube-nocookie.com/embed/ugz33Zv34_s?start=340" title="Päivä 1, Osa 2: ggplot2-kielioppi, värit ja sovituskäyrä" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div></div>
+<section id="kuvaajan-kielioppi" class="level2">
+<h2 class="anchored" data-anchor-id="kuvaajan-kielioppi">Kuvaajan kielioppi</h2>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=ugz33Zv34_s&amp;t=340s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 2 · 05:40–17:05 <span class="video-aihe">(ggplot2: kuvaajan kielioppi)</span></a></div>
+<p>Paketti <code>ggplot2</code> kuuluu tidyverseen, ja se on yksi tärkeimmistä syistä, miksi R:ää käytetään. Se perustuu ajatukseen <strong>kuvaajan kieliopista</strong> (<em>Grammar of Graphics</em>, Leland Wilkinsonin kirja vuodelta 1999, jonka pohjalta Hadley Wickham kehitti <code>ggplot2</code>:n). Jokaiselle kuviotyypille ei ole omaa erilaista komentoaan, vaan jokainen kuvaaja rakennetaan samoista kerroksista, jotka liitetään toisiinsa plusmerkillä (<code>+</code>). Samaan tapaan kuin lauseessa on subjekti, predikaatti ja objekti, kuvaajassa on aineisto, estetiikat ja geometria.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/ggplot-kerrokset.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Kuvaaja rakentuu kerroksista alhaalta ylöspäin: ensin aineisto, sitten akselit/estetiikat, geometria ja tarvittaessa uudet kerrokset kuten sovituskäyrä."><img src="../kuvat/ggplot-kerrokset.jpg" class="img-fluid figure-img" style="width:74.0%" alt="Kuvitus: neljä päällekkäistä läpinäkyvää tasoa. Alimpana taulukko, sen päällä akselit, pisteet ja käyrä."></a></p>
+<figcaption>Kuvaaja rakentuu kerroksista alhaalta ylöspäin: ensin aineisto, sitten akselit/estetiikat, geometria ja tarvittaessa uudet kerrokset kuten sovituskäyrä.</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Osa</th>
+<th>Kysymys</th>
+<th>Esimerkki</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Data</td>
+<td>Mistä aineistosta?</td>
+<td><code>ggplot(news)</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Estetiikat</td>
+<td>Mikä muuttuja mihin?</td>
+<td><code>aes(x, y, colour)</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Geometria</td>
+<td>Millä muodolla?</td>
+<td><code>geom_point()</code></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Paneelit</td>
+<td>Jaetaanko osakuviin?</td>
+<td><code>facet_wrap()</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Selitteet</td>
+<td>Otsikot ja akselien nimet</td>
+<td><code>labs()</code></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Teema</td>
+<td>Ulkoasu</td>
+<td><code>theme_bw()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Kuvaajaan tarvitaan aina kolme ensimmäistä osaa. Loput ovat viimeistelyä. Kun osat ovat erillisiä kerroksia, kuvaajaa voi täydentää ja muokata rivi kerrallaan aloittamatta alusta.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Mistä näkee kaikki käytettävissä olevat geometrit?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Vihje</span>Mistä näkee kaikki käytettävissä olevat geometrit?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Kun <code>ggplot2</code> on ladattu, saat listan kaikista <code>geom_</code>-funktioista suoraan R:n konsolissa:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>(<span class="st">"package:ggplot2"</span>, <span class="at">pattern =</span> <span class="st">"^geom_"</span>)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Visuaaliset esimerkit ja tulostettavan lunttilapun (<em>cheatsheet</em>) löydät sivustolta <a href="https://ggplot2.tidyverse.org/">ggplot2.tidyverse.org</a>. Useimmista suosituista R-paketeista löytyy myös selkeä käyttöopas (<em>vignette</em>) hakemalla hakukoneella paketin nimen ja sanan <em>vignette</em>.</p>
+</div>
+</div>
+</section>
+<section id="hajontakuva-osa-kerrallaan" class="level2">
+<h2 class="anchored" data-anchor-id="hajontakuva-osa-kerrallaan">Hajontakuva osa kerrallaan</h2>
+<p>Kysymys: nouseeko systolinen verenpaine iän myötä? Rakennetaan kuvaaja kerros kerrallaan, jotta näet tarkasti, mitä kukin osa tekee.</p>
+<p><strong>1. Data.</strong> Ensin kerrotaan, mitä aineistoa käytetään. Tuloksena on tyhjä harmaa kangas: R tietää aineiston, mutta ei vielä, mitä sarakkeita siitä piirretään.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> news)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/A1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="ensimmainen-kuvaaja_files/figure-html/A1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%" alt="Tyhjä harmaa kuvaajapohja. Aineisto on valittu, mutta akselit ja pisteet puuttuvat vielä."></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>2. Estetiikat.</strong> Funktio <code>aes()</code> (<em>aesthetics</em>) yhdistää aineiston sarakkeen johonkin kuvan näkyvään ominaisuuteen (x-paikkaan, y-paikkaan, väriin, kokoon tai muotoon). Tässä ikä (<code>age</code>) menee x-akselille ja systolinen paine (<code>syst</code>) y-akselille. Akselit ja asteikot ilmestyvät, mutta pisteitä ei vielä ole, koska muoto puuttuu.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> news, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> syst))</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/A2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="ensimmainen-kuvaaja_files/figure-html/A2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%" alt="Harmaa kuvaajapohja, jonka x-akselilla on ikä ja y-akselilla systolinen verenpaine. Pisteitä ei vielä piirretä."></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>3. Geometria.</strong> Geometria kertoo, millä muodolla havainnot piirretään. <code>geom_point()</code> piirtää jokaisen potilaan pisteenä. Kerros liitetään edelliseen plusmerkillä (<code>+</code>):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> news, <span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> syst)) <span class="sc">+</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/A3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="ensimmainen-kuvaaja_files/figure-html/A3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Tässä synteettisessä aineistossa iän ja verenpaineen yhteys on hyvin heikko.</p>
+<p><strong>Lyhyempi kirjoitusasu.</strong> Argumenttien nimet <code>data =</code>, <code>x =</code> ja <code>y =</code> voi jättää pois, kun järjestys on tuttu (ensin aineisto, sitten <code>aes(x, y)</code>). Lopputulos on täsmälleen sama, ja tästä eteenpäin käytetään tätä lyhyttä muotoa:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, syst)) <span class="sc">+</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/A4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="ensimmainen-kuvaaja_files/figure-html/A4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="miltä-ajaminen-näyttää-positronissa" class="level3">
+<h3 class="anchored" data-anchor-id="miltä-ajaminen-näyttää-positronissa">Miltä ajaminen näyttää Positronissa?</h3>
+<p>Kun ajat <code>ggplot</code>-solun Positronissa, valmis kuva ilmestyy oikean alakulman <strong>Plots</strong>-paneeliin. Alla olevassa kuvassa konsolissa näkyy myös tyypillinen aloittelijan virhe. Komennosta <code>ggplot(news(age, pulse))</code> puuttuvat pilkku ja <code>aes()</code>, joten R ei etsi saraketta <code>pulse</code> aineiston <code>news</code> sisältä vaan erillistä <code>pulse</code>-nimistä objektia, jota ei ole. Tuloksena on punainen ilmoitus <code>object 'pulse' not found</code>. Sarakkeiden nimet toimivat vain <code>aes()</code>-funktion sisällä:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/positron-ggplot-virhe.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Valmis hajontakuva ilmestyy Positronin oikean alakulman Plots-paneeliin. Konsolissa näkyy ensin virheellinen komento ggplot(news(age, pulse)) ja sen virheilmoitus object 'pulse' not found, sitten korjattu komento ggplot(news, aes(age, pulse)) + geom_point()."><img src="../kuvat/positron-ggplot-virhe.png" class="img-fluid figure-img" alt="Positronin ikkuna, jossa editorissa on ggplot(news, aes(age, pulse)) + geom_point(), oikealla alhaalla Plots-paneelissa hajontakuvio ja konsolissa aiempi virhe object pulse not found."></a></p>
+<figcaption>Valmis hajontakuva ilmestyy Positronin oikean alakulman Plots-paneeliin. Konsolissa näkyy ensin virheellinen komento <code>ggplot(news(age, pulse))</code> ja sen virheilmoitus <code>object 'pulse' not found</code>, sitten korjattu komento <code>ggplot(news, aes(age, pulse)) + geom_point()</code>.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="Plus kuuluu rivin loppuun">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tärkeää</span>Plus kuuluu rivin loppuun
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Jos plusmerkki (<code>+</code>) on seuraavan rivin alussa, R luulee ensimmäisen rivin olevan valmis komento ja pysähtyy virheeseen.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, syst))</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>  <span class="sc">+</span> <span class="fu">geom_point</span>()</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-error">
+<pre><code>#&gt; Error:
+#&gt; ! Cannot use `+` with a single argument.
+#&gt; ℹ Did you accidentally put `+` on a new line?</code></pre>
+</div>
+</div>
+<p>Virheilmoitus kertoo syyn suoraan: <em>Did you accidentally put <code>+</code> on a new line?</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Konsolissa näkyy + eikä >">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Huomautus</span>Konsolissa näkyy + eikä &gt;
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Jos konsolin rivin alussa on <code>&gt;</code>-merkin sijaan <code>+</code>, R odottaa edellisen komennon jatkoa — yleensä jokin loppusulku <code>)</code> tai lainausmerkki <code>"</code> puuttuu. Keskeytä keskeneräinen komento napsauttamalla konsolia ja painamalla <span class="avain">Esc</span> (tai <span class="avain">Ctrl</span> + <span class="avain">C</span>), korjaa rivi editorissa ja aja solu uudelleen.</p>
+</div>
+</div>
+<div class="harjoitus">
+<ol type="1">
+<li>Kirjoita omaan <code>paiva1.qmd</code>-muistikirjaasi hajontakuva: x-akselille ikä (<code>age</code>) ja y-akselille systolinen paine (<code>syst</code>).</li>
+<li>Aja solu (<strong>Run Cell</strong>) ja katso kuvaa <em>Plots</em>-paneelissa.</li>
+<li>Vaihda y-akselille syke (<code>pulse</code>) ja aja solu uudelleen.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Malliratkaisu">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Huomautus</span>Malliratkaisu
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, pulse)) <span class="sc">+</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="ensimmainen-kuvaaja_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="väri-ja-muut-estetiikat" class="level2">
+<h2 class="anchored" data-anchor-id="väri-ja-muut-estetiikat">Väri ja muut estetiikat</h2>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=ugz33Zv34_s&amp;t=1025s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 2 · 17:05–28:40 <span class="video-aihe">(väri, läpinäkyvyys ja sovituskäyrä)</span></a></div>
+<p>Kolmas muuttuja saadaan kuvaan mukaan värillä. Sekä brittiläinen <code>colour</code> että amerikkalainen <code>color</code> toimivat <code>ggplot2</code>:ssa täsmälleen samalla tavalla. Kun <code>colour</code> kirjoitetaan <code>aes()</code>-funktion sisälle, väri määräytyy muuttujan arvojen mukaan ja R tekee selitteen (<em>legend</em>) automaattisesti:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, syst, <span class="at">colour =</span> sex)) <span class="sc">+</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/B1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="ensimmainen-kuvaaja_files/figure-html/B1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Kun värimuuttuja on <strong>luku</strong> (kuten <code>NEWS</code>), R käyttää erillisten värien sijaan <strong>liukuväriä</strong>:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, syst, <span class="at">colour =</span> NEWS)) <span class="sc">+</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/B2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="ensimmainen-kuvaaja_files/figure-html/B2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Liukuväri on siis aina merkki siitä, että R pitää muuttujaa lukuna. Jos odotit erillisiä ryhmävärejä ja sait liukuvärin, muuttuja täytyy muuttaa luokaksi (<code>factor</code>). Se opetellaan päivänä 2.</p>
+<section id="kiinteä-väri" class="level3">
+<h3 class="anchored" data-anchor-id="kiinteä-väri">Kiinteä väri</h3>
+<p>Kun kaikille pisteille halutaan yksi ja sama väri, väri annetaan <code>aes()</code>:n <strong>ulkopuolella</strong> geometrian argumenttina. Värin voi antaa englanninkielisellä nimellä (kuten <code>"steelblue"</code>) tai HEX-värikoodilla (<code>"#0072B2"</code>):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, syst)) <span class="sc">+</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"steelblue"</span>)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/B3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="ensimmainen-kuvaaja_files/figure-html/B3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Jos kiinteän värin kirjoittaa vahingossa <code>aes()</code>:n <strong>sisään</strong>, R luulee tekstiä <code>"steelblue"</code> luokkamuuttujaksi, värittää pisteet oletuspunaisella ja tekee kuvan reunaan turhan selitteen:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  news,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(age, syst, <span class="at">colour =</span> <span class="st">"steelblue"</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/B4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img src="ensimmainen-kuvaaja_files/figure-html/B4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Muistisääntö:</strong> <code>aes()</code>:n sisällä väri tulee <strong>muuttujasta</strong>, ulkopuolella se on <strong>sama kaikille</strong>.</p>
+</section>
+<section id="läpinäkyvyys-muoto-ja-koko" class="level3">
+<h3 class="anchored" data-anchor-id="läpinäkyvyys-muoto-ja-koko">Läpinäkyvyys, muoto ja koko</h3>
+<p>Kun aineistossa on 1 000 potilasta, pisteet osuvat helposti päällekkäin ja tiheimmät alueet sulautuvat tasaiseksi massaksi. Argumentti <code>alpha</code> säätää pisteiden peittävyyttä välillä <code>0–1</code> (<code>0</code> = täysin näkymätön, <code>1</code> = täysin peittävä; esimerkiksi <code>alpha = 0.3</code> on 30 % peittävä). Päällekkäiset pisteet piirtyvät nyt tummempina, jolloin havaintojen tiheys erottuu:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, syst)) <span class="sc">+</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"steelblue"</span>,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.3</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/B5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img src="ensimmainen-kuvaaja_files/figure-html/B5-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Pitkä komento kannattaa jakaa usealle riville pilkun kohdalta. Koodia on silloin helpompi lukea ja muokata.</p>
+<p>Värin lisäksi <code>aes()</code>-kutsuun voi sitoa muitakin visuaalisia ominaisuuksia:</p>
+<ul>
+<li><strong><code>shape</code></strong> vaihtaa pisteen muotoa luokkamuuttujan mukaan (erittäin hyödyllinen mustavalkoisissa lehtikuvissa).</li>
+<li><strong><code>size</code></strong> säätää pisteen kokoa jatkuvan muuttujan mukaan.</li>
+<li><strong><code>alpha</code></strong> voidaan sitoa myös muuttujaan, jolloin suurempi arvo piirtyy tummempana.</li>
+</ul>
+<p>Yhteen kuvaajaan kannattaa kuitenkin harvoin laittaa enempää kuin <strong>kolme tai neljä</strong> muuttujaa kerralla. Sen jälkeen kuvaa on vaikea tulkita. Esimerkki muodon (<code>shape</code>) käytöstä on luvun <a href="../paiva1/jakaumat-ja-ryhmat.html">Jakaumat ja ryhmät</a> lopussa.</p>
+</section>
+</section>
+<section id="käyrä-ja-suora" class="level2">
+<h2 class="anchored" data-anchor-id="käyrä-ja-suora">Käyrä ja suora</h2>
+<p>Kuvaajaan voi lisätä useita geometrioita päällekkäin plusmerkillä. <code>geom_smooth()</code> piirtää pisteiden läpi tasoitetun käyrän, jonka ympärillä oleva harmaa vyö kuvaa käyrän <strong>95 %:n luottamusväliä</strong>:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, syst)) <span class="sc">+</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>()</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>#&gt; `geom_smooth()` using method = 'gam' and formula = 'y ~ s(x, bs = "cs")'</code></pre>
+</div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/C1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img src="ensimmainen-kuvaaja_files/figure-html/C1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Konsoliin tulostuva viesti (<code>using method = 'gam'</code>) kertoo vain, millä tasoitusmenetelmällä R laski käyrän (alle 1 000 havainnolla <code>loess</code>, tuhannesta alkaen <code>gam</code>). Se on tavallinen tiedote, ei virhe.</p>
+<p>Suoran lineaarisen regressioviivan saat argumentilla <code>method = "lm"</code> (<em>linear model</em>). Voit halutessasi vaihtaa myös suoran värin tai piilottaa luottamusvälin (<code>se = FALSE</code>):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, syst)) <span class="sc">+</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/C2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img src="ensimmainen-kuvaaja_files/figure-html/C2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="harjoitus">
+<p>Piirrä hajontakuva, jossa:</p>
+<ul>
+<li>x-akselilla on ikä (<code>age</code>)</li>
+<li>y-akselilla on syke (<code>pulse</code>)</li>
+<li>väri kertoo, saiko potilas lisähappea (<code>oxygen</code>).</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled" title="Vihje">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Vihje</span>Vihje
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Lähde liikkeelle ylemmästä kuvasta, jossa väri tuli sukupuolesta (<code>sex</code>), ja vaihda vain kaksi sarakkeen nimeä.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Malliratkaisu">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Huomautus</span>Malliratkaisu
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, pulse, <span class="at">colour =</span> oxygen)) <span class="sc">+</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>()</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/T1-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img src="ensimmainen-kuvaaja_files/figure-html/T1-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="estetiikkojen-periytyminen-ja-zoomaus" class="level2">
+<h2 class="anchored" data-anchor-id="estetiikkojen-periytyminen-ja-zoomaus">Estetiikkojen periytyminen ja zoomaus</h2>
+<p>Nämä kaksi periaatetta ratkaisevat kaksi yleisintä yllätystä, joihin törmää heti omia kuvaajia tehdessä.</p>
+<section id="missä-aes-on-siellä-se-vaikuttaa" class="level3">
+<h3 class="anchored" data-anchor-id="missä-aes-on-siellä-se-vaikuttaa">Missä <code>aes()</code> on, siellä se vaikuttaa</h3>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=ugz33Zv34_s&amp;t=1321s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 2 · 22:01–28:40 <span class="video-aihe">(aes()-periytyminen)</span></a></div>
+<p><code>ggplot()</code>-kutsun sisällä annetut estetiikat <strong>periytyvät kaikille</strong> seuraaville kerroksille. Kun <code>colour = sex</code> on <code>ggplot()</code>-rivillä, sekä pisteet että regressiosuorat jakautuvat sukupuolittain:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, syst, <span class="at">colour =</span> sex)) <span class="sc">+</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/C3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img src="ensimmainen-kuvaaja_files/figure-html/C3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Jos taas haluat värittää pisteet sukupuolen mukaan mutta sovittaa <strong>koko aineistolle yhden yhteisen suoran</strong>, siirrä <code>aes(colour = sex)</code> pelkän <code>geom_point()</code>-kerroksen sisään:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, syst)) <span class="sc">+</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> sex)) <span class="sc">+</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/C4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img src="ensimmainen-kuvaaja_files/figure-html/C4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="zoomaus" class="level3">
+<h3 class="anchored" data-anchor-id="zoomaus">Zoomaus: <code>coord_cartesian()</code> vs.&nbsp;<code>ylim()</code></h3>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=kLiEng3zYUk&amp;t=602s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 3 (jatkovideo) · 10:02–11:49 <span class="video-aihe">(zoomaus: ylim vs. coord_cartesian)</span></a></div>
+<p>Kun haluat rajata kuvaajan akselia, esimerkiksi tarkastella lähemmin systolista verenpainetta välillä 100–150 mmHg, käytä funktiota <code>coord_cartesian()</code>. Se toimii kuin suurennuslasi: näkyvä ikkuna rajataan, mutta kaikki 1 000 havaintoa pysyvät mukana regressiosuoran tai laatikkokuvion laskennassa:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, syst)) <span class="sc">+</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">150</span>))</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/C5-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img src="ensimmainen-kuvaaja_files/figure-html/C5-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p><code>ylim(100, 150)</code> ja <code>xlim()</code> näyttävät ensisilmäyksellä tekevän saman, mutta todellisuudessa ne <strong>poistavat rajojen ulkopuoliset potilaat aineistosta ennen tilastollista laskentaa</strong>. Tässä esimerkissä <code>ylim(100, 150)</code> pudottaa pois <strong>317 potilasta 1 000:sta (32 %)</strong>, jolloin regressiosuoran kulmakerroin muuttuu täysin vääräksi (laskee 0,21:stä 0,09:ään mmHg/vuosi). R antaa tästä konsoliin varoituksen poistetuista riveistä:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(news, <span class="fu">aes</span>(age, syst)) <span class="sc">+</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylim</span>(<span class="dv">100</span>, <span class="dv">150</span>)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>#&gt; `geom_smooth()` using formula = 'y ~ x'</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>#&gt; Warning: Removed 317 rows containing non-finite outside the scale range
+#&gt; (`stat_smooth()`).</code></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>#&gt; Warning: Removed 317 rows containing missing values or values outside the scale range
+#&gt; (`geom_point()`).</code></pre>
+</div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="ensimmainen-kuvaaja_files/figure-html/C6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img src="ensimmainen-kuvaaja_files/figure-html/C6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Muistisääntö zoomaukseen">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Varoitus</span>Muistisääntö zoomaukseen
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Käytä kuvaajan rajaamiseen aina <code>coord_cartesian(xlim = ..., ylim = ...)</code>, älä <code>xlim()</code>- tai <code>ylim()</code>-komentoja.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="yhteenveto" class="level2">
+<h2 class="anchored" data-anchor-id="yhteenveto">Yhteenveto</h2>
+<ul>
+<li>Kuvaajaan tarvitaan kolme osaa: <code>ggplot(aineisto, aes(x, y)) + geom_...()</code>.</li>
+<li>Plusmerkki (<code>+</code>) kuuluu aina edellisen rivin loppuun.</li>
+<li><code>aes()</code>:n sisällä väri/muoto/koko tulee <strong>muuttujasta</strong>, ulkopuolella se on <strong>sama kaikille</strong>.</li>
+<li><code>ggplot()</code>-rivin <code>aes()</code> periytyy kaikille kerroksille; yksittäisen <code>geom_*()</code>-kerroksen <code>aes()</code> koskee vain sitä kerrosta.</li>
+<li>Käytä <code>coord_cartesian()</code>-funktiota kuvaajan rajaamiseen, jotta havaintoja ei menetetä.</li>
+</ul>
+<!-- Luotu automaattisesti kirjan lähteistä. Muutokset tehdään lähdetiedostoon. -->
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopioitu!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopioitu!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rkurssi\.anssisaviluoto\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../paiva1/aineisto.html" class="pagination-link" aria-label="Aineisto">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Aineisto</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../paiva1/jakaumat-ja-ryhmat.html" class="pagination-link" aria-label="Jakaumat ja ryhmät">
+        <span class="nav-page-text"><span class="chapter-title">Jakaumat ja ryhmät</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Anssi Saviluoto</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/finnemakatemia/r-kurssi/blob/main/paiva1/ensimmainen-kuvaaja.qmd" class="toc-action"><i class="bi bi-github"></i>Näytä lähdekoodi</a></li><li><a href="https://github.com/finnemakatemia/r-kurssi/issues/new" class="toc-action"><i class="bi empty"></i>Ilmoita ongelmasta</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

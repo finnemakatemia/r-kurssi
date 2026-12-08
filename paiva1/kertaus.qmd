@@ -1,0 +1,259 @@
+---
+lightbox: true
+---
+
+# Kertaus: arvaa koodi {#kertaus}
+
+```{r}
+#| include: false
+# Synteettisen opetusaineiston valmistelu. Muokkaukset opetetaan päivänä 2.
+library(tidyverse)
+
+news <- NHSRdatasets::synthetic_news_data |>
+  mutate(
+    sex = factor(male, levels = 0:1,
+                 labels = c("Female", "Male")),
+    oxygen = factor(sup, levels = 0:1,
+                    labels = c("Room air", "Oxygen")),
+    avpu = factor(alert, levels = 0:3,
+                  labels = c("A", "V", "P", "U")),
+    outcome = factor(died, levels = 0:1,
+                     labels = c("Survived", "Died")),
+    risk = cut(NEWS, breaks = c(-Inf, 4, 6, Inf),
+               labels = c("Low (0-4)", "Medium (5-6)",
+                          "High (7+)"))
+  ) |>
+  select(age, sex, NEWS, risk, resp, sat, oxygen,
+         syst, dias, pulse, temp, avpu, died, outcome)
+options(width = 80)
+set.seed(2026)
+knitr::opts_chunk$set(fig.width = 5.6, fig.height = 3.5)
+```
+
+::: {.tavoitteet}
+-   Harjoitellaan lukemaan valmiista kuvasta sen rakenne ja kirjoittamaan koodi itse
+-   Kerrataan päivän 1 keskeiset `ggplot2`-kuviotyypit ja kerrokset
+-   Käydään läpi, mistä löytää apua oman koodin ongelmatilanteissa
+:::
+
+{{< kurssivideo paiva1-osa2 otsikko="Päivä 1, Osa 2: Arvaa koodi -kertauspeli ja yhteenveto" kohdat="57:13–1:05:46" alku="3433" >}}
+
+## Näin harjoittelet
+
+{{< videokohta paiva1-osa2 kohdat="57:13–1:04:14" aihe="arvaa koodi -kertauspeli" >}}
+
+Alla on kymmenen kuvaa helpoimmasta vaativimpaan. Jokaisen kohdalla:
+
+1.  Katso kuvaa. Mitä on x-akselilla, mitä y-akselilla? Mikä geometria? Onko väriä tai paneeleita?
+2.  Kirjoita koodi omaan muistikirjaasi ja aja se.
+3.  Vertaa omaa kuvaasi tähän. Avaa mallikoodi vasta sitten.
+
+Usein on monta oikeaa vastausta. Jos kuva on sama, koodi on oikein.
+
+### 1 · Ikäjakauma
+
+```{r}
+#| label: Q1
+#| echo: false
+ggplot(news, aes(age)) +
+  geom_histogram(binwidth = 10)
+```
+
+::: {.callout-note collapse="true" title="Mallikoodi"}
+``` r
+ggplot(news, aes(age)) +
+  geom_histogram(binwidth = 10)
+```
+:::
+
+### 2 · Tajunnantason luokat
+
+```{r}
+#| label: Q2
+#| echo: false
+ggplot(news, aes(avpu)) +
+  geom_bar()
+```
+
+::: {.callout-note collapse="true" title="Mallikoodi"}
+``` r
+ggplot(news, aes(avpu)) +
+  geom_bar()
+```
+:::
+
+### 3 · Hengitystaajuus ja happisaturaatio
+
+```{r}
+#| label: Q3
+#| echo: false
+ggplot(news, aes(resp, sat)) +
+  geom_point(alpha = 0.2)
+```
+
+::: {.callout-note collapse="true" title="Mallikoodi"}
+``` r
+ggplot(news, aes(resp, sat)) +
+  geom_point(alpha = 0.2)
+```
+:::
+
+### 4 · NEWS kuolleilla ja eloonjääneillä
+
+```{r}
+#| label: Q4
+#| echo: false
+ggplot(news, aes(outcome, NEWS)) +
+  geom_boxplot()
+```
+
+::: {.callout-note collapse="true" title="Mallikoodi"}
+``` r
+ggplot(news, aes(outcome, NEWS)) +
+  geom_boxplot()
+```
+:::
+
+### 5 · NEWS-ryhmät ja lisähappi
+
+```{r}
+#| label: Q5
+#| echo: false
+ggplot(news, aes(risk, fill = oxygen)) +
+  geom_bar()
+```
+
+::: {.callout-note collapse="true" title="Mallikoodi"}
+``` r
+ggplot(news, aes(risk, fill = oxygen)) +
+  geom_bar()
+```
+:::
+
+### 6 · Lämpötilan jakauma
+
+```{r}
+#| label: Q6
+#| echo: false
+ggplot(news, aes(temp, fill = outcome)) +
+  geom_density(alpha = 0.5)
+```
+
+::: {.callout-note collapse="true" title="Mallikoodi"}
+``` r
+ggplot(news, aes(temp, fill = outcome)) +
+  geom_density(alpha = 0.5)
+```
+:::
+
+### 7 · Syke ja verenpaine
+
+```{r}
+#| label: Q7
+#| echo: false
+ggplot(news, aes(pulse, syst, colour = NEWS)) +
+  geom_point()
+```
+
+::: {.callout-note collapse="true" title="Mallikoodi"}
+``` r
+ggplot(news, aes(pulse, syst, colour = NEWS)) +
+  geom_point()
+```
+:::
+
+### 8 · Saturaatio ilman lisähappea ja lisähapella
+
+```{r}
+#| label: Q8
+#| echo: false
+ggplot(news, aes(sat)) +
+  geom_bar() +
+  facet_wrap(vars(oxygen))
+```
+
+::: {.callout-note collapse="true" title="Mallikoodi"}
+``` r
+ggplot(news, aes(sat)) +
+  geom_bar() +
+  facet_wrap(vars(oxygen))
+```
+:::
+
+### 9 · Ikä ja NEWS sukupuolittain
+
+```{r}
+#| label: Q9
+#| echo: false
+ggplot(news, aes(age, NEWS)) +
+  geom_jitter(alpha = 0.3) +
+  facet_wrap(vars(sex))
+```
+
+::: {.callout-note collapse="true" title="Mallikoodi"}
+``` r
+ggplot(news, aes(age, NEWS)) +
+  geom_jitter(alpha = 0.3) +
+  facet_wrap(vars(sex))
+```
+:::
+
+### 10 · Viimeistelty kuva
+
+```{r}
+#| label: Q10
+#| echo: false
+ggplot(news, aes(NEWS, fill = outcome)) +
+  geom_bar() +
+  labs(
+    x = "NEWS",
+    y = "Patients",
+    fill = "Outcome"
+  ) +
+  theme_minimal()
+```
+
+::: {.callout-note collapse="true" title="Mallikoodi"}
+``` r
+ggplot(news, aes(NEWS, fill = outcome)) +
+  geom_bar() +
+  labs(
+    x = "NEWS",
+    y = "Patients",
+    fill = "Outcome"
+  ) +
+  theme_minimal()
+```
+:::
+
+
+## Mistä apua?
+
+{{< videokohta paiva1-osa2 kohdat="1:04:14–1:05:46" aihe="mistä apua ja yhteenveto" >}}
+
+Koodi ei toimi kenelläkään ensimmäisellä kerralla. Tässä järjestyksessä ongelma ratkeaa useimmiten:
+
+1.  **Lue virheilmoitus.** Se kertoo usein suoraan, mikä on vialla ja millä rivillä. Yleisimmät on koottu liitteeseen [Kun koodi ei toimi](../liitteet/virheet.qmd).
+2.  **Avaa funktion ohje:** `?geom_boxplot` tai Positronin *Help*-välilehti. Katso ohjeen lopun esimerkit (*Examples*).
+3.  **Tarkista kirjoitusasu.** R erottaa isot ja pienet kirjaimet: `News` ei ole sama kuin `news`.
+4.  **Kysy tekoälyltä.** Liitä koodi ja virheilmoitus. Älä liitä potilastietoja: koodi ja virheilmoitus riittävät.
+5.  **Kysy ihmiseltä.** Kurssikaveri, ohjaaja tai tilastotieteilijä voi lukea koodisi ja ajaa sen.
+
+## Lisälukemista
+
+-   Hadley Wickham, Mine Çetinkaya-Rundel ja Garrett Grolemund: [R for Data Science](https://r4ds.hadley.nz/), 2. painos. Vapaasti luettavissa verkossa. Luvut 1 ja 9–11 käsittelevät kuvaajia.
+-   [ggplot2-paketin sivusto](https://ggplot2.tidyverse.org/): kaikki geometriat esimerkkeineen ja tulostettava lunttilappu (*cheatsheet*).
+-   [R Programming 101](https://www.youtube.com/@RProgramming101): Greg Martinin YouTube-kanava. Irlannissa työskentelevä lääkäri ja kansanterveyden asiantuntija opettaa R:n perusasioita lyhyillä, selkeillä videoilla.
+
+## Päivän 1 yhteenveto
+
+-   Koodi ajetaan Positronissa konsolissa tai Quarto-dokumentin R-solussa.
+-   Aineistoa katsotaan ensin: `glimpse()`, `summary()`, `count()` ja `skimr::skim()`.
+-   Kuvaaja rakennetaan osista: aineisto, `aes()` ja geometria.
+-   Kuvaaja valitaan muuttujan tyypin mukaan (`geom_bar()` laskee rivit, `geom_col()` piirtää valmiit luvut).
+-   Zoomaa aina `coord_cartesian()`-funktiolla, älä `ylim()`- tai `xlim()`-komennoilla.
+-   Viimeistele värit (nimetty vektori, värisokeaystävälliset paletit), akselit (`scales::percent`), teema (`theme_bw()`, `theme()`) ja tallenna `ggsave()`-funktiolla.
+
+Päivänä 2 aineistoa siivotaan ja muokataan: `filter()`, `select()` ja `mutate()`. Silloin selviää myös, mitä aineiston valmistelulohko tekee.
+
+<!-- Luotu automaattisesti kirjan lähteistä. Muutokset tehdään lähdetiedostoon. -->

@@ -8,19 +8,23 @@ Punainen teksti konsolissa on R:n tapa kertoa, mikä meni vikaan. Mitään ei me
 |----|----|----|
 | `could not find function "ggplot"` | Pakettia ei ole ladattu tässä istunnossa. | Aja `library(tidyverse)`. |
 | `object 'news' not found` | Aineistoa ei ole tehty, tai nimessä on kirjoitusvirhe. | Aja valmistelusolu. Tarkista isot ja pienet kirjaimet. |
-| `there is no package called 'tidyverse'` | Pakettia ei ole asennettu. | Aja konsolissa `install.packages("tidyverse")`. |
+| `there is no package called 'tidyverse'` (tai `'skimr'`, `'patchwork'`) | Pakettia ei ole asennettu. | Aja konsolissa `install.packages("tidyverse")` ja vaihda nimi tarvittaessa. |
 | `Cannot use + with a single argument` | Plus on rivin alussa. | Siirrä plus edellisen rivin loppuun. |
 | `unexpected symbol` tai `unexpected ')'` | Pilkku, sulku tai lainausmerkki puuttuu tai on liikaa. | Tarkista virheilmoituksen osoittama rivi ja sitä edeltävä rivi. |
 | `object 'Age' not found` | Sarakkeen nimi on kirjoitettu väärin. | Tarkista nimet: `glimpse(news)`. |
+| `object 'pulse' not found` kuvaajakoodissa, vaikka sarake on olemassa | Sarakkeen nimi on kirjoitettu `aes()`-funktion ulkopuolelle. | Kirjoita sarakkeet `aes()`:n sisään: `ggplot(news, aes(age, pulse))`. |
+| `unexpected '='` | Ylimääräinen tai puuttuva merkki argumenttien välissä, esimerkiksi `width = 0.2, = height`. | Tarkista pilkut ja `=`-merkit virheilmoituksen osoittamalla rivillä. |
+| `stat_count() must only have an x or y aesthetic` | `geom_bar()` laskee rivit itse eikä hyväksy `y`-muuttujaa. | Käytä valmiille luvuille `geom_col()`. |
 
 ## Koodi ei anna virhettä, mutta tulos on outo
 
--   **Konsolissa näkyy `+` eikä `>`.** R odottaa komennolle jatkoa. Yleensä loppusulku tai lainausmerkki puuttuu. Keskeytä näppäimellä Esc tai Ctrl + C, korjaa ja aja uudelleen.
+-   **Konsolissa näkyy `+` eikä `>`.** R odottaa komennolle jatkoa. Yleensä loppusulku tai lainausmerkki puuttuu. Napsauta konsolia ja keskeytä näppäimellä [Esc]{.avain} (tai [Ctrl]{.avain} + [C]{.avain}), korjaa ja aja uudelleen.
 -   **Kuva on tyhjä.** Geometria puuttuu. Lisää esimerkiksi `+ geom_point()`.
 -   **Kaikki pisteet ovat samanvärisiä ja selitteessä lukee värin nimi.** Kiinteä väri on kirjoitettu `aes()`:n sisään. Siirrä se geometrian argumentiksi.
 -   **Sait liukuvärin, vaikka odotit erillisiä värejä.** Muuttuja on luku eikä luokka.
--   **Preview ei onnistu, vaikka solut toimivat.** Preview ajaa dokumentin alusta loppuun tyhjässä R-istunnossa. Tarkista, että `library()`-rivit ja aineiston valmistelu ovat dokumentin alussa.
+-   **Preview ei onnistu, vaikka solut toimivat.** Preview ajaa dokumentin alusta loppuun tyhjässä R-istunnossa. Tarkista, että `library()`-rivit ja aineiston valmistelu ovat dokumentin alussa, äläkä jätä `View()`-komentoa ajettavaan soluun. Tarkista myös, ettei tiedoston alun YAML-otsakkeessa (`---`) ole ylimääräisiä välilyöntejä.
 -   **Preview pyytää pakettia rmarkdown.** Aja konsolissa `install.packages("rmarkdown")`.
+-   **Rajasit akselia `ylim()`:llä ja suora muuttui.** `ylim()` ja `xlim()` poistavat rajojen ulkopuoliset havainnot laskennasta (konsoliin tulee varoitus *Removed ... rows*). Zoomaa `coord_cartesian(ylim = ...)`-funktiolla.
 
 ## Varoitus ei ole virhe
 

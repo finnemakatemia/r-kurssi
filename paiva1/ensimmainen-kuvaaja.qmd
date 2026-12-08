@@ -1,0 +1,316 @@
+---
+lightbox: true
+---
+
+# Ensimmäinen kuvaaja {#ensimmainen-kuvaaja}
+
+```{r}
+#| include: false
+# Synteettisen opetusaineiston valmistelu. Muokkaukset opetetaan päivänä 2.
+library(tidyverse)
+
+news <- NHSRdatasets::synthetic_news_data |>
+  mutate(
+    sex = factor(male, levels = 0:1,
+                 labels = c("Female", "Male")),
+    oxygen = factor(sup, levels = 0:1,
+                    labels = c("Room air", "Oxygen")),
+    avpu = factor(alert, levels = 0:3,
+                  labels = c("A", "V", "P", "U")),
+    outcome = factor(died, levels = 0:1,
+                     labels = c("Survived", "Died")),
+    risk = cut(NEWS, breaks = c(-Inf, 4, 6, Inf),
+               labels = c("Low (0-4)", "Medium (5-6)",
+                          "High (7+)"))
+  ) |>
+  select(age, sex, NEWS, risk, resp, sat, oxygen,
+         syst, dias, pulse, temp, avpu, died, outcome)
+options(width = 80)
+```
+
+::: {.tavoitteet}
+-   Opitaan `ggplot2`-paketin kerroslogiikka ja rakennetaan ensimmäinen hajontakuva
+-   Tutustutaan väreihin, läpinäkyvyyteen, sovituskäyrään ja estetiikkojen periytymiseen
+-   Opetellaan rajaamaan kuvaajan akselia turvallisesti zoomaamalla
+:::
+
+{{< kurssivideo paiva1-osa2 otsikko="Päivä 1, Osa 2: ggplot2-kielioppi, värit ja sovituskäyrä" kohdat="05:40–28:40" alku="340" >}}
+
+## Kuvaajan kielioppi
+
+{{< videokohta paiva1-osa2 kohdat="05:40–17:05" aihe="ggplot2: kuvaajan kielioppi" >}}
+
+Paketti `ggplot2` kuuluu tidyverseen, ja se on yksi tärkeimmistä syistä, miksi R:ää käytetään. Se perustuu ajatukseen **kuvaajan kieliopista** (*Grammar of Graphics*, Leland Wilkinsonin kirja vuodelta 1999, jonka pohjalta Hadley Wickham kehitti `ggplot2`:n). Jokaiselle kuviotyypille ei ole omaa erilaista komentoaan, vaan jokainen kuvaaja rakennetaan samoista kerroksista, jotka liitetään toisiinsa plusmerkillä (`+`). Samaan tapaan kuin lauseessa on subjekti, predikaatti ja objekti, kuvaajassa on aineisto, estetiikat ja geometria.
+
+![Kuvaaja rakentuu kerroksista alhaalta ylöspäin: ensin aineisto, sitten akselit/estetiikat, geometria ja tarvittaessa uudet kerrokset kuten sovituskäyrä.](../kuvat/ggplot-kerrokset.jpg){fig-alt="Kuvitus: neljä päällekkäistä läpinäkyvää tasoa. Alimpana taulukko, sen päällä akselit, pisteet ja käyrä." width="74%"}
+
+| | Osa | Kysymys | Esimerkki |
+|----|----|----|----|
+| 1 | Data | Mistä aineistosta? | `ggplot(news)` |
+| 2 | Estetiikat | Mikä muuttuja mihin? | `aes(x, y, colour)` |
+| 3 | Geometria | Millä muodolla? | `geom_point()` |
+| 4 | Paneelit | Jaetaanko osakuviin? | `facet_wrap()` |
+| 5 | Selitteet | Otsikot ja akselien nimet | `labs()` |
+| 6 | Teema | Ulkoasu | `theme_bw()` |
+
+Kuvaajaan tarvitaan aina kolme ensimmäistä osaa. Loput ovat viimeistelyä. Kun osat ovat erillisiä kerroksia, kuvaajaa voi täydentää ja muokata rivi kerrallaan aloittamatta alusta.
+
+::: {.callout-tip title="Mistä näkee kaikki käytettävissä olevat geometrit?"}
+Kun `ggplot2` on ladattu, saat listan kaikista `geom_`-funktioista suoraan R:n konsolissa:
+
+``` r
+ls("package:ggplot2", pattern = "^geom_")
+```
+
+Visuaaliset esimerkit ja tulostettavan lunttilapun (*cheatsheet*) löydät sivustolta [ggplot2.tidyverse.org](https://ggplot2.tidyverse.org/). Useimmista suosituista R-paketeista löytyy myös selkeä käyttöopas (*vignette*) hakemalla hakukoneella paketin nimen ja sanan *vignette*.
+:::
+
+## Hajontakuva osa kerrallaan
+
+Kysymys: nouseeko systolinen verenpaine iän myötä? Rakennetaan kuvaaja kerros kerrallaan, jotta näet tarkasti, mitä kukin osa tekee.
+
+**1. Data.** Ensin kerrotaan, mitä aineistoa käytetään. Tuloksena on tyhjä harmaa kangas: R tietää aineiston, mutta ei vielä, mitä sarakkeita siitä piirretään.
+
+```{r}
+#| label: A1
+#| fig-alt: "Tyhjä harmaa kuvaajapohja. Aineisto on valittu, mutta akselit ja pisteet puuttuvat vielä."
+ggplot(data = news)
+```
+
+**2. Estetiikat.** Funktio `aes()` (*aesthetics*) yhdistää aineiston sarakkeen johonkin kuvan näkyvään ominaisuuteen (x-paikkaan, y-paikkaan, väriin, kokoon tai muotoon). Tässä ikä (`age`) menee x-akselille ja systolinen paine (`syst`) y-akselille. Akselit ja asteikot ilmestyvät, mutta pisteitä ei vielä ole, koska muoto puuttuu.
+
+```{r}
+#| label: A2
+#| fig-alt: "Harmaa kuvaajapohja, jonka x-akselilla on ikä ja y-akselilla systolinen verenpaine. Pisteitä ei vielä piirretä."
+ggplot(data = news, aes(x = age, y = syst))
+```
+
+**3. Geometria.** Geometria kertoo, millä muodolla havainnot piirretään. `geom_point()` piirtää jokaisen potilaan pisteenä. Kerros liitetään edelliseen plusmerkillä (`+`):
+
+```{r}
+#| label: A3
+ggplot(data = news, aes(x = age, y = syst)) +
+  geom_point()
+```
+
+Tässä synteettisessä aineistossa iän ja verenpaineen yhteys on hyvin heikko.
+
+**Lyhyempi kirjoitusasu.** Argumenttien nimet `data =`, `x =` ja `y =` voi jättää pois, kun järjestys on tuttu (ensin aineisto, sitten `aes(x, y)`). Lopputulos on täsmälleen sama, ja tästä eteenpäin käytetään tätä lyhyttä muotoa:
+
+```{r}
+#| label: A4
+ggplot(news, aes(age, syst)) +
+  geom_point()
+```
+
+### Miltä ajaminen näyttää Positronissa?
+
+Kun ajat `ggplot`-solun Positronissa, valmis kuva ilmestyy oikean alakulman **Plots**-paneeliin. Alla olevassa kuvassa konsolissa näkyy myös tyypillinen aloittelijan virhe. Komennosta `ggplot(news(age, pulse))` puuttuvat pilkku ja `aes()`, joten R ei etsi saraketta `pulse` aineiston `news` sisältä vaan erillistä `pulse`-nimistä objektia, jota ei ole. Tuloksena on punainen ilmoitus `object 'pulse' not found`. Sarakkeiden nimet toimivat vain `aes()`-funktion sisällä:
+
+![Valmis hajontakuva ilmestyy Positronin oikean alakulman Plots-paneeliin. Konsolissa näkyy ensin virheellinen komento `ggplot(news(age, pulse))` ja sen virheilmoitus `object 'pulse' not found`, sitten korjattu komento `ggplot(news, aes(age, pulse)) + geom_point()`.](../kuvat/positron-ggplot-virhe.png){fig-alt="Positronin ikkuna, jossa editorissa on ggplot(news, aes(age, pulse)) + geom_point(), oikealla alhaalla Plots-paneelissa hajontakuvio ja konsolissa aiempi virhe object pulse not found."}
+
+::: {.callout-important title="Plus kuuluu rivin loppuun"}
+Jos plusmerkki (`+`) on seuraavan rivin alussa, R luulee ensimmäisen rivin olevan valmis komento ja pysähtyy virheeseen.
+
+```{r}
+#| error: true
+#| fig-show: hide
+ggplot(news, aes(age, syst))
+  + geom_point()
+```
+
+Virheilmoitus kertoo syyn suoraan: *Did you accidentally put `+` on a new line?*
+:::
+
+::: {.callout-note title="Konsolissa näkyy + eikä >"}
+Jos konsolin rivin alussa on `>`-merkin sijaan `+`, R odottaa edellisen komennon jatkoa — yleensä jokin loppusulku `)` tai lainausmerkki `"` puuttuu. Keskeytä keskeneräinen komento napsauttamalla konsolia ja painamalla [Esc]{.avain} (tai [Ctrl]{.avain} + [C]{.avain}), korjaa rivi editorissa ja aja solu uudelleen.
+:::
+
+::: {.harjoitus}
+1.  Kirjoita omaan `paiva1.qmd`-muistikirjaasi hajontakuva: x-akselille ikä (`age`) ja y-akselille systolinen paine (`syst`).
+2.  Aja solu (**Run Cell**) ja katso kuvaa *Plots*-paneelissa.
+3.  Vaihda y-akselille syke (`pulse`) ja aja solu uudelleen.
+
+::: {.callout-note collapse="true" title="Malliratkaisu"}
+```{r}
+ggplot(news, aes(age, pulse)) +
+  geom_point()
+```
+:::
+:::
+
+## Väri ja muut estetiikat
+
+{{< videokohta paiva1-osa2 kohdat="17:05–28:40" aihe="väri, läpinäkyvyys ja sovituskäyrä" >}}
+
+Kolmas muuttuja saadaan kuvaan mukaan värillä. Sekä brittiläinen `colour` että amerikkalainen `color` toimivat `ggplot2`:ssa täsmälleen samalla tavalla. Kun `colour` kirjoitetaan `aes()`-funktion sisälle, väri määräytyy muuttujan arvojen mukaan ja R tekee selitteen (*legend*) automaattisesti:
+
+```{r}
+#| label: B1
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point()
+```
+
+Kun värimuuttuja on **luku** (kuten `NEWS`), R käyttää erillisten värien sijaan **liukuväriä**:
+
+```{r}
+#| label: B2
+ggplot(news, aes(age, syst, colour = NEWS)) +
+  geom_point()
+```
+
+Liukuväri on siis aina merkki siitä, että R pitää muuttujaa lukuna. Jos odotit erillisiä ryhmävärejä ja sait liukuvärin, muuttuja täytyy muuttaa luokaksi (`factor`). Se opetellaan päivänä 2.
+
+### Kiinteä väri
+
+Kun kaikille pisteille halutaan yksi ja sama väri, väri annetaan `aes()`:n **ulkopuolella** geometrian argumenttina. Värin voi antaa englanninkielisellä nimellä (kuten `"steelblue"`) tai HEX-värikoodilla (`"#0072B2"`):
+
+```{r}
+#| label: B3
+ggplot(news, aes(age, syst)) +
+  geom_point(colour = "steelblue")
+```
+
+Jos kiinteän värin kirjoittaa vahingossa `aes()`:n **sisään**, R luulee tekstiä `"steelblue"` luokkamuuttujaksi, värittää pisteet oletuspunaisella ja tekee kuvan reunaan turhan selitteen:
+
+```{r}
+#| label: B4
+ggplot(
+  news,
+  aes(age, syst, colour = "steelblue")
+) +
+  geom_point()
+```
+
+**Muistisääntö:** `aes()`:n sisällä väri tulee **muuttujasta**, ulkopuolella se on **sama kaikille**.
+
+### Läpinäkyvyys, muoto ja koko
+
+Kun aineistossa on 1 000 potilasta, pisteet osuvat helposti päällekkäin ja tiheimmät alueet sulautuvat tasaiseksi massaksi. Argumentti `alpha` säätää pisteiden peittävyyttä välillä `0–1` (`0` = täysin näkymätön, `1` = täysin peittävä; esimerkiksi `alpha = 0.3` on 30 % peittävä). Päällekkäiset pisteet piirtyvät nyt tummempina, jolloin havaintojen tiheys erottuu:
+
+```{r}
+#| label: B5
+ggplot(news, aes(age, syst)) +
+  geom_point(
+    colour = "steelblue",
+    alpha = 0.3
+  )
+```
+
+Pitkä komento kannattaa jakaa usealle riville pilkun kohdalta. Koodia on silloin helpompi lukea ja muokata.
+
+Värin lisäksi `aes()`-kutsuun voi sitoa muitakin visuaalisia ominaisuuksia:
+
+-   **`shape`** vaihtaa pisteen muotoa luokkamuuttujan mukaan (erittäin hyödyllinen mustavalkoisissa lehtikuvissa).
+-   **`size`** säätää pisteen kokoa jatkuvan muuttujan mukaan.
+-   **`alpha`** voidaan sitoa myös muuttujaan, jolloin suurempi arvo piirtyy tummempana.
+
+Yhteen kuvaajaan kannattaa kuitenkin harvoin laittaa enempää kuin **kolme tai neljä** muuttujaa kerralla. Sen jälkeen kuvaa on vaikea tulkita. Esimerkki muodon (`shape`) käytöstä on luvun [Jakaumat ja ryhmät](jakaumat-ja-ryhmat.qmd) lopussa.
+
+## Käyrä ja suora
+
+Kuvaajaan voi lisätä useita geometrioita päällekkäin plusmerkillä. `geom_smooth()` piirtää pisteiden läpi tasoitetun käyrän, jonka ympärillä oleva harmaa vyö kuvaa käyrän **95 %:n luottamusväliä**:
+
+```{r}
+#| label: C1
+#| message: true
+ggplot(news, aes(age, syst)) +
+  geom_point() +
+  geom_smooth()
+```
+
+Konsoliin tulostuva viesti (`using method = 'gam'`) kertoo vain, millä tasoitusmenetelmällä R laski käyrän (alle 1 000 havainnolla `loess`, tuhannesta alkaen `gam`). Se on tavallinen tiedote, ei virhe.
+
+Suoran lineaarisen regressioviivan saat argumentilla `method = "lm"` (*linear model*). Voit halutessasi vaihtaa myös suoran värin tai piilottaa luottamusvälin (`se = FALSE`):
+
+```{r}
+#| label: C2
+ggplot(news, aes(age, syst)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+```
+
+::: {.harjoitus}
+Piirrä hajontakuva, jossa:
+
+-   x-akselilla on ikä (`age`)
+-   y-akselilla on syke (`pulse`)
+-   väri kertoo, saiko potilas lisähappea (`oxygen`).
+
+::: {.callout-tip collapse="true" title="Vihje"}
+Lähde liikkeelle ylemmästä kuvasta, jossa väri tuli sukupuolesta (`sex`), ja vaihda vain kaksi sarakkeen nimeä.
+:::
+
+::: {.callout-note collapse="true" title="Malliratkaisu"}
+```{r}
+#| label: T1
+ggplot(news, aes(age, pulse, colour = oxygen)) +
+  geom_point()
+```
+:::
+:::
+
+## Estetiikkojen periytyminen ja zoomaus
+
+Nämä kaksi periaatetta ratkaisevat kaksi yleisintä yllätystä, joihin törmää heti omia kuvaajia tehdessä.
+
+### Missä `aes()` on, siellä se vaikuttaa
+
+{{< videokohta paiva1-osa2 kohdat="22:01–28:40" aihe="aes()-periytyminen" >}}
+
+`ggplot()`-kutsun sisällä annetut estetiikat **periytyvät kaikille** seuraaville kerroksille. Kun `colour = sex` on `ggplot()`-rivillä, sekä pisteet että regressiosuorat jakautuvat sukupuolittain:
+
+```{r}
+#| label: C3
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+```
+
+Jos taas haluat värittää pisteet sukupuolen mukaan mutta sovittaa **koko aineistolle yhden yhteisen suoran**, siirrä `aes(colour = sex)` pelkän `geom_point()`-kerroksen sisään:
+
+```{r}
+#| label: C4
+ggplot(news, aes(age, syst)) +
+  geom_point(aes(colour = sex)) +
+  geom_smooth(method = "lm")
+```
+
+### Zoomaus: `coord_cartesian()` vs. `ylim()` {#zoomaus}
+
+{{< videokohta paiva1-osa3 kohdat="10:02–11:49" aihe="zoomaus: ylim vs. coord_cartesian" >}}
+
+Kun haluat rajata kuvaajan akselia, esimerkiksi tarkastella lähemmin systolista verenpainetta välillä 100–150 mmHg, käytä funktiota `coord_cartesian()`. Se toimii kuin suurennuslasi: näkyvä ikkuna rajataan, mutta kaikki 1 000 havaintoa pysyvät mukana regressiosuoran tai laatikkokuvion laskennassa:
+
+```{r}
+#| label: C5
+ggplot(news, aes(age, syst)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  coord_cartesian(ylim = c(100, 150))
+```
+
+`ylim(100, 150)` ja `xlim()` näyttävät ensisilmäyksellä tekevän saman, mutta todellisuudessa ne **poistavat rajojen ulkopuoliset potilaat aineistosta ennen tilastollista laskentaa**. Tässä esimerkissä `ylim(100, 150)` pudottaa pois **317 potilasta 1 000:sta (32 %)**, jolloin regressiosuoran kulmakerroin muuttuu täysin vääräksi (laskee 0,21:stä 0,09:ään mmHg/vuosi). R antaa tästä konsoliin varoituksen poistetuista riveistä:
+
+```{r}
+#| label: C6
+#| warning: true
+ggplot(news, aes(age, syst)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  ylim(100, 150)
+```
+
+::: {.callout-warning title="Muistisääntö zoomaukseen"}
+Käytä kuvaajan rajaamiseen aina `coord_cartesian(xlim = ..., ylim = ...)`, älä `xlim()`- tai `ylim()`-komentoja.
+:::
+
+## Yhteenveto
+
+-   Kuvaajaan tarvitaan kolme osaa: `ggplot(aineisto, aes(x, y)) + geom_...()`.
+-   Plusmerkki (`+`) kuuluu aina edellisen rivin loppuun.
+-   `aes()`:n sisällä väri/muoto/koko tulee **muuttujasta**, ulkopuolella se on **sama kaikille**.
+-   `ggplot()`-rivin `aes()` periytyy kaikille kerroksille; yksittäisen `geom_*()`-kerroksen `aes()` koskee vain sitä kerrosta.
+-   Käytä `coord_cartesian()`-funktiota kuvaajan rajaamiseen, jotta havaintoja ei menetetä.
+
+<!-- Luotu automaattisesti kirjan lähteistä. Muutokset tehdään lähdetiedostoon. -->

@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fi" xml:lang="fi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Työympäristö – Käytännönläheinen R kliinikolle</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../paiva1/aineisto.html" rel="next">
+<link href="../paiva1/index.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8903823511f73cebfa7300b99f59be8b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3d9555593aa90efa1f2d9c5d611486c8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ei tuloksia",
+    "search-matching-documents-text": "tulokset",
+    "search-copy-link-title": "Kopioi linkki hakuun",
+    "search-hide-matches-text": "Piilota loput tulokset",
+    "search-more-match-text": "tulos tässä dokumentissa",
+    "search-more-matches-text": "tulosta tässä dokumentissa",
+    "search-clear-button-title": "Tyhjennä",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Peruuta",
+    "search-submit-button-title": "Lähetä",
+    "search-label": "Hae"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Vaihda sivupalkki" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../paiva1/index.html">Päivä 1 · Työympäristö ja kuvaajat</a></li><li class="breadcrumb-item"><a href="../paiva1/tyoymparisto.html"><span class="chapter-title">Työympäristö</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Vaihda sivupalkki" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Hae" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Käytännönläheinen R kliinikolle</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/finnemakatemia/r-kurssi" title="Lähdekoodi" class="quarto-navigation-tool px-1" aria-label="Lähdekoodi"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Hae"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tervetuloa</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Ennen kurssia</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Vaihda osio">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ennen-kurssia.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Asennukset ja ensimmäinen koodi</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Päivä 1 · Työympäristö ja kuvaajat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Vaihda osio">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Päivä 1: aloita tästä</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/tyoymparisto.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Työympäristö</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/aineisto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Aineisto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/ensimmainen-kuvaaja.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ensimmäinen kuvaaja</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/jakaumat-ja-ryhmat.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Jakaumat ja ryhmät</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/viimeistely.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Viimeistely ja tallennus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/kertaus.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kertaus: arvaa koodi</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/koodiesimerkit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Päivä 1 · Kaikki koodiesimerkit</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Seuraavat päivät</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Vaihda osio">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tulossa.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Päivät 2–5</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Liitteet</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Vaihda osio">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lataukset.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lataukset</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../liitteet/nappaimet.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Näppäinoikotiet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../liitteet/virheet.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kun koodi ei toimi</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../liitteet/projektit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kansiot ja projektit</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tällä sivulla</h2>
+   
+  <ul>
+  <li><a href="#r-ja-positron" id="toc-r-ja-positron" class="nav-link active" data-scroll-target="#r-ja-positron">R ja Positron</a></li>
+  <li><a href="#positronin-käyttöliittymä" id="toc-positronin-käyttöliittymä" class="nav-link" data-scroll-target="#positronin-käyttöliittymä">Positronin käyttöliittymä</a></li>
+  <li><a href="#konsoli-laskimena" id="toc-konsoli-laskimena" class="nav-link" data-scroll-target="#konsoli-laskimena">Konsoli laskimena</a></li>
+  <li><a href="#arvo-talteen-nimellä-ja-variables-paneeli" id="toc-arvo-talteen-nimellä-ja-variables-paneeli" class="nav-link" data-scroll-target="#arvo-talteen-nimellä-ja-variables-paneeli">Arvo talteen nimellä ja <em>Variables</em>-paneeli</a></li>
+  <li><a href="#monta-arvoa-vektori-ja-funktio" id="toc-monta-arvoa-vektori-ja-funktio" class="nav-link" data-scroll-target="#monta-arvoa-vektori-ja-funktio">Monta arvoa, vektori ja funktio</a></li>
+  <li><a href="#ohjeen-hakeminen-ja-kirjoitusvihjeet" id="toc-ohjeen-hakeminen-ja-kirjoitusvihjeet" class="nav-link" data-scroll-target="#ohjeen-hakeminen-ja-kirjoitusvihjeet">Ohjeen hakeminen ja kirjoitusvihjeet</a></li>
+  <li><a href="#quarto-dokumentti-koodi-ja-muistiinpanot-talteen" id="toc-quarto-dokumentti-koodi-ja-muistiinpanot-talteen" class="nav-link" data-scroll-target="#quarto-dokumentti-koodi-ja-muistiinpanot-talteen">Quarto-dokumentti: koodi ja muistiinpanot talteen</a>
+  <ul class="collapse">
+  <li><a href="#text-editor-vs.-quarto-visual-editor" id="toc-text-editor-vs.-quarto-visual-editor" class="nav-link" data-scroll-target="#text-editor-vs.-quarto-visual-editor">Text Editor vs.&nbsp;Quarto Visual Editor</a></li>
+  <li><a href="#koodin-ajaminen-ja-preview" id="toc-koodin-ajaminen-ja-preview" class="nav-link" data-scroll-target="#koodin-ajaminen-ja-preview">Koodin ajaminen ja Preview</a></li>
+  </ul></li>
+  <li><a href="#paketit-ja--merkintä" id="toc-paketit-ja--merkintä" class="nav-link" data-scroll-target="#paketit-ja--merkintä">Paketit ja <code>::</code>-merkintä</a>
+  <ul class="collapse">
+  <li><a href="#yksittäisen-funktion-kutsuminen-pakettifunktio" id="toc-yksittäisen-funktion-kutsuminen-pakettifunktio" class="nav-link" data-scroll-target="#yksittäisen-funktion-kutsuminen-pakettifunktio">Yksittäisen funktion kutsuminen: <code>paketti::funktio()</code></a></li>
+  </ul></li>
+  <li><a href="#yhteenveto" id="toc-yhteenveto" class="nav-link" data-scroll-target="#yhteenveto">Yhteenveto</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/finnemakatemia/r-kurssi/blob/main/paiva1/tyoymparisto.qmd" class="toc-action"><i class="bi bi-github"></i>Näytä lähdekoodi</a></li><li><a href="https://github.com/finnemakatemia/r-kurssi/issues/new" class="toc-action"><i class="bi empty"></i>Ilmoita ongelmasta</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../paiva1/index.html">Päivä 1 · Työympäristö ja kuvaajat</a></li><li class="breadcrumb-item"><a href="../paiva1/tyoymparisto.html"><span class="chapter-title">Työympäristö</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="tyoymparisto" class="quarto-section-identifier"><span class="chapter-title">Työympäristö</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="tavoitteet">
+<ul>
+<li>Tutustutaan Positronin käyttöliittymään ja keskeisiin paneeleihin</li>
+<li>Harjoitellaan R:n perusrakenteita: konsoli, muuttujat, vektorit ja funktiot</li>
+<li>Opetellaan käyttämään Quarto-muistikirjaa ja asentamaan R-paketteja</li>
+</ul>
+</div>
+<div class="kurssivideo-kehys"><div class="video-otsake">▶ <strong>Päivä 1, Osa 1: Positron ja R-perusteet</strong> <span class="video-kohdat">(11:56–34:20 ja 45:48–1:02:37)</span></div><div class="kurssivideo"><iframe src="https://www.youtube-nocookie.com/embed/Qaoskv2aiDo?start=716" title="Päivä 1, Osa 1: Positron ja R-perusteet" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div></div>
+<section id="r-ja-positron" class="level2">
+<h2 class="anchored" data-anchor-id="r-ja-positron">R ja Positron</h2>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=Qaoskv2aiDo&amp;t=716s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 1 · 11:56–16:32 <span class="video-aihe">(R, CRAN ja Positron)</span></a></div>
+<p><strong>R</strong> on ohjelmointikieli ja samalla ohjelma, joka tekee tilastollisen laskennan ja piirtää kuvaajat. Se on ilmainen ja avoin, ja sitä laajennetaan paketeilla: CRAN-arkistossa on yli 25 000 pakettia. Koska R on tilastotieteilijöiden kehittämä, uudet tilastomenetelmät ilmestyvät usein ensimmäisenä R:ään. R pohjautuu vanhempaan S-kieleen, ja nimi tulee sen kehittäjien Ross Ihakan ja Robert Gentlemanin etunimistä.</p>
+<p><strong>Positron</strong> on kehitysympäristö (<em>IDE</em>, Integrated Development Environment), jossa R:ää käytetään. R:ää voisi periaatteessa käyttää pelkällä tekstieditorilla ja komentorivillä, mutta Positron kokoaa koodin, tulokset, muuttujat ja kuvaajat yhteen ikkunaan.</p>
+<p>Hyvä muistisääntö on ajatella helikopteria: <strong>R on moottori</strong>, joka tekee laskennan, ja <strong>Positron on ohjaamo</strong>, josta moottoria ohjataan.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/moottori-ja-ohjaamo.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="R on moottori ja Positron on ohjaamo."><img src="../kuvat/moottori-ja-ohjaamo.jpg" class="img-fluid figure-img" style="width:68.0%" alt="Kuvitus helikopterin läpileikkauksesta, jossa moottori ja ohjaamo on korostettu."></a></p>
+<figcaption>R on moottori ja Positron on ohjaamo.</figcaption>
+</figure>
+</div>
+</section>
+<section id="positronin-käyttöliittymä" class="level2">
+<h2 class="anchored" data-anchor-id="positronin-käyttöliittymä">Positronin käyttöliittymä</h2>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=Qaoskv2aiDo&amp;t=992s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 1 · 16:32–24:03 <span class="video-aihe">(käyttöliittymä)</span></a></div>
+<p>Kun avaat kurssikansiosi Positronissa (<strong>File → Open Folder</strong>) ja napsautat vasemman reunan <strong>Explorer</strong>-paneelista tiedoston <code>paiva1.qmd</code> auki, ikkuna jakautuu neljään pääalueeseen. Lisäksi oikeassa yläkulmassa näkyy, mikä R-versio on käytössä ja mikä kansio on auki:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/positron-nelja-aluetta.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Positronin käyttöliittymän viisi keskeistä osaa: 1) Editori, 2) Konsoli, 3) Muuttujat, 4) Kuvaajat ja 5) aktiivinen R-versio sekä avoin työkansio."><img src="../kuvat/positron-nelja-aluetta.png" class="img-fluid figure-img" alt="Positronin ikkuna, jossa paiva1.qmd on auki ja viisi aluetta on merkitty numeroilla: 1 Editori, 2 Konsoli, 3 Muuttujat, 4 Kuvaajat ja 5 R-versio ja työkansio oikeassa yläkulmassa."></a></p>
+<figcaption>Positronin käyttöliittymän viisi keskeistä osaa: 1) Editori, 2) Konsoli, 3) Muuttujat, 4) Kuvaajat ja 5) aktiivinen R-versio sekä avoin työkansio.</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Editori (keskellä ylhäällä, Explorer-paneelin oikealla puolella):</strong> tähän kirjoitat ja tallennat pysyvän koodisi sekä muistiinpanosi (esimerkiksi <code>paiva1.qmd</code>).</li>
+<li><strong>Konsoli (editorin alapuolella):</strong> tässä R suorittaa koodin ja tulostaa vastaukset sekä mahdolliset virheilmoitukset. Kehotemerkki <code>&gt;</code> alareunassa tarkoittaa, että R on valmis ottamaan vastaan seuraavan komennon.</li>
+<li><strong>Muuttujat / <em>Variables</em> (oikealla ylhäällä, <em>Session</em>-välilehti):</strong> näyttää kaikki arvot, vektorit ja aineistot, jotka ovat juuri nyt R:n muistissa. Saman paneelin yläreunassa ovat myös välilehdet <strong>Help</strong> (funktioiden ohjeet) ja <strong>Viewer</strong> (Quarto-esikatselu).</li>
+<li><strong>Kuvaajat / <em>Plots</em> (oikealla alhaalla):</strong> tänne piirtyvät kaikki tekemäsi <code>ggplot2</code>-kuvaajat. Voit selata aiempia kuvia nuolipainikkeilla (<code>←</code> <code>→</code>) ja avata kuvan isommaksi.</li>
+<li><strong>R-versio ja työkansio (oikeassa yläkulmassa):</strong> pallomerkki ja R:n versionumero (esim. <code>R 4.6.2</code>) kertovat, että R-istunto on käynnissä. Vieressä näkyy avoin työkansio — kansio, johon R tallentaa kuvat ja josta se etsii tiedostoja.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled" title="Avaa aina koko kurssikansio (File → Open Folder)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Vihje</span>Avaa aina koko kurssikansio (File → Open Folder)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Avaa Positronissa aina koko kurssikansio (<strong>File → Open Folder</strong>) yksittäisen tiedoston sijaan. Silloin oikeassa yläkulmassa näkyy kansion nimi, vasemmasta <strong>Explorer</strong>-paneelista näet kaikki kansion tiedostot ja oletuksena R tallentaa luotavat tiedostot valittuun kansioon.</p>
+</div>
+</div>
+</section>
+<section id="konsoli-laskimena" class="level2">
+<h2 class="anchored" data-anchor-id="konsoli-laskimena">Konsoli laskimena</h2>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=Qaoskv2aiDo&amp;t=1443s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 1 · 24:03–34:20 <span class="video-aihe">(muuttujat, vektorit ja funktiot)</span></a></div>
+<p>Kokeillaan ensin R:ää suoraan konsolissa. Potilaan syke on 110/min ja systolinen verenpaine 85 mmHg. Sokki-indeksi on syke jaettuna systolisella paineella. Kirjoita lasku konsoliin <code>&gt;</code>-merkin perään ja paina <span class="avain">Enter</span>:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">110</span> <span class="sc">/</span> <span class="dv">85</span></span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 1.294118</code></pre>
+</div>
+</div>
+<p>R vastaa heti. Vastauksen alussa oleva <code>[1]</code> kertoo vain, että kyseessä on tuloksen ensimmäinen arvo (pidemmässä lukujonossa seuraavien rivien alussa olisi esimerkiksi <code>[15]</code>).</p>
+</section>
+<section id="arvo-talteen-nimellä-ja-variables-paneeli" class="level2">
+<h2 class="anchored" data-anchor-id="arvo-talteen-nimellä-ja-variables-paneeli">Arvo talteen nimellä ja <em>Variables</em>-paneeli</h2>
+<p>Pelkän laskun tulos katoaa heti ruudulta, ellei sitä tallenneta muistiin. Arvo tallennetaan nimelle <strong>sijoitusnuolella <code>&lt;-</code></strong>, joka luetaan <em>“saa arvokseen”</em>:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>syke <span class="ot">&lt;-</span> <span class="dv">110</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>systolinen <span class="ot">&lt;-</span> <span class="dv">85</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>syke <span class="sc">/</span> systolinen</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 1.294118</code></pre>
+</div>
+</div>
+<p>Kun ajat rivit, <code>syke</code> ja <code>systolinen</code> ilmestyvät oikean yläkulman <strong>Variables</strong>-paneeliin. Nyt voit käyttää nimiä uusissa laskuissa ilman, että lukuja tarvitsee kirjoittaa uudelleen. Muuttujan nimen saa valita vapaasti, kunhan se:</p>
+<ul>
+<li>alkaa kirjaimella (ei numerolla),</li>
+<li>ei sisällä välilyöntejä (käytä alaviivaa, esim. <code>sokki_indeksi</code>),</li>
+<li>muistaa kirjainkoon: R erottaa isot ja pienet kirjaimet (<code>Syke</code> ja <code>syke</code> ovat kaksi eri muuttujaa).</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled" title="Pikanäppäin sijoitusnuolelle">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Vihje</span>Pikanäppäin sijoitusnuolelle
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="avain">Option</span> + <span class="avain">-</span> (Windows: <span class="avain">Alt</span> + <span class="avain">-</span>) kirjoittaa sijoitusnuolen <code>&lt;-</code> välilyönteineen.</p>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/positron-muuttujat-ja-konsoli.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Muuttujat näkyvät oikean yläkulman Variables-paneelissa heti koodin ajon jälkeen. Kuvassa on kokeiltu hieman eri arvoja kuin tekstin esimerkeissä (sykkeet <- c(50, 60, 70) ja verenpaine <- 110). Editorissa koodisolun yläpuolella on Run Cell -painike, ja konsolissa näkyvät ajetut komennot tuloksineen. Punaisella merkitty roskakori tyhjentää vain R:n muistin, ei tiedostojasi."><img src="../kuvat/positron-muuttujat-ja-konsoli.png" class="img-fluid figure-img" alt="Positronin ikkuna, jossa koodisolu on ajettu: konsolissa näkyy mean(sykkeet) = 60, Variables-paneelissa näkyvät news, sykkeet ja verenpaine, ja paneelin oikean yläkulman roskakorikuvake on korostettu."></a></p>
+<figcaption>Muuttujat näkyvät oikean yläkulman Variables-paneelissa heti koodin ajon jälkeen. Kuvassa on kokeiltu hieman eri arvoja kuin tekstin esimerkeissä (<code>sykkeet &lt;- c(50, 60, 70)</code> ja <code>verenpaine &lt;- 110</code>). Editorissa koodisolun yläpuolella on <strong>Run Cell</strong> -painike, ja konsolissa näkyvät ajetut komennot tuloksineen. Punaisella merkitty roskakori tyhjentää vain R:n muistin, ei tiedostojasi.</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Mitä Variables-paneelin roskakoripainike tekee?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Huomautus</span>Mitä Variables-paneelin roskakoripainike tekee?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Muuttujat-paneelin oikeassa yläkulmassa oleva roskakori (<strong>Delete All Objects</strong>) tyhjentää kaikki muuttujat ja ladatut aineistot R:n muistista — myös esimerkiksi <code>news</code>-aineiston. Kiintolevyllä olevat tiedostot, Quarto-dokumentin koodi sekä ladatut paketit (<code>library(...)</code>) säilyvät silti täysin ennallaan. Saat aineiston takaisin muistiin ajamalla dokumentin valmistelusolun uudelleen.</p>
+</div>
+</div>
+</section>
+<section id="monta-arvoa-vektori-ja-funktio" class="level2">
+<h2 class="anchored" data-anchor-id="monta-arvoa-vektori-ja-funktio">Monta arvoa, vektori ja funktio</h2>
+<p>Yksittäisen luvun sijaan tutkimuksessa käsitellään yleensä kokonaisia lukusarjoja. Usean arvon sarja muodostetaan funktiolla <code>c()</code> (<em>combine</em> tai <em>concatenate</em>). Tällaista yksiulotteista arvosarjaa kutsutaan R:ssä <strong>vektoriksi</strong> — käytännössä myös potilastaulukon jokainen yksittäinen sarake on vektori.</p>
+<p>Vektorille voi laskea tunnuslukuja valmiilla funktioilla, kuten <code>mean()</code>:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sykkeet <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">72</span>, <span class="dv">88</span>, <span class="dv">110</span>, <span class="dv">95</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sykkeet)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 91.25</code></pre>
+</div>
+</div>
+<p>Kaikissa R:n funktioissa on sama yksinkertainen rakenne:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(sykkeet)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># │    └─ argumentti: mille funktio tehdään (voit antaa useita pilkulla erotettuna)</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># └────── funktion nimi: mitä tehdään</span></span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled" title="Koodin kommentointi #-merkillä">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Huomautus</span>Koodin kommentointi #-merkillä
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>R-koodissa risuaitamerkki <strong><code>#</code></strong> aloittaa kommentin: R jättää kaiken <code>#</code>-merkin jälkeen saman rivin loppuun asti ajamatta. Kommentteja käytetään koodin selittämiseen itselle ja muille lukijoille — joko omalla rivillään tai koodirivin lopussa (esim. <code>mean(sykkeet) # laskee keskiarvon</code>).</p>
+</div>
+</div>
+<ul>
+<li><strong>Funktion nimi</strong> kertoo, mitä tehdään (<code>mean</code>, <code>summary</code>, <code>ggplot</code>).</li>
+<li><strong>Sulut <code>()</code></strong> kertovat R:lle, että kyseessä on funktio. Ilman sulkuja R tulostaa funktion koodin eikä aja sitä.</li>
+<li><strong>Argumentit</strong> sulkujen sisällä kertovat, mille datalle ja millä asetuksilla funktio ajetaan.</li>
+</ul>
+<p>Positron ehdottaa funktioiden ja muuttujien nimiä automaattisesti kirjoittaessasi. Voit hyväksyä ehdotuksen painamalla <span class="avain">Tab</span> tai <span class="avain">Enter</span> — näin vältät kirjoitusvirheet.</p>
+</section>
+<section id="ohjeen-hakeminen-ja-kirjoitusvihjeet" class="level2">
+<h2 class="anchored" data-anchor-id="ohjeen-hakeminen-ja-kirjoitusvihjeet">Ohjeen hakeminen ja kirjoitusvihjeet</h2>
+<p>Funktioiden parametreja ei tarvitse opetella ulkoa. Positronissa on kolme nopeaa tapaa tarkistaa, mitä argumentteja funktio hyväksyy:</p>
+<ol type="1">
+<li><strong>Kysymysmerkki konsolissa:</strong> kirjoita <code>?</code> ja funktion nimi ilman sulkuja (esim. <code>?mean</code>). Ohjesivu aukeaa oikean yläpaneelin <strong>Help</strong>-välilehdelle.</li>
+<li><strong>Help-välilehti:</strong> napsauta oikean yläpaneelin <em>Help</em>-välilehteä ja hae funktion nimellä.</li>
+<li><strong>Automaattinen kirjoitusvihje:</strong> kun kirjoitat funktion nimen ja avaavan sulun <code>(</code>, Positron näyttää heti ponnahdusikkunassa funktion argumentit ja lyhyen selityksen.</li>
+</ol>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>?mean</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/positron-ohje-ja-plots.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Kun kirjoitat aes(, Positron näyttää funktion argumentit ja kuvauksen ponnahdusikkunassa. Oikealla alhaalla Plots-paneelissa on viimeisin kuvaaja ja sen alla pienoiskuvat aiemmista kuvista. Vasemmalla alhaalla konsolin virheilmoitus unexpected '=' johtuu kirjoitusvirheestä 0.2, = height: ylimääräinen = pilkun jälkeen. Alin rivi on korjattu komento."><img src="../kuvat/positron-ohje-ja-plots.png" class="img-fluid figure-img" alt="Positronin ikkuna, jossa koodirivin yläpuolella näkyy aes(x, y, ...)-funktion ohjeikkuna, oikealla alhaalla Plots-paneelissa laatikkokuvio ja vasemmalla alhaalla konsolin punainen virheilmoitus."></a></p>
+<figcaption>Kun kirjoitat <code>aes(</code>, Positron näyttää funktion argumentit ja kuvauksen ponnahdusikkunassa. Oikealla alhaalla Plots-paneelissa on viimeisin kuvaaja ja sen alla pienoiskuvat aiemmista kuvista. Vasemmalla alhaalla konsolin virheilmoitus <code>unexpected '='</code> johtuu kirjoitusvirheestä <code>0.2, = height</code>: ylimääräinen <code>=</code> pilkun jälkeen. Alin rivi on korjattu komento.</figcaption>
+</figure>
+</div>
+<p>Ohjesivut voivat aluksi tuntua teknisiltä. Rullaa suoraan ohjesivun loppuun kohtaan <strong>Examples</strong>. Valmiit koodiesimerkit ovat yleensä nopein tapa ymmärtää funktion käyttö.</p>
+</section>
+<section id="quarto-dokumentti-koodi-ja-muistiinpanot-talteen" class="level2">
+<h2 class="anchored" data-anchor-id="quarto-dokumentti-koodi-ja-muistiinpanot-talteen">Quarto-dokumentti: koodi ja muistiinpanot talteen</h2>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=Qaoskv2aiDo&amp;t=2748s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 1 · 45:48–59:26 <span class="video-aihe">(koodin ajaminen, oikotiet ja Quarto)</span></a></div>
+<p>Konsoli on kuin laskimen näyttö: se unohtaa kaiken, kun suljet Positronin. Siksi kaikki säilytettävä koodi kirjoitetaan tiedostoon.</p>
+<p>R:ssä on kaksi yleistä tiedostomuotoa:</p>
+<ul>
+<li><strong>R-skripti (<code>.R</code>)</strong> sisältää pelkkää koodia ja <code>#</code>-merkillä alkavia kommenttirivejä.</li>
+<li><strong>Quarto-dokumentti (<code>.qmd</code>)</strong> yhdistää tavallisen tekstin, R-koodisolut ja niiden tulokset (taulukot ja kuvaajat) samaan tiedostoon. Siitä voi tuottaa yhdellä painalluksella siistin HTML-, Word- tai PDF-raportin.</li>
+</ul>
+<p>Quarto on R Markdownin seuraaja. Quarto-dokumentti on kuin Word-dokumentti, jossa tekstin välissä on taulukoiden ja kuvien lisäksi koodi, joka ne tuottaa. Kun dokumentti ajetaan uudelleen, tulokset ja kuvaajat päivittyvät. Esimerkiksi päivystyksen vuosikertomuksen voi kirjoittaa kerran ja ajaa joka vuosi päättyneen vuoden aineistolla: potilasmäärät, hoitoajat ja kuvaajat päivittyvät itsestään.</p>
+<p>Tällä kurssilla käytetään Quarto-dokumenttia (<code>paiva1.qmd</code>). Siinä on kolme osaa:</p>
+<ol type="1">
+<li><strong>YAML-otsake</strong> tiedoston alussa kolmen viivan (<code>---</code>) välissä: otsikko, tekijä ja renderöintiasetukset.</li>
+<li><strong>Teksti:</strong> omat muistiinpanosi tavallisena tekstinä. Rivin alussa oleva <code>##</code> tekee alaotsikon.</li>
+<li><strong>R-koodisolut:</strong> koodi, joka on rivien <code>```{r}</code> ja <code>```</code> välissä (kolme takahipsua, <em>backtick</em>). Solu lisätään helpoimmin pikanäppäimellä tai valikosta <strong>Insert Code Cell</strong>, joten merkkejä ei tarvitse kirjoittaa itse. Solun yläreunassa näkyy <strong>Run Cell</strong> -painike, joka ajaa solun koodin.</li>
+</ol>
+<div class="callout callout-style-default callout-warning callout-titled" title="Välilyönnit R-koodissa vs. YAML-otsakkeessa">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Varoitus</span>Välilyönnit R-koodissa vs.&nbsp;YAML-otsakkeessa
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>R-koodissa välilyönnit ovat yleensä vapaita ja parantavat luettavuutta: operaattoreiden (<code>&lt;-</code>, <code>=</code>, <code>+</code>) ja pilkkujen ympärille saa lisätä välilyöntejä ja pitkiä komentoja voi jakaa usealle riville. Varo vain, ettet katkaise muuttujan nimeä, lainausmerkeissä olevaa tekstiä tai sijoitusnuolta <code>&lt;-</code> (esimerkiksi <code>x &lt; - 5</code> tarkoittaa vertailua <em>“onko x pienempi kuin −5”</em>, ei sijoitusta).</p>
+<p>Sen sijaan Quarto-dokumentin alussa oleva <strong>YAML-otsake</strong> (<code>---</code>-viivojen välissä) on välilyönneille tarkka: pidä sisennykset ennallaan ja jätä välilyönti kaksoispisteen jälkeen (esim. <code>author: "Oma nimi"</code>), muuten dokumentin esikatselu voi keskeytyä virheeseen.</p>
+</div>
+</div>
+<section id="text-editor-vs.-quarto-visual-editor" class="level3">
+<h3 class="anchored" data-anchor-id="text-editor-vs.-quarto-visual-editor">Text Editor vs.&nbsp;Quarto Visual Editor</h3>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=Qaoskv2aiDo&amp;t=3566s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 1 · 59:26–1:02:37 <span class="video-aihe">(Preview ja Visual Editor)</span></a></div>
+<p>Positronissa voit muokata samaa <code>.qmd</code>-tiedostoa kahdessa eri tilassa. Tila vaihdetaan editorin oikeasta yläkulmasta valikosta, jossa lukee <strong>Text Editor</strong> tai <strong>Quarto Visual Editor</strong>:</p>
+<ul>
+<li><strong>Text Editor (lähdekooditila):</strong> näet kaikki merkinnät suoraan tekstinä (<code>##</code>, <code>```{r}</code>). Tämä on varmin ja yleisin tapa koodaamiseen.</li>
+<li><strong>Quarto Visual Editor:</strong> näyttää otsikot, lihavoinnit, taulukot ja tekstin muotoilupalkin samaan tapaan kuin Word, vaikka taustalla tiedosto pysyy edelleen tavallisena <code>.qmd</code>-tiedostona. Voit vaihtaa tilojen välillä milloin tahansa.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/positron-visual-editor.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Editorin oikeasta yläkulmasta (1) voit vaihtaa Text Editorin ja Word-tyylisen Quarto Visual Editorin välillä. Visual Editorissa yläreunaan tulee tuttu muotoilupalkki (2)."><img src="../kuvat/positron-visual-editor.png" class="img-fluid figure-img" alt="Positronin Quarto Visual Editor -näkymä, jossa yläoikean tilavalikko ja muotoilupalkki on merkitty numeroilla 1 ja 2."></a></p>
+<figcaption>Editorin oikeasta yläkulmasta (1) voit vaihtaa Text Editorin ja Word-tyylisen Quarto Visual Editorin välillä. Visual Editorissa yläreunaan tulee tuttu muotoilupalkki (2).</figcaption>
+</figure>
+</div>
+</section>
+<section id="koodin-ajaminen-ja-preview" class="level3">
+<h3 class="anchored" data-anchor-id="koodin-ajaminen-ja-preview">Koodin ajaminen ja Preview</h3>
+<p>Solun voi ajaa solun yläpuolella olevasta <strong>Run Cell</strong> -painikkeesta. Yksittäisen rivin tai monirivisen komennon saa ajettua viemällä kursorin sille ja painamalla <span class="avain">Cmd</span> + <span class="avain">Enter</span>. Tärkeimmät näppäinoikotiet Positronissa:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Toiminto</th>
+<th>Mac</th>
+<th>Windows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lisää uusi R-solu (<em>Insert Code Cell</em>)</td>
+<td><span class="avain">Cmd</span> + <span class="avain">Shift</span> + <span class="avain">I</span></td>
+<td><span class="avain">Ctrl</span> + <span class="avain">Shift</span> + <span class="avain">I</span></td>
+</tr>
+<tr class="even">
+<td>Aja nykyinen rivi tai valinta</td>
+<td><span class="avain">Cmd</span> + <span class="avain">Enter</span></td>
+<td><span class="avain">Ctrl</span> + <span class="avain">Enter</span></td>
+</tr>
+<tr class="odd">
+<td>Aja koko koodisolu</td>
+<td><span class="avain">Cmd</span> + <span class="avain">Shift</span> + <span class="avain">Enter</span></td>
+<td><span class="avain">Ctrl</span> + <span class="avain">Shift</span> + <span class="avain">Enter</span></td>
+</tr>
+<tr class="even">
+<td>Aja kaikki solut</td>
+<td><span class="avain">Cmd</span> + <span class="avain">Option</span> + <span class="avain">R</span></td>
+<td><span class="avain">Ctrl</span> + <span class="avain">Alt</span> + <span class="avain">R</span></td>
+</tr>
+<tr class="odd">
+<td>Tallenna tiedosto</td>
+<td><span class="avain">Cmd</span> + <span class="avain">S</span></td>
+<td><span class="avain">Ctrl</span> + <span class="avain">S</span></td>
+</tr>
+<tr class="even">
+<td>Esikatsele valmis HTML-sivu (<strong>Preview</strong>)</td>
+<td><span class="avain">Cmd</span> + <span class="avain">Shift</span> + <span class="avain">K</span></td>
+<td><span class="avain">Ctrl</span> + <span class="avain">Shift</span> + <span class="avain">K</span></td>
+</tr>
+</tbody>
+</table>
+<p>Kun painat editorin yläreunasta <strong>Preview</strong>, Quarto käynnistää uuden, tyhjän R-istunnon, ajaa kaikki dokumentin solut ylhäältä alas ja kokoaa tekstin, koodin ja kuvaajat valmiiksi HTML-sivuksi oikean puolen <strong>Viewer</strong>-paneeliin:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/positron-quarto-preview.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Preview-painike (1) renderöi Quarto-dokumentin puhtaassa istunnossa valmiiksi HTML-sivuksi oikean puolen Viewer-paneeliin (2)."><img src="../kuvat/positron-quarto-preview.png" class="img-fluid figure-img" alt="Positronin ikkuna, jossa vasemmalla näkyy paiva1.qmd ja Preview-painike (1), ja oikealla Viewer-paneelissa valmiiksi renderöity HTML-sivu (2)."></a></p>
+<figcaption>Preview-painike (1) renderöi Quarto-dokumentin puhtaassa istunnossa valmiiksi HTML-sivuksi oikean puolen Viewer-paneeliin (2).</figcaption>
+</figure>
+</div>
+<p>Tästä seuraa tärkeä sääntö: <strong>dokumentin on sisällettävä kaikki koodi, jota se tarvitsee</strong> (myös <code>library()</code>-lataukset ja aineiston luonnin). Jos olet luonut muuttujan vain konsolissa, Preview ei löydä sitä. Vältä myös jättämästä interaktiivista <code>View()</code>-komentoa renderöitävään soluun, koska HTML-sivulla ei ole Positronin taulukkoikkunaa.</p>
+<div class="harjoitus">
+<ol type="1">
+<li>Avaa <code>paiva1.qmd</code> Positronissa. Jos et ole vielä ladannut sitä, hae se sivulta <a href="../paiva1/index.html">Päivä 1: aloita tästä</a>.</li>
+<li>Kirjoita oma nimesi tiedoston alun riville <code>author:</code>.</li>
+<li>Siirry otsikon <em>Ensimmäiset komennot</em> alle ja lisää uusi R-solu (<span class="avain">Cmd</span> + <span class="avain">Shift</span> + <span class="avain">I</span> tai Windowsissa <span class="avain">Ctrl</span> + <span class="avain">Shift</span> + <span class="avain">I</span>).</li>
+<li>Kirjoita soluun sokki-indeksin lasku: tallenna syke 110 nimelle <code>syke</code> ja verenpaine 85 nimelle <code>systolinen</code>, ja jaa ne keskenään.</li>
+<li>Aja solu (<strong>Run Cell</strong>), kirjoita solun alle lyhyt muistiinpano tuloksesta, tallenna (<span class="avain">Cmd</span> + <span class="avain">S</span> / <span class="avain">Ctrl</span> + <span class="avain">S</span>) ja kokeile <strong>Preview</strong>-painiketta.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Malliratkaisu">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Huomautus</span>Malliratkaisu
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>syke <span class="ot">&lt;-</span> <span class="dv">110</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>systolinen <span class="ot">&lt;-</span> <span class="dv">85</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>syke <span class="sc">/</span> systolinen</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="paketit-ja--merkintä" class="level2">
+<h2 class="anchored" data-anchor-id="paketit-ja--merkintä">Paketit ja <code>::</code>-merkintä</h2>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=Qaoskv2aiDo&amp;t=2060s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 1 · 34:20–45:48 <span class="video-aihe">(paketit ladataan valmistelusolun yhteydessä)</span></a></div>
+<p>Paketti on kokoelma valmiita funktioita (ja joskus myös harjoitusaineistoja). Pakettien käytössä on kaksi vaihetta, jotka menevät aluksi helposti sekaisin:</p>
+<ol type="1">
+<li><strong>Asennus</strong> hakee paketin CRAN-arkistosta omalle koneellesi. Tämä tehdään <strong>vain kerran</strong>: <code>install.packages("tidyverse")</code>.</li>
+<li><strong>Lataus</strong> ottaa paketin käyttöön nykyiseen R-istuntoon. Tämä tehdään <strong>joka kerta</strong>, kun avaat Positronin tai kirjoitat uuden Quarto-dokumentin: <code>library(tidyverse)</code>.</li>
+</ol>
+<p>Vertaus puhelimeen toimii hyvin: sovellus ladataan sovelluskaupasta (CRAN) koneelle kerran, mutta se avataan aina kun sitä halutaan käyttää.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>#&gt; ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+#&gt; ✔ dplyr     1.2.1     ✔ readr     2.2.0
+#&gt; ✔ forcats   1.0.1     ✔ stringr   1.6.0
+#&gt; ✔ ggplot2   4.0.4     ✔ tibble    3.3.1
+#&gt; ✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+#&gt; ✔ purrr     1.2.2     
+#&gt; ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+#&gt; ✖ dplyr::filter() masks stats::filter()
+#&gt; ✖ dplyr::lag()    masks stats::lag()
+#&gt; ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+</div>
+<p>Latauksen jälkeen konsoliin tulostuu lista ladatuista paketeista sekä muutama rivi otsikolla <em>Conflicts</em>. <strong>Ne eivät ole virheitä.</strong> Ne kertovat vain, että kahdessa eri paketissa sattuu olemaan samanniminen funktio (esimerkiksi <code>dplyr::filter()</code> korvaa R:n perusfunktion <code>stats::filter()</code>).</p>
+<section id="yksittäisen-funktion-kutsuminen-pakettifunktio" class="level3">
+<h3 class="anchored" data-anchor-id="yksittäisen-funktion-kutsuminen-pakettifunktio">Yksittäisen funktion kutsuminen: <code>paketti::funktio()</code></h3>
+<p>Jos haluat käyttää varmasti tietyn paketin funktiota tai kutsua yhtä funktiota lataamatta koko pakettia <code>library()</code>-komennolla, kirjoita paketin nimi, kaksi kaksoispistettä ja funktion nimi, esimerkiksi <code>ggplot2::ggplot()</code> tai <code>skimr::skim(news)</code>. Paketin täytyy silti olla asennettuna koneelle, mutta sitä ei tarvitse ladata muistiin erikseen.</p>
+<p><strong>Tidyverse</strong> on yhdeksän ydinpaketin kokonaisuus, joka on suunniteltu toimimaan samalla johdonmukaisella logiikalla. Yksi <code>library(tidyverse)</code> lataa tärkeimmät paketit kerralla:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Paketti</th>
+<th>Tehtävä</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ggplot2</code></td>
+<td>kuvaajat</td>
+</tr>
+<tr class="even">
+<td><code>dplyr</code></td>
+<td>aineiston suodatus ja muokkaus</td>
+</tr>
+<tr class="odd">
+<td><code>readr</code></td>
+<td>aineiston lukeminen tiedostoista (CSV ym.)</td>
+</tr>
+<tr class="even">
+<td><code>tidyr</code></td>
+<td>taulukon muodon muuttaminen</td>
+</tr>
+<tr class="odd">
+<td><code>forcats</code></td>
+<td>luokkamuuttujien (<em>factor</em>) hallinta</td>
+</tr>
+<tr class="even">
+<td><code>stringr</code></td>
+<td>tekstin käsittely</td>
+</tr>
+<tr class="odd">
+<td><code>lubridate</code></td>
+<td>päivämäärät ja kellonajat</td>
+</tr>
+<tr class="even">
+<td><code>tibble</code></td>
+<td>taulukkomuoto, jossa aineisto näytetään (<code>&lt;tbl_df&gt;</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>purrr</code></td>
+<td>saman toimenpiteen toistaminen monelle sarakkeelle tai tiedostolle</td>
+</tr>
+</tbody>
+</table>
+<p>Päivänä 1 keskitytään <code>ggplot2</code>-pakettiin. Päivänä 2 tulevat tutuiksi <code>dplyr</code> ja <code>tidyr</code>.</p>
+</section>
+</section>
+<section id="yhteenveto" class="level2">
+<h2 class="anchored" data-anchor-id="yhteenveto">Yhteenveto</h2>
+<ul>
+<li><strong>R</strong> tekee laskennan, <strong>Positron</strong> on ohjaamo (Editori, Konsoli, Muuttujat, Kuvaajat). Avaa aina koko kurssikansio (<strong>File → Open Folder</strong>).</li>
+<li>Muuttujat-paneelin <strong>roskakori</strong> tyhjentää vain R:n muistin, ei tiedostojasi.</li>
+<li><code>&lt;-</code> tallentaa arvon nimelle, <code>c()</code> yhdistää arvot vektoriksi.</li>
+<li>Funktio = nimi ja sulut (<code>mean(sykkeet)</code>). Ohje löytyy <code>?funktio</code>-komennolla, <em>Help</em>-paneelista tai kirjoitusvihjeestä.</li>
+<li>Säilytettävä koodi kirjoitetaan <code>.qmd</code>-dokumentin R-soluun; <strong>Preview</strong> ajaa dokumentin alusta loppuun puhtaassa istunnossa.</li>
+<li>Paketti asennetaan kerran (<code>install.packages()</code>) ja ladataan joka kerta (<code>library()</code>), tai yksittäistä funktiota kutsutaan muodossa <code>paketti::funktio()</code>.</li>
+</ul>
+<!-- Luotu automaattisesti kirjan lähteistä. Muutokset tehdään lähdetiedostoon. -->
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopioitu!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopioitu!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rkurssi\.anssisaviluoto\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../paiva1/index.html" class="pagination-link" aria-label="Päivä 1: aloita tästä">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Päivä 1: aloita tästä</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../paiva1/aineisto.html" class="pagination-link" aria-label="Aineisto">
+        <span class="nav-page-text"><span class="chapter-title">Aineisto</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Anssi Saviluoto</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/finnemakatemia/r-kurssi/blob/main/paiva1/tyoymparisto.qmd" class="toc-action"><i class="bi bi-github"></i>Näytä lähdekoodi</a></li><li><a href="https://github.com/finnemakatemia/r-kurssi/issues/new" class="toc-action"><i class="bi empty"></i>Ilmoita ongelmasta</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

@@ -1,11 +1,8 @@
 # Kirjan videot. Lisää arvoksi YouTube-tunniste, videon osoite tai upotuskoodin src-osoite.
-# Tyhjä arvo ("") näyttää luvussa rivin "Luentotallenne lisätään tähän".
+# Tyhjä arvo ("") näyttää luvussa selkeän ilmoituksen videon nimestä ja aikakohdista.
 # Muutoksen jälkeen aja: python3 kirja/tyokalut/valmistele.py
 videot:
   ennakkovideo: "JvSpYSspR2c"
-  paiva1-tyoymparisto: ""
-  paiva1-aineisto: ""
-  paiva1-ensimmainen-kuvaaja: ""
-  paiva1-jakaumat-ja-ryhmat: ""
-  paiva1-viimeistely: ""
-  paiva1-kertaus: ""
+  paiva1-osa1: "Qaoskv2aiDo"
+  paiva1-osa2: "ugz33Zv34_s"
+  paiva1-osa3: "kLiEng3zYUk"

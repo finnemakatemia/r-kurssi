@@ -1,0 +1,247 @@
+---
+lightbox: true
+---
+
+# Aineisto {#aineisto}
+
+```{r}
+#| include: false
+options(width = 80)
+```
+
+::: {.tavoitteet}
+-   Tutustutaan päivän harjoitusaineistoon ja valmistelusoluun
+-   Käydään läpi keskeiset komennot ja näkymät aineiston yleissilmäilyyn
+-   Opitaan erottamaan luku- ja luokkamuuttujat ja ymmärretään aineiston piirtämisen merkitys
+:::
+
+{{< kurssivideo paiva1-osa1 otsikko="Päivä 1, Osa 1: Valmistelusolu, Data Explorer ja NEWS-aineisto" kohdat="34:20–45:48 ja 1:02:37–1:16:34" alku="2060" >}}
+
+## Päivän aineisto
+
+{{< videokohta paiva1-osa1 kohdat="1:02:37–1:16:34" aihe="NEWS-aineisto ja muuttujatyypit" >}}
+
+Kurssin harjoitusaineisto `synthetic_news_data` tulee paketista **NHSRdatasets**. Siinä on 1 000 keinotekoista sairaalapotilasta ja heidän peruselintoimintonsa sekä **NEWS-pisteet** (*National Early Warning Score*), joilla arvioidaan potilaan tilan heikkenemisen riskiä. Aineistossa **yksi rivi on yksi potilas** ja **yksi sarake on yksi muuttuja**.
+
+::: {.callout-warning title="Aineisto on synteettinen"}
+Aineisto on luotu opetuskäyttöön, eikä siinä ole oikeita potilaita. Kuvaajista ei siksi tehdä kliinisiä johtopäätöksiä. Aineiston on tuottanut Muhammed Faisal ja paketoinut Gary Hutson (2021). Dokumentaatio ei kerro kuolleisuuden seuranta-aikaa eikä sitä, mistä sairaalan osasta potilaat ovat.
+:::
+
+## Valmistelu ja muuttujat
+
+{{< videokohta paiva1-osa1 kohdat="34:20–45:48" aihe="valmistelusolu ja Data Explorer" >}}
+
+Muistikirjasi `paiva1.qmd` ensimmäisessä solussa on aineiston valmistelu. Aja se nyt, jos et ole vielä ajanut: napsauta solun yläreunasta **Run Cell**. Solun ensimmäinen rivi `library(tidyverse)` lataa paketit (konsoliin tulostuvat latausviestit ovat normaaleja), ja loput rivit tekevät aineiston `news`. Tarkista lopuksi **Variables**-paneelista, että siellä on `news`, jossa on 1 000 riviä ja 14 saraketta.
+
+```{r}
+#| label: P2
+library(tidyverse)
+```
+
+```{r}
+#| label: V0
+news <- NHSRdatasets::synthetic_news_data |>
+  mutate(
+    sex = factor(male, levels = 0:1,
+                 labels = c("Female", "Male")),
+    oxygen = factor(sup, levels = 0:1,
+                    labels = c("Room air", "Oxygen")),
+    avpu = factor(alert, levels = 0:3,
+                  labels = c("A", "V", "P", "U")),
+    outcome = factor(died, levels = 0:1,
+                     labels = c("Survived", "Died")),
+    risk = cut(NEWS, breaks = c(-Inf, 4, 6, Inf),
+               labels = c("Low (0-4)", "Medium (5-6)",
+                          "High (7+)"))
+  ) |>
+  select(age, sex, NEWS, risk, resp, sat, oxygen,
+         syst, dias, pulse, temp, avpu, died, outcome)
+```
+
+Alkuperäisessä paketin aineistossa moni luokitteleva muuttuja on koodattu pelkillä numeroilla (`0`, `1`, `2`, `3`). Valmistelusolu muuttaa ne selkokielisiksi luokiksi ja kokoaa 14 siistiä saraketta nimelle `news`:
+
+| Raaka-aineisto (`synthetic_news_data`) | | Valmisteltu `news` |
+|----|----|----|
+| `male`: 0, 1 | → | `sex`: Female, Male |
+| `sup`: 0, 1 | → | `oxygen`: Room air, Oxygen |
+| `alert`: 0, 1, 2, 3 | → | `avpu`: A, V, P, U |
+| `died`: 0, 1 | → | `outcome`: Survived, Died *(myös numeerinen `died` säilytetään)* |
+| `NEWS`: 0–12 | → | `risk`: Low (0–4), Medium (5–6), High (7+) |
+
+Valmistelukoodin funktioita (`mutate()`, `factor()`, `select()`) ei tarvitse vielä ymmärtää. Ne opetellaan päivänä 2. Tässä vaiheessa riittää, että tunnet aineiston muuttujat:
+
+| Muuttuja | Sisältö ja yksikkö | Tyyppi |
+|----|----|----|
+| `age` | Potilaan ikä (vuotta) | luku (`<int>`) |
+| `sex` | Sukupuoli (`Female`, `Male`) | luokka (`<fct>`) |
+| `NEWS` | NEWS-kokonaispisteet (0–12) | luku (`<int>`) |
+| `risk` | Opetusta varten tehty NEWS-riskiryhmä (`Low 0–4`, `Medium 5–6`, `High 7+`) | luokka (`<fct>`) |
+| `resp` | Hengitystaajuus (/min) | luku (`<int>`) |
+| `sat` | Happisaturaatio (%) | luku (`<int>`) |
+| `oxygen` | Lisähappi (`Room air`, `Oxygen`) | luokka (`<fct>`) |
+| `syst`, `dias` | Systolinen ja diastolinen verenpaine (mmHg) | luku (`<int>`) |
+| `pulse` | Syke (/min) | luku (`<int>`) |
+| `temp` | Lämpötila (°C) | luku (`<dbl>`) |
+| `avpu` | Tajunnantaso (`A`, `V`, `P`, `U`) | luokka (`<fct>`) |
+| `died` | Kuollut numerona (`0` = elossa, `1` = kuollut — kätevä osuuksien laskentaan) | luku (`<int>`) |
+| `outcome` | Sama lopputulos sanoina (`Survived`, `Died` — kätevä väreihin ja selitteisiin) | luokka (`<fct>`) |
+
+::: {.callout-note title="Hyvä tietää aineiston koodauksesta"}
+Alkuperäisen paketin dokumentaatio ei täsmennä koodauksia, joten kurssilla oletetaan `male` 0/1 = Female/Male ja `alert` 0–3 = A/V/P/U. Myös `risk`-ryhmittely perustuu pelkkään kokonaispistemäärään eikä huomioi yksittäisen parametrin 3 pisteen hälytysrajaa — se on opetusesimerkki, ei täydellinen kliininen riskiluokitus.
+:::
+
+## Ensisilmäys aineistoon
+
+Ennen yhtäkään kuvaajaa tai testiä on aina katsottava, miltä aineisto näyttää. Kun kirjoitat pelkän aineiston nimen, R tulostaa taulukon alun (10 ensimmäistä riviä):
+
+```{r}
+#| label: V1
+news
+```
+
+Sarakkeen nimen alla näkyy suluissa muuttujan tyyppi. Koska kaikki sarakkeet eivät aina mahdu ruudun leveydelle, funktio `glimpse()` kääntää näkymän kyljelleen: sarakkeet näkyvät allekkain ja ensimmäiset arvot niiden perässä.
+
+```{r}
+#| label: V2
+glimpse(news)
+```
+
+Tyypeistä neljä tärkeintä ovat:
+
+| Lyhenne | Tyyppi | Esimerkki |
+|----|----|----|
+| `<int>` | kokonaisluku (*integer*) | ikä, syke, NEWS-pisteet |
+| `<dbl>` | desimaaliluku (*double*) | lämpötila |
+| `<fct>` | luokka (*factor*) | sukupuoli, tajunnantaso, riskiryhmä |
+| `<chr>` | teksti (*character*) | vapaa teksti, nimet |
+
+Funktio `summary()` laskee kerralla jokaiselle sarakkeelle perustunnusluvut (lukumuuttujille minimi, kvartiilit, mediaani, keskiarvo ja maksimi; luokille lukumäärät):
+
+```{r}
+#| label: V3
+summary(news)
+```
+
+**Katso `summary()`-tulosteesta aina pienin (`Min.`) ja suurin (`Max.`) arvo.** Ovatko arvot fysiologisesti mahdollisia? Esimerkiksi systolinen verenpaine `999` tai ikä `250` paljastuu tästä riviltä heti.
+
+Funktio `count()` laskee, montako potilasta kussakin luokassa on — ja näyttää myös mahdolliset puuttuvat arvot (`NA`) omana rivinään:
+
+```{r}
+#| label: V4
+count(news, risk)
+```
+
+### Aineiston selaaminen taulukkona: Positronin *Data Explorer*
+
+Jos kaipaat Excelistä tuttua taulukkonäkymää, napsauta Positronin **Variables**-paneelissa `news`-rivin oikeassa reunassa olevaa pientä taulukkokuvaketta tai aja konsolissa `View(news)`. Taulukko aukeaa Positronin **Data Explorer** -välilehdelle, jossa voit lajitella sarakkeita, suodattaa rivejä ja nähdä vasemmassa reunassa kunkin muuttujan jakauman pikahistogrammina:
+
+![Positronin Data Explorer (`Data: news`) näyttää aineiston taulukkona ja vasemmassa reunassa kunkin sarakkeen jakauman sekä puuttuvien arvojen osuuden. Oikealla Variables-paneelissa `news` on avattu puunäkymäksi.](../kuvat/positron-data-explorer.png){fig-alt="Positronin Data Explorer -näkymä news-aineistosta: vasemmalla sarakkeiden pikahistogrammit, keskellä potilastaulukko ja oikealla Variables-paneelin muuttujalista."}
+
+Älä jätä `View()`-komentoa renderöitävään Quarto-soluun (tai merkitse soluun `#| eval: false`), vaan aja se konsolissa.
+
+```{r}
+#| label: V5
+#| eval: false
+View(news)
+```
+
+### Koko aineisto yhdellä komennolla: `skimr`
+
+{{< videokohta paiva1-osa3 kohdat="25:26–25:58" aihe="bonus: skimr" >}}
+
+Kun avaat täysin uuden tutkimusaineiston, `skimr`-paketin komento `skimr::skim()` tiivistää yhdellä ajolla saman kuin `glimpse()` ja `summary()` yhteensä: muuttujatyypit, puuttuvien arvojen määrät, keskiarvot, keskihajonnat, kvartiilit ja pienet tekstihistogrammit.
+
+Paketti ei kuulu tidyverseen, joten asenna se ensin kerran konsolissa:
+
+``` r
+install.packages("skimr")
+```
+
+Komennossa käytetään `::`-merkintää, joten pakettia ei tarvitse ladata `library()`-komennolla.
+
+```{r}
+#| label: X1
+skimr::skim(news)
+```
+
+## Luku vai luokka?
+
+Muuttujan tyyppi ratkaisee, miten `ggplot2` piirtää sen ja miten tilastomallit käsittelevät sitä:
+
+-   **Luku (`<int>`, `<dbl>`):** mitattu tai laskettu arvo, jolla voi laskea (ikä, syke, verenpaine). Kuvaajassa se saa **jatkuvan akselin** ja värinä **liukuvärin**.
+-   **Luokka (`<fct>`):** kertoo ryhmän, johon havainto kuuluu (sukupuoli, lisähappi, tajunnantaso). Kuvaajassa se saa **erilliset paikat** ja värinä **erilliset värit**.
+
+Tarkasti ottaen kokonaisluvut, kuten ikä vuosina, hengitystaajuus ja NEWS-pisteet, ovat diskreettejä, mutta `ggplot2` käsittelee kaikkia lukuja jatkuvina.
+
+**Luku ei aina oikeasti ole luku.** Alkuperäisessä aineistossa sukupuoli on koodattu numeroilla `0` ja `1`. R pitää pelkkää numerosaraketta lukuna ja laskisi sille vaikkapa keskiarvon `0,52`, vaikka kyse on luokasta. Siksi valmistelulohko muuttaa koodatut luokat `factor`-tyypiksi. Luokilla voi lisäksi olla luonnollinen järjestys (esim. NEWS-riskiryhmä tai AVPU) tai ei järjestystä (sukupuoli) — tähän palataan päivänä 2.
+
+::: {.harjoitus}
+1.  Aja `glimpse(news)` ja laske, montako luokkamuuttujaa (`<fct>`) aineistossa on.
+2.  Laske `count()`-funktiolla, moniko potilas sai lisähappea.
+3.  Katso `summary()`-tulosteesta nuorimman ja vanhimman potilaan ikä.
+
+::: {.callout-tip collapse="true" title="Vihje"}
+Lisähappi on sarakkeessa `oxygen`. Funktiolle `count()` annetaan ensin aineiston nimi ja sitten sarakkeen nimi: `count(news, ...)`.
+:::
+
+::: {.callout-note collapse="true" title="Malliratkaisu"}
+Luokkamuuttujia (`<fct>`) on viisi: `sex`, `risk`, `oxygen`, `avpu` ja `outcome`.
+
+```{r}
+count(news, oxygen)
+```
+
+Komennon `summary(news)` tulosteessa sarakkeen `age` pienin arvo (*Min.*) on `r min(news$age)` ja suurin (*Max.*) `r max(news$age)`.
+:::
+:::
+
+## Miksi aineisto piirretään?
+
+{{< kurssivideo paiva1-osa2 otsikko="Päivä 1, Osa 2: Miksi aineisto kannattaa piirtää? (EDA)" kohdat="00:00–05:40" alku="0" >}}
+
+Tunnusluvut tiivistävät, kuva näyttää. Tilastotieteilijä **John W. Tukey** (1915–2000) teki laatikkokuviosta tunnetun ja keksi vuonna 1947 sanan *bit*. Hän kiteytti asian klassikkoteoksessaan *Exploratory Data Analysis* (1977):
+
+> *"The greatest value of a picture is when it forces us to notice what we never expected to see."*
+> (Kuvan suurin arvo on siinä, että se pakottaa meidät huomaamaan sen, mitä emme osanneet odottaa.)
+
+Tällaista aineiston avointa, visuaalista tutkimista ennen varsinaisia tilastollisia testejä kutsutaan **eksploratiiviseksi data-analyysiksi (EDA)**. Kuvasta näkee yhdellä silmäyksellä neljä asiaa, jotka jää taulukosta ja tunnusluvuista herkästi huomaamatta.
+
+**1. Rakenne.** Miten arvot jakautuvat? `NEWS`-pisteet ovat voimakkaasti oikealle vinoja: valtaosalla potilaista on matalat pisteet ja korkeita pisteitä on vain pienellä osalla.
+
+![NEWS-pisteiden jakauma. Pelkkä keskiarvo ei kerro, että jakauma on vino.](../kuvat/eda-news-jakauma.png){fig-alt="Pylväskuvio NEWS-pisteistä 0–12. Suurin osa potilaista on pisteissä 0–3, ja pylväät madaltuvat oikealle. Katkoviiva merkitsee keskiarvoa."}
+
+**2. Eriskummallisuudet ja mittaustapa.** Kun hengitystaajuuden (`resp`) piirtää, parilliset lukemat (16, 18, 20) korostuvat selvästi. Kliinikolle syy on tuttu: hengitystaajuus lasketaan usein 30 sekunnilta ja kerrotaan kahdella (tai 15 sekunnilta ja kerrotaan neljällä), tai se arvioidaan silmämääräisesti. Tulos on silloin aina parillinen.
+
+![Hengitystaajuuden jakauma: parilliset lukemat ovat selvästi yleisempiä kuin parittomat.](../kuvat/eda-hengitystaajuus.png){fig-alt="Pylväskuvio hengitystaajuuksista. Parilliset lukemat on väritetty sinisellä ja parittomat harmaalla. Parilliset pylväät ovat moninkertaisia viereisiin parittomiin verrattuna. Otsikon mukaan 81 % lukemista on parillisia."}
+
+**3. Tutkittavat ilmiöt ja kirjaamismuutokset.** THL:n JulkiHilmo-tilastossa sepelvaltimon stenttauksen koodin FN1YT kirjaukset romahtavat vuonna 2017. Loppuiko stenttaus? Kun samaan kuvaan piirretään viereinen koodi FN2BA (sepelvaltimon laajennus stentillä), nähdään, että sen kirjaukset nousivat samaan aikaan. Kyse on todennäköisesti kirjaamiskäytännön muutoksesta eikä todellisesta kliinisestä muutoksesta.
+
+![Kahden toimenpidekoodin kirjaukset vuosina 2016–2025. Vuonna 2017 koodin FN1YT kirjaukset vähenevät samalla kun koodin FN2BA kirjaukset lisääntyvät. FN1YT:n tiedot puuttuvat vuosilta 2024–2025.](../kuvat/eda-stentit.png){fig-alt="Viivakuviossa FN1YT laskee vuodesta 2016 vuoteen 2017 noin 2 600 kirjauksesta muutamaan sataan. FN2BA nousee samalla noin 8 200:sta yli 10 000 kirjaukseen. FN1YT:n viiva päättyy vuoteen 2023 ja FN2BA:n vuoteen 2025."}
+
+**4. Puutteet ja koodausvirheet.** Arvot, jotka vääristävät keskiarvot täysin, ellei niitä huomata ensin kuvasta. Tästä on alla kaksi esimerkkiä.
+
+Ensimmäisessä kuvassa näkyy päivystykseen saapuvien potilaiden todellinen vuorokausirytmi (University of Iowa Hospitals & Clinics, 2017). Hiljaisinta on aamuyöllä ja vilkkainta iltapäivällä. Akseli alkaa kello 08, jotta hiljainen yö on kuvan keskellä:
+
+![Päivystykseen saapuneet kellonajan mukaan. Akseli alkaa kello 08, jotta yö on kuvan keskellä.](../kuvat/vuorokausirytmi.png){fig-alt="Pylväskuvaaja saapuneiden määrästä tunneittain kello 08 alkaen. Määrä on suurimmillaan iltapäivällä ja pienimmillään aamuyöllä."}
+
+Seuraavassa kuvassa on täsmälleen sama aineisto, mutta 4 %:lta käynneistä puuttuu kellonaika. Puuttuva aika on tallentunut järjestelmään muodossa `00:00`, ja analyysi tulkitsee sen keskiyöksi:
+
+![Sama aineisto, kun puuttuva kellonaika on tulkittu keskiyöksi. Piikki on opetusta varten simuloitu.](../kuvat/keskiyon-piikki.png){fig-alt="Sama pylväskuvaaja, jossa keskiyön pylväs on moninkertainen viereisiin tunteihin verrattuna."}
+
+Toinen tavallinen ansa, erityisesti SPSS-aineistoissa ja vanhemmissa rekistereissä, on puuttuvan arvon koodaaminen luvulla `999` tai `888`. Jo 50 tällaista arvoa tuhannen potilaan joukossa nostaa systolisen verenpaineen keskiarvon 136 mmHg:sta 177 mmHg:iin. Taulukosta virhettä ei helposti huomaa, mutta histogrammista sen näkee heti:
+
+![Puuttuvan arvon koodi 999 vääristää keskiarvon täysin, mutta paljastuu kuvasta välittömästi.](../kuvat/eda-999-virhe.png){fig-alt="Systolisen verenpaineen histogrammi, jossa pääosa arvoista on 100–200 mmHg välillä ja oikeassa reunassa arvon 999 kohdalla on erillinen pylväs tekstillä 999 = ei mitattu."}
+
+Keskiarvoon tai taulukkoon tällaiset virheet hukkuvat helposti. Kuvasta ne huomaa sekunnissa. Siksi aineisto piirretään aina ennen kuin sitä analysoidaan.
+
+## Yhteenveto
+
+-   `glimpse()` näyttää kaikki sarakkeet ja niiden tyypit allekkain.
+-   `summary()` laskee perustunnusluvut: tarkista aina `Min.` ja `Max.` mahdottomien arvojen varalta.
+-   `count()` laskee luokkien koot ja näyttää myös puuttuvat arvot (`NA`).
+-   `View()` / Positronin *Data Explorer* avaa aineiston selattavana taulukkona pikahistogrammeineen.
+-   `skimr::skim()` tiivistää koko aineiston yhdellä komennolla.
+-   Tyyppi ratkaisee: luku (`<int>`, `<dbl>`) vai luokka (`<fct>`).
+-   Piirrä aineisto aina ennen analyysia (EDA).
+
+<!-- Luotu automaattisesti kirjan lähteistä. Muutokset tehdään lähdetiedostoon. -->

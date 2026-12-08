@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fi" xml:lang="fi"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Aineisto – Käytännönläheinen R kliinikolle</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../paiva1/ensimmainen-kuvaaja.html" rel="next">
+<link href="../paiva1/tyoymparisto.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-8903823511f73cebfa7300b99f59be8b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-3d9555593aa90efa1f2d9c5d611486c8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ei tuloksia",
+    "search-matching-documents-text": "tulokset",
+    "search-copy-link-title": "Kopioi linkki hakuun",
+    "search-hide-matches-text": "Piilota loput tulokset",
+    "search-more-match-text": "tulos tässä dokumentissa",
+    "search-more-matches-text": "tulosta tässä dokumentissa",
+    "search-clear-button-title": "Tyhjennä",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Peruuta",
+    "search-submit-button-title": "Lähetä",
+    "search-label": "Hae"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Vaihda sivupalkki" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../paiva1/index.html">Päivä 1 · Työympäristö ja kuvaajat</a></li><li class="breadcrumb-item"><a href="../paiva1/aineisto.html"><span class="chapter-title">Aineisto</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Vaihda sivupalkki" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Hae" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Käytännönläheinen R kliinikolle</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/finnemakatemia/r-kurssi" title="Lähdekoodi" class="quarto-navigation-tool px-1" aria-label="Lähdekoodi"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Hae"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Tervetuloa</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Ennen kurssia</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Vaihda osio">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../ennen-kurssia.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Asennukset ja ensimmäinen koodi</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Päivä 1 · Työympäristö ja kuvaajat</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Vaihda osio">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Päivä 1: aloita tästä</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/tyoymparisto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Työympäristö</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/aineisto.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Aineisto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/ensimmainen-kuvaaja.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ensimmäinen kuvaaja</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/jakaumat-ja-ryhmat.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Jakaumat ja ryhmät</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/viimeistely.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Viimeistely ja tallennus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/kertaus.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kertaus: arvaa koodi</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/koodiesimerkit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Päivä 1 · Kaikki koodiesimerkit</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Seuraavat päivät</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Vaihda osio">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../tulossa.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Päivät 2–5</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Liitteet</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Vaihda osio">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lataukset.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lataukset</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../liitteet/nappaimet.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Näppäinoikotiet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../liitteet/virheet.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kun koodi ei toimi</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../liitteet/projektit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kansiot ja projektit</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Tällä sivulla</h2>
+   
+  <ul>
+  <li><a href="#päivän-aineisto" id="toc-päivän-aineisto" class="nav-link active" data-scroll-target="#päivän-aineisto">Päivän aineisto</a></li>
+  <li><a href="#valmistelu-ja-muuttujat" id="toc-valmistelu-ja-muuttujat" class="nav-link" data-scroll-target="#valmistelu-ja-muuttujat">Valmistelu ja muuttujat</a></li>
+  <li><a href="#ensisilmäys-aineistoon" id="toc-ensisilmäys-aineistoon" class="nav-link" data-scroll-target="#ensisilmäys-aineistoon">Ensisilmäys aineistoon</a>
+  <ul class="collapse">
+  <li><a href="#aineiston-selaaminen-taulukkona-positronin-data-explorer" id="toc-aineiston-selaaminen-taulukkona-positronin-data-explorer" class="nav-link" data-scroll-target="#aineiston-selaaminen-taulukkona-positronin-data-explorer">Aineiston selaaminen taulukkona: Positronin <em>Data Explorer</em></a></li>
+  <li><a href="#koko-aineisto-yhdellä-komennolla-skimr" id="toc-koko-aineisto-yhdellä-komennolla-skimr" class="nav-link" data-scroll-target="#koko-aineisto-yhdellä-komennolla-skimr">Koko aineisto yhdellä komennolla: <code>skimr</code></a></li>
+  </ul></li>
+  <li><a href="#luku-vai-luokka" id="toc-luku-vai-luokka" class="nav-link" data-scroll-target="#luku-vai-luokka">Luku vai luokka?</a></li>
+  <li><a href="#miksi-aineisto-piirretään" id="toc-miksi-aineisto-piirretään" class="nav-link" data-scroll-target="#miksi-aineisto-piirretään">Miksi aineisto piirretään?</a></li>
+  <li><a href="#yhteenveto" id="toc-yhteenveto" class="nav-link" data-scroll-target="#yhteenveto">Yhteenveto</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/finnemakatemia/r-kurssi/blob/main/paiva1/aineisto.qmd" class="toc-action"><i class="bi bi-github"></i>Näytä lähdekoodi</a></li><li><a href="https://github.com/finnemakatemia/r-kurssi/issues/new" class="toc-action"><i class="bi empty"></i>Ilmoita ongelmasta</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../paiva1/index.html">Päivä 1 · Työympäristö ja kuvaajat</a></li><li class="breadcrumb-item"><a href="../paiva1/aineisto.html"><span class="chapter-title">Aineisto</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="aineisto" class="quarto-section-identifier"><span class="chapter-title">Aineisto</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="tavoitteet">
+<ul>
+<li>Tutustutaan päivän harjoitusaineistoon ja valmistelusoluun</li>
+<li>Käydään läpi keskeiset komennot ja näkymät aineiston yleissilmäilyyn</li>
+<li>Opitaan erottamaan luku- ja luokkamuuttujat ja ymmärretään aineiston piirtämisen merkitys</li>
+</ul>
+</div>
+<div class="kurssivideo-kehys"><div class="video-otsake">▶ <strong>Päivä 1, Osa 1: Valmistelusolu, Data Explorer ja NEWS-aineisto</strong> <span class="video-kohdat">(34:20–45:48 ja 1:02:37–1:16:34)</span></div><div class="kurssivideo"><iframe src="https://www.youtube-nocookie.com/embed/Qaoskv2aiDo?start=2060" title="Päivä 1, Osa 1: Valmistelusolu, Data Explorer ja NEWS-aineisto" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div></div>
+<section id="päivän-aineisto" class="level2">
+<h2 class="anchored" data-anchor-id="päivän-aineisto">Päivän aineisto</h2>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=Qaoskv2aiDo&amp;t=3757s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 1 · 1:02:37–1:16:34 <span class="video-aihe">(NEWS-aineisto ja muuttujatyypit)</span></a></div>
+<p>Kurssin harjoitusaineisto <code>synthetic_news_data</code> tulee paketista <strong>NHSRdatasets</strong>. Siinä on 1 000 keinotekoista sairaalapotilasta ja heidän peruselintoimintonsa sekä <strong>NEWS-pisteet</strong> (<em>National Early Warning Score</em>), joilla arvioidaan potilaan tilan heikkenemisen riskiä. Aineistossa <strong>yksi rivi on yksi potilas</strong> ja <strong>yksi sarake on yksi muuttuja</strong>.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Aineisto on synteettinen">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Varoitus</span>Aineisto on synteettinen
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Aineisto on luotu opetuskäyttöön, eikä siinä ole oikeita potilaita. Kuvaajista ei siksi tehdä kliinisiä johtopäätöksiä. Aineiston on tuottanut Muhammed Faisal ja paketoinut Gary Hutson (2021). Dokumentaatio ei kerro kuolleisuuden seuranta-aikaa eikä sitä, mistä sairaalan osasta potilaat ovat.</p>
+</div>
+</div>
+</section>
+<section id="valmistelu-ja-muuttujat" class="level2">
+<h2 class="anchored" data-anchor-id="valmistelu-ja-muuttujat">Valmistelu ja muuttujat</h2>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=Qaoskv2aiDo&amp;t=2060s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 1 · 34:20–45:48 <span class="video-aihe">(valmistelusolu ja Data Explorer)</span></a></div>
+<p>Muistikirjasi <code>paiva1.qmd</code> ensimmäisessä solussa on aineiston valmistelu. Aja se nyt, jos et ole vielä ajanut: napsauta solun yläreunasta <strong>Run Cell</strong>. Solun ensimmäinen rivi <code>library(tidyverse)</code> lataa paketit (konsoliin tulostuvat latausviestit ovat normaaleja), ja loput rivit tekevät aineiston <code>news</code>. Tarkista lopuksi <strong>Variables</strong>-paneelista, että siellä on <code>news</code>, jossa on 1 000 riviä ja 14 saraketta.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>news <span class="ot">&lt;-</span> NHSRdatasets<span class="sc">::</span>synthetic_news_data <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">sex =</span> <span class="fu">factor</span>(male, <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                 <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Female"</span>, <span class="st">"Male"</span>)),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">oxygen =</span> <span class="fu">factor</span>(sup, <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                    <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Room air"</span>, <span class="st">"Oxygen"</span>)),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">avpu =</span> <span class="fu">factor</span>(alert, <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>                  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"V"</span>, <span class="st">"P"</span>, <span class="st">"U"</span>)),</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">outcome =</span> <span class="fu">factor</span>(died, <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                     <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Survived"</span>, <span class="st">"Died"</span>)),</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">risk =</span> <span class="fu">cut</span>(NEWS, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="cn">Inf</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="cn">Inf</span>),</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>               <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Low (0-4)"</span>, <span class="st">"Medium (5-6)"</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"High (7+)"</span>))</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(age, sex, NEWS, risk, resp, sat, oxygen,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>         syst, dias, pulse, temp, avpu, died, outcome)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Alkuperäisessä paketin aineistossa moni luokitteleva muuttuja on koodattu pelkillä numeroilla (<code>0</code>, <code>1</code>, <code>2</code>, <code>3</code>). Valmistelusolu muuttaa ne selkokielisiksi luokiksi ja kokoaa 14 siistiä saraketta nimelle <code>news</code>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Raaka-aineisto (<code>synthetic_news_data</code>)</th>
+<th></th>
+<th>Valmisteltu <code>news</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>male</code>: 0, 1</td>
+<td>→</td>
+<td><code>sex</code>: Female, Male</td>
+</tr>
+<tr class="even">
+<td><code>sup</code>: 0, 1</td>
+<td>→</td>
+<td><code>oxygen</code>: Room air, Oxygen</td>
+</tr>
+<tr class="odd">
+<td><code>alert</code>: 0, 1, 2, 3</td>
+<td>→</td>
+<td><code>avpu</code>: A, V, P, U</td>
+</tr>
+<tr class="even">
+<td><code>died</code>: 0, 1</td>
+<td>→</td>
+<td><code>outcome</code>: Survived, Died <em>(myös numeerinen <code>died</code> säilytetään)</em></td>
+</tr>
+<tr class="odd">
+<td><code>NEWS</code>: 0–12</td>
+<td>→</td>
+<td><code>risk</code>: Low (0–4), Medium (5–6), High (7+)</td>
+</tr>
+</tbody>
+</table>
+<p>Valmistelukoodin funktioita (<code>mutate()</code>, <code>factor()</code>, <code>select()</code>) ei tarvitse vielä ymmärtää. Ne opetellaan päivänä 2. Tässä vaiheessa riittää, että tunnet aineiston muuttujat:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Muuttuja</th>
+<th>Sisältö ja yksikkö</th>
+<th>Tyyppi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>age</code></td>
+<td>Potilaan ikä (vuotta)</td>
+<td>luku (<code>&lt;int&gt;</code>)</td>
+</tr>
+<tr class="even">
+<td><code>sex</code></td>
+<td>Sukupuoli (<code>Female</code>, <code>Male</code>)</td>
+<td>luokka (<code>&lt;fct&gt;</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>NEWS</code></td>
+<td>NEWS-kokonaispisteet (0–12)</td>
+<td>luku (<code>&lt;int&gt;</code>)</td>
+</tr>
+<tr class="even">
+<td><code>risk</code></td>
+<td>Opetusta varten tehty NEWS-riskiryhmä (<code>Low 0–4</code>, <code>Medium 5–6</code>, <code>High 7+</code>)</td>
+<td>luokka (<code>&lt;fct&gt;</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>resp</code></td>
+<td>Hengitystaajuus (/min)</td>
+<td>luku (<code>&lt;int&gt;</code>)</td>
+</tr>
+<tr class="even">
+<td><code>sat</code></td>
+<td>Happisaturaatio (%)</td>
+<td>luku (<code>&lt;int&gt;</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>oxygen</code></td>
+<td>Lisähappi (<code>Room air</code>, <code>Oxygen</code>)</td>
+<td>luokka (<code>&lt;fct&gt;</code>)</td>
+</tr>
+<tr class="even">
+<td><code>syst</code>, <code>dias</code></td>
+<td>Systolinen ja diastolinen verenpaine (mmHg)</td>
+<td>luku (<code>&lt;int&gt;</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>pulse</code></td>
+<td>Syke (/min)</td>
+<td>luku (<code>&lt;int&gt;</code>)</td>
+</tr>
+<tr class="even">
+<td><code>temp</code></td>
+<td>Lämpötila (°C)</td>
+<td>luku (<code>&lt;dbl&gt;</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>avpu</code></td>
+<td>Tajunnantaso (<code>A</code>, <code>V</code>, <code>P</code>, <code>U</code>)</td>
+<td>luokka (<code>&lt;fct&gt;</code>)</td>
+</tr>
+<tr class="even">
+<td><code>died</code></td>
+<td>Kuollut numerona (<code>0</code> = elossa, <code>1</code> = kuollut — kätevä osuuksien laskentaan)</td>
+<td>luku (<code>&lt;int&gt;</code>)</td>
+</tr>
+<tr class="odd">
+<td><code>outcome</code></td>
+<td>Sama lopputulos sanoina (<code>Survived</code>, <code>Died</code> — kätevä väreihin ja selitteisiin)</td>
+<td>luokka (<code>&lt;fct&gt;</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled" title="Hyvä tietää aineiston koodauksesta">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Huomautus</span>Hyvä tietää aineiston koodauksesta
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Alkuperäisen paketin dokumentaatio ei täsmennä koodauksia, joten kurssilla oletetaan <code>male</code> 0/1 = Female/Male ja <code>alert</code> 0–3 = A/V/P/U. Myös <code>risk</code>-ryhmittely perustuu pelkkään kokonaispistemäärään eikä huomioi yksittäisen parametrin 3 pisteen hälytysrajaa — se on opetusesimerkki, ei täydellinen kliininen riskiluokitus.</p>
+</div>
+</div>
+</section>
+<section id="ensisilmäys-aineistoon" class="level2">
+<h2 class="anchored" data-anchor-id="ensisilmäys-aineistoon">Ensisilmäys aineistoon</h2>
+<p>Ennen yhtäkään kuvaajaa tai testiä on aina katsottava, miltä aineisto näyttää. Kun kirjoitat pelkän aineiston nimen, R tulostaa taulukon alun (10 ensimmäistä riviä):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>news</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 1,000 × 14
+#&gt;      age sex     NEWS risk       resp   sat oxygen  syst  dias pulse  temp avpu 
+#&gt;    &lt;int&gt; &lt;fct&gt;  &lt;int&gt; &lt;fct&gt;     &lt;int&gt; &lt;int&gt; &lt;fct&gt;  &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;fct&gt;
+#&gt;  1    68 Female     3 Low (0-4)    26    96 Room …   150    98    78  36.8 A    
+#&gt;  2    94 Male       1 Low (0-4)    18    96 Room …   145    67    62  35   A    
+#&gt;  3    85 Female     0 Low (0-4)    18    96 Room …   169    69    54  36.2 A    
+#&gt;  4    44 Male       0 Low (0-4)    17    96 Room …   154   106    80  36.9 A    
+#&gt;  5    77 Female     1 Low (0-4)    20    95 Room …   122    67    62  36.4 A    
+#&gt;  6    58 Female     1 Low (0-4)    20    98 Room …   146   106    73  35.3 A    
+#&gt;  7    25 Female     4 Low (0-4)    12    99 Room …    65    42    72  35.6 A    
+#&gt;  8    69 Female     0 Low (0-4)    16    97 Room …   116    56    90  37.2 A    
+#&gt;  9    91 Female     1 Low (0-4)    16    99 Room …   162    72    60  35.5 A    
+#&gt; 10    70 Female     1 Low (0-4)    16    97 Room …   132    96    67  35.3 A    
+#&gt; # ℹ 990 more rows
+#&gt; # ℹ 2 more variables: died &lt;int&gt;, outcome &lt;fct&gt;</code></pre>
+</div>
+</div>
+<p>Sarakkeen nimen alla näkyy suluissa muuttujan tyyppi. Koska kaikki sarakkeet eivät aina mahdu ruudun leveydelle, funktio <code>glimpse()</code> kääntää näkymän kyljelleen: sarakkeet näkyvät allekkain ja ensimmäiset arvot niiden perässä.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(news)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; Rows: 1,000
+#&gt; Columns: 14
+#&gt; $ age     &lt;int&gt; 68, 94, 85, 44, 77, 58, 25, 69, 91, 70, 87, 93, 61, 75, 97, 80…
+#&gt; $ sex     &lt;fct&gt; Female, Male, Female, Male, Female, Female, Female, Female, Fe…
+#&gt; $ NEWS    &lt;int&gt; 3, 1, 0, 0, 1, 1, 4, 0, 1, 1, 7, 2, 5, 1, 1, 3, 1, 5, 0, 2, 1,…
+#&gt; $ risk    &lt;fct&gt; Low (0-4), Low (0-4), Low (0-4), Low (0-4), Low (0-4), Low (0-…
+#&gt; $ resp    &lt;int&gt; 26, 18, 18, 17, 20, 20, 12, 16, 16, 16, 24, 16, 26, 12, 16, 16…
+#&gt; $ sat     &lt;int&gt; 96, 96, 96, 96, 95, 98, 99, 97, 99, 97, 87, 95, 96, 96, 98, 99…
+#&gt; $ oxygen  &lt;fct&gt; Room air, Room air, Room air, Room air, Room air, Room air, Ro…
+#&gt; $ syst    &lt;int&gt; 150, 145, 169, 154, 122, 146, 65, 116, 162, 132, 110, 166, 123…
+#&gt; $ dias    &lt;int&gt; 98, 67, 69, 106, 67, 106, 42, 56, 72, 96, 85, 90, 78, 80, 72, …
+#&gt; $ pulse   &lt;int&gt; 78, 62, 54, 80, 62, 73, 72, 90, 60, 67, 95, 87, 93, 65, 89, 14…
+#&gt; $ temp    &lt;dbl&gt; 36.8, 35.0, 36.2, 36.9, 36.4, 35.3, 35.6, 37.2, 35.5, 35.3, 37…
+#&gt; $ avpu    &lt;fct&gt; A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A,…
+#&gt; $ died    &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,…
+#&gt; $ outcome &lt;fct&gt; Survived, Survived, Survived, Survived, Survived, Survived, Su…</code></pre>
+</div>
+</div>
+<p>Tyypeistä neljä tärkeintä ovat:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Lyhenne</th>
+<th>Tyyppi</th>
+<th>Esimerkki</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;int&gt;</code></td>
+<td>kokonaisluku (<em>integer</em>)</td>
+<td>ikä, syke, NEWS-pisteet</td>
+</tr>
+<tr class="even">
+<td><code>&lt;dbl&gt;</code></td>
+<td>desimaaliluku (<em>double</em>)</td>
+<td>lämpötila</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;fct&gt;</code></td>
+<td>luokka (<em>factor</em>)</td>
+<td>sukupuoli, tajunnantaso, riskiryhmä</td>
+</tr>
+<tr class="even">
+<td><code>&lt;chr&gt;</code></td>
+<td>teksti (<em>character</em>)</td>
+<td>vapaa teksti, nimet</td>
+</tr>
+</tbody>
+</table>
+<p>Funktio <code>summary()</code> laskee kerralla jokaiselle sarakkeelle perustunnusluvut (lukumuuttujille minimi, kvartiilit, mediaani, keskiarvo ja maksimi; luokille lukumäärät):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(news)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;       age             sex           NEWS                  risk    
+#&gt;  Min.   : 17.00   Female:524   Min.   : 0.000   Low (0-4)   :822  
+#&gt;  1st Qu.: 60.00   Male  :476   1st Qu.: 1.000   Medium (5-6):106  
+#&gt;  Median : 74.00                Median : 2.000   High (7+)   : 72  
+#&gt;  Mean   : 69.65                Mean   : 2.444                     
+#&gt;  3rd Qu.: 84.00                3rd Qu.: 4.000                     
+#&gt;  Max.   :102.00                Max.   :12.000                     
+#&gt;       resp           sat              oxygen         syst      
+#&gt;  Min.   :10.0   Min.   : 82.00   Room air:877   Min.   : 65.0  
+#&gt;  1st Qu.:16.0   1st Qu.: 95.00   Oxygen  :123   1st Qu.:118.0  
+#&gt;  Median :18.0   Median : 97.00                  Median :134.0  
+#&gt;  Mean   :18.4   Mean   : 96.38                  Mean   :135.7  
+#&gt;  3rd Qu.:20.0   3rd Qu.: 98.00                  3rd Qu.:150.0  
+#&gt;  Max.   :43.0   Max.   :100.00                  Max.   :220.0  
+#&gt;       dias            pulse            temp       avpu         died     
+#&gt;  Min.   : 17.00   Min.   : 40.0   Min.   :33.10   A:968   Min.   :0.00  
+#&gt;  1st Qu.: 63.00   1st Qu.: 70.0   1st Qu.:35.80   V:  3   1st Qu.:0.00  
+#&gt;  Median : 74.00   Median : 84.0   Median :36.20   P: 19   Median :0.00  
+#&gt;  Mean   : 74.63   Mean   : 85.8   Mean   :36.31   U: 10   Mean   :0.07  
+#&gt;  3rd Qu.: 84.00   3rd Qu.: 98.0   3rd Qu.:36.70           3rd Qu.:0.00  
+#&gt;  Max.   :124.00   Max.   :200.0   Max.   :40.20           Max.   :1.00  
+#&gt;      outcome   
+#&gt;  Survived:930  
+#&gt;  Died    : 70  
+#&gt;                
+#&gt;                
+#&gt;                
+#&gt; </code></pre>
+</div>
+</div>
+<p><strong>Katso <code>summary()</code>-tulosteesta aina pienin (<code>Min.</code>) ja suurin (<code>Max.</code>) arvo.</strong> Ovatko arvot fysiologisesti mahdollisia? Esimerkiksi systolinen verenpaine <code>999</code> tai ikä <code>250</code> paljastuu tästä riviltä heti.</p>
+<p>Funktio <code>count()</code> laskee, montako potilasta kussakin luokassa on — ja näyttää myös mahdolliset puuttuvat arvot (<code>NA</code>) omana rivinään:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(news, risk)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 3 × 2
+#&gt;   risk             n
+#&gt;   &lt;fct&gt;        &lt;int&gt;
+#&gt; 1 Low (0-4)      822
+#&gt; 2 Medium (5-6)   106
+#&gt; 3 High (7+)       72</code></pre>
+</div>
+</div>
+<section id="aineiston-selaaminen-taulukkona-positronin-data-explorer" class="level3">
+<h3 class="anchored" data-anchor-id="aineiston-selaaminen-taulukkona-positronin-data-explorer">Aineiston selaaminen taulukkona: Positronin <em>Data Explorer</em></h3>
+<p>Jos kaipaat Excelistä tuttua taulukkonäkymää, napsauta Positronin <strong>Variables</strong>-paneelissa <code>news</code>-rivin oikeassa reunassa olevaa pientä taulukkokuvaketta tai aja konsolissa <code>View(news)</code>. Taulukko aukeaa Positronin <strong>Data Explorer</strong> -välilehdelle, jossa voit lajitella sarakkeita, suodattaa rivejä ja nähdä vasemmassa reunassa kunkin muuttujan jakauman pikahistogrammina:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/positron-data-explorer.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Positronin Data Explorer (Data: news) näyttää aineiston taulukkona ja vasemmassa reunassa kunkin sarakkeen jakauman sekä puuttuvien arvojen osuuden. Oikealla Variables-paneelissa news on avattu puunäkymäksi."><img src="../kuvat/positron-data-explorer.png" class="img-fluid figure-img" alt="Positronin Data Explorer -näkymä news-aineistosta: vasemmalla sarakkeiden pikahistogrammit, keskellä potilastaulukko ja oikealla Variables-paneelin muuttujalista."></a></p>
+<figcaption>Positronin Data Explorer (<code>Data: news</code>) näyttää aineiston taulukkona ja vasemmassa reunassa kunkin sarakkeen jakauman sekä puuttuvien arvojen osuuden. Oikealla Variables-paneelissa <code>news</code> on avattu puunäkymäksi.</figcaption>
+</figure>
+</div>
+<p>Älä jätä <code>View()</code>-komentoa renderöitävään Quarto-soluun (tai merkitse soluun <code>#| eval: false</code>), vaan aja se konsolissa.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">View</span>(news)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="koko-aineisto-yhdellä-komennolla-skimr" class="level3">
+<h3 class="anchored" data-anchor-id="koko-aineisto-yhdellä-komennolla-skimr">Koko aineisto yhdellä komennolla: <code>skimr</code></h3>
+<div class="video-merkinta"><a href="https://www.youtube.com/watch?v=kLiEng3zYUk&amp;t=1526s" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ Video: Päivä 1, Osa 3 (jatkovideo) · 25:26–25:58 <span class="video-aihe">(bonus: skimr)</span></a></div>
+<p>Kun avaat täysin uuden tutkimusaineiston, <code>skimr</code>-paketin komento <code>skimr::skim()</code> tiivistää yhdellä ajolla saman kuin <code>glimpse()</code> ja <code>summary()</code> yhteensä: muuttujatyypit, puuttuvien arvojen määrät, keskiarvot, keskihajonnat, kvartiilit ja pienet tekstihistogrammit.</p>
+<p>Paketti ei kuulu tidyverseen, joten asenna se ensin kerran konsolissa:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"skimr"</span>)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Komennossa käytetään <code>::</code>-merkintää, joten pakettia ei tarvitse ladata <code>library()</code>-komennolla.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>skimr<span class="sc">::</span><span class="fu">skim</span>(news)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Data summary</caption>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Name</td>
+<td style="text-align: left;">news</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Number of rows</td>
+<td style="text-align: left;">1000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Number of columns</td>
+<td style="text-align: left;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">_______________________</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Column type frequency:</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">factor</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">numeric</td>
+<td style="text-align: left;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">________________________</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Group variables</td>
+<td style="text-align: left;">None</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variable type: factor</strong></p>
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 9%">
+<col style="width: 10%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">skim_variable</th>
+<th style="text-align: right;">n_missing</th>
+<th style="text-align: right;">complete_rate</th>
+<th style="text-align: left;">ordered</th>
+<th style="text-align: right;">n_unique</th>
+<th style="text-align: left;">top_counts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sex</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Fem: 524, Mal: 476</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">risk</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Low: 822, Med: 106, Hig: 72</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">oxygen</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Roo: 877, Oxy: 123</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">avpu</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">A: 968, P: 19, U: 10, V: 3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">outcome</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">FALSE</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Sur: 930, Die: 70</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Variable type: numeric</strong></p>
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 11%">
+<col style="width: 16%">
+<col style="width: 8%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">skim_variable</th>
+<th style="text-align: right;">n_missing</th>
+<th style="text-align: right;">complete_rate</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">sd</th>
+<th style="text-align: right;">p0</th>
+<th style="text-align: right;">p25</th>
+<th style="text-align: right;">p50</th>
+<th style="text-align: right;">p75</th>
+<th style="text-align: right;">p100</th>
+<th style="text-align: left;">hist</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">age</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">69.65</td>
+<td style="text-align: right;">18.33</td>
+<td style="text-align: right;">17.0</td>
+<td style="text-align: right;">60.0</td>
+<td style="text-align: right;">74.0</td>
+<td style="text-align: right;">84.0</td>
+<td style="text-align: right;">102.0</td>
+<td style="text-align: left;">▁▂▅▇▅</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NEWS</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2.44</td>
+<td style="text-align: right;">2.41</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">4.0</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: left;">▇▂▂▁▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">18.40</td>
+<td style="text-align: right;">4.12</td>
+<td style="text-align: right;">10.0</td>
+<td style="text-align: right;">16.0</td>
+<td style="text-align: right;">18.0</td>
+<td style="text-align: right;">20.0</td>
+<td style="text-align: right;">43.0</td>
+<td style="text-align: left;">▇▇▂▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sat</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">96.38</td>
+<td style="text-align: right;">2.76</td>
+<td style="text-align: right;">82.0</td>
+<td style="text-align: right;">95.0</td>
+<td style="text-align: right;">97.0</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">100.0</td>
+<td style="text-align: left;">▁▁▁▆▇</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">syst</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">135.69</td>
+<td style="text-align: right;">26.41</td>
+<td style="text-align: right;">65.0</td>
+<td style="text-align: right;">118.0</td>
+<td style="text-align: right;">134.0</td>
+<td style="text-align: right;">150.0</td>
+<td style="text-align: right;">220.0</td>
+<td style="text-align: left;">▁▆▇▂▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dias</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">74.63</td>
+<td style="text-align: right;">15.76</td>
+<td style="text-align: right;">17.0</td>
+<td style="text-align: right;">63.0</td>
+<td style="text-align: right;">74.0</td>
+<td style="text-align: right;">84.0</td>
+<td style="text-align: right;">124.0</td>
+<td style="text-align: left;">▁▂▇▅▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pulse</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">85.80</td>
+<td style="text-align: right;">20.76</td>
+<td style="text-align: right;">40.0</td>
+<td style="text-align: right;">70.0</td>
+<td style="text-align: right;">84.0</td>
+<td style="text-align: right;">98.0</td>
+<td style="text-align: right;">200.0</td>
+<td style="text-align: left;">▅▇▂▁▁</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">temp</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">36.31</td>
+<td style="text-align: right;">0.81</td>
+<td style="text-align: right;">33.1</td>
+<td style="text-align: right;">35.8</td>
+<td style="text-align: right;">36.2</td>
+<td style="text-align: right;">36.7</td>
+<td style="text-align: right;">40.2</td>
+<td style="text-align: left;">▁▃▇▁▁</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">died</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: left;">▇▁▁▁▁</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="luku-vai-luokka" class="level2">
+<h2 class="anchored" data-anchor-id="luku-vai-luokka">Luku vai luokka?</h2>
+<p>Muuttujan tyyppi ratkaisee, miten <code>ggplot2</code> piirtää sen ja miten tilastomallit käsittelevät sitä:</p>
+<ul>
+<li><strong>Luku (<code>&lt;int&gt;</code>, <code>&lt;dbl&gt;</code>):</strong> mitattu tai laskettu arvo, jolla voi laskea (ikä, syke, verenpaine). Kuvaajassa se saa <strong>jatkuvan akselin</strong> ja värinä <strong>liukuvärin</strong>.</li>
+<li><strong>Luokka (<code>&lt;fct&gt;</code>):</strong> kertoo ryhmän, johon havainto kuuluu (sukupuoli, lisähappi, tajunnantaso). Kuvaajassa se saa <strong>erilliset paikat</strong> ja värinä <strong>erilliset värit</strong>.</li>
+</ul>
+<p>Tarkasti ottaen kokonaisluvut, kuten ikä vuosina, hengitystaajuus ja NEWS-pisteet, ovat diskreettejä, mutta <code>ggplot2</code> käsittelee kaikkia lukuja jatkuvina.</p>
+<p><strong>Luku ei aina oikeasti ole luku.</strong> Alkuperäisessä aineistossa sukupuoli on koodattu numeroilla <code>0</code> ja <code>1</code>. R pitää pelkkää numerosaraketta lukuna ja laskisi sille vaikkapa keskiarvon <code>0,52</code>, vaikka kyse on luokasta. Siksi valmistelulohko muuttaa koodatut luokat <code>factor</code>-tyypiksi. Luokilla voi lisäksi olla luonnollinen järjestys (esim. NEWS-riskiryhmä tai AVPU) tai ei järjestystä (sukupuoli) — tähän palataan päivänä 2.</p>
+<div class="harjoitus">
+<ol type="1">
+<li>Aja <code>glimpse(news)</code> ja laske, montako luokkamuuttujaa (<code>&lt;fct&gt;</code>) aineistossa on.</li>
+<li>Laske <code>count()</code>-funktiolla, moniko potilas sai lisähappea.</li>
+<li>Katso <code>summary()</code>-tulosteesta nuorimman ja vanhimman potilaan ikä.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled" title="Vihje">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Vihje</span>Vihje
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Lisähappi on sarakkeessa <code>oxygen</code>. Funktiolle <code>count()</code> annetaan ensin aineiston nimi ja sitten sarakkeen nimi: <code>count(news, ...)</code>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Malliratkaisu">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Huomautus</span>Malliratkaisu
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Luokkamuuttujia (<code>&lt;fct&gt;</code>) on viisi: <code>sex</code>, <code>risk</code>, <code>oxygen</code>, <code>avpu</code> ja <code>outcome</code>.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(news, oxygen)</span></code></pre></div><button title="Kopioi leikepöydälle" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 2 × 2
+#&gt;   oxygen       n
+#&gt;   &lt;fct&gt;    &lt;int&gt;
+#&gt; 1 Room air   877
+#&gt; 2 Oxygen     123</code></pre>
+</div>
+</div>
+<p>Komennon <code>summary(news)</code> tulosteessa sarakkeen <code>age</code> pienin arvo (<em>Min.</em>) on 17 ja suurin (<em>Max.</em>) 102.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="miksi-aineisto-piirretään" class="level2">
+<h2 class="anchored" data-anchor-id="miksi-aineisto-piirretään">Miksi aineisto piirretään?</h2>
+<div class="kurssivideo-kehys"><div class="video-otsake">▶ <strong>Päivä 1, Osa 2: Miksi aineisto kannattaa piirtää? (EDA)</strong> <span class="video-kohdat">(00:00–05:40)</span></div><div class="kurssivideo"><iframe src="https://www.youtube-nocookie.com/embed/ugz33Zv34_s?start=0" title="Päivä 1, Osa 2: Miksi aineisto kannattaa piirtää? (EDA)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></div></div>
+<p>Tunnusluvut tiivistävät, kuva näyttää. Tilastotieteilijä <strong>John W. Tukey</strong> (1915–2000) teki laatikkokuviosta tunnetun ja keksi vuonna 1947 sanan <em>bit</em>. Hän kiteytti asian klassikkoteoksessaan <em>Exploratory Data Analysis</em> (1977):</p>
+<blockquote class="blockquote">
+<p><em>“The greatest value of a picture is when it forces us to notice what we never expected to see.”</em> (Kuvan suurin arvo on siinä, että se pakottaa meidät huomaamaan sen, mitä emme osanneet odottaa.)</p>
+</blockquote>
+<p>Tällaista aineiston avointa, visuaalista tutkimista ennen varsinaisia tilastollisia testejä kutsutaan <strong>eksploratiiviseksi data-analyysiksi (EDA)</strong>. Kuvasta näkee yhdellä silmäyksellä neljä asiaa, jotka jää taulukosta ja tunnusluvuista herkästi huomaamatta.</p>
+<p><strong>1. Rakenne.</strong> Miten arvot jakautuvat? <code>NEWS</code>-pisteet ovat voimakkaasti oikealle vinoja: valtaosalla potilaista on matalat pisteet ja korkeita pisteitä on vain pienellä osalla.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/eda-news-jakauma.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="NEWS-pisteiden jakauma. Pelkkä keskiarvo ei kerro, että jakauma on vino."><img src="../kuvat/eda-news-jakauma.png" class="img-fluid figure-img" alt="Pylväskuvio NEWS-pisteistä 0–12. Suurin osa potilaista on pisteissä 0–3, ja pylväät madaltuvat oikealle. Katkoviiva merkitsee keskiarvoa."></a></p>
+<figcaption>NEWS-pisteiden jakauma. Pelkkä keskiarvo ei kerro, että jakauma on vino.</figcaption>
+</figure>
+</div>
+<p><strong>2. Eriskummallisuudet ja mittaustapa.</strong> Kun hengitystaajuuden (<code>resp</code>) piirtää, parilliset lukemat (16, 18, 20) korostuvat selvästi. Kliinikolle syy on tuttu: hengitystaajuus lasketaan usein 30 sekunnilta ja kerrotaan kahdella (tai 15 sekunnilta ja kerrotaan neljällä), tai se arvioidaan silmämääräisesti. Tulos on silloin aina parillinen.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/eda-hengitystaajuus.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Hengitystaajuuden jakauma: parilliset lukemat ovat selvästi yleisempiä kuin parittomat."><img src="../kuvat/eda-hengitystaajuus.png" class="img-fluid figure-img" alt="Pylväskuvio hengitystaajuuksista. Parilliset lukemat on väritetty sinisellä ja parittomat harmaalla. Parilliset pylväät ovat moninkertaisia viereisiin parittomiin verrattuna. Otsikon mukaan 81 % lukemista on parillisia."></a></p>
+<figcaption>Hengitystaajuuden jakauma: parilliset lukemat ovat selvästi yleisempiä kuin parittomat.</figcaption>
+</figure>
+</div>
+<p><strong>3. Tutkittavat ilmiöt ja kirjaamismuutokset.</strong> THL:n JulkiHilmo-tilastossa sepelvaltimon stenttauksen koodin FN1YT kirjaukset romahtavat vuonna 2017. Loppuiko stenttaus? Kun samaan kuvaan piirretään viereinen koodi FN2BA (sepelvaltimon laajennus stentillä), nähdään, että sen kirjaukset nousivat samaan aikaan. Kyse on todennäköisesti kirjaamiskäytännön muutoksesta eikä todellisesta kliinisestä muutoksesta.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/eda-stentit.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Kahden toimenpidekoodin kirjaukset vuosina 2016–2025. Vuonna 2017 koodin FN1YT kirjaukset vähenevät samalla kun koodin FN2BA kirjaukset lisääntyvät. FN1YT:n tiedot puuttuvat vuosilta 2024–2025."><img src="../kuvat/eda-stentit.png" class="img-fluid figure-img" alt="Viivakuviossa FN1YT laskee vuodesta 2016 vuoteen 2017 noin 2 600 kirjauksesta muutamaan sataan. FN2BA nousee samalla noin 8 200:sta yli 10 000 kirjaukseen. FN1YT:n viiva päättyy vuoteen 2023 ja FN2BA:n vuoteen 2025."></a></p>
+<figcaption>Kahden toimenpidekoodin kirjaukset vuosina 2016–2025. Vuonna 2017 koodin FN1YT kirjaukset vähenevät samalla kun koodin FN2BA kirjaukset lisääntyvät. FN1YT:n tiedot puuttuvat vuosilta 2024–2025.</figcaption>
+</figure>
+</div>
+<p><strong>4. Puutteet ja koodausvirheet.</strong> Arvot, jotka vääristävät keskiarvot täysin, ellei niitä huomata ensin kuvasta. Tästä on alla kaksi esimerkkiä.</p>
+<p>Ensimmäisessä kuvassa näkyy päivystykseen saapuvien potilaiden todellinen vuorokausirytmi (University of Iowa Hospitals &amp; Clinics, 2017). Hiljaisinta on aamuyöllä ja vilkkainta iltapäivällä. Akseli alkaa kello 08, jotta hiljainen yö on kuvan keskellä:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/vuorokausirytmi.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Päivystykseen saapuneet kellonajan mukaan. Akseli alkaa kello 08, jotta yö on kuvan keskellä."><img src="../kuvat/vuorokausirytmi.png" class="img-fluid figure-img" alt="Pylväskuvaaja saapuneiden määrästä tunneittain kello 08 alkaen. Määrä on suurimmillaan iltapäivällä ja pienimmillään aamuyöllä."></a></p>
+<figcaption>Päivystykseen saapuneet kellonajan mukaan. Akseli alkaa kello 08, jotta yö on kuvan keskellä.</figcaption>
+</figure>
+</div>
+<p>Seuraavassa kuvassa on täsmälleen sama aineisto, mutta 4 %:lta käynneistä puuttuu kellonaika. Puuttuva aika on tallentunut järjestelmään muodossa <code>00:00</code>, ja analyysi tulkitsee sen keskiyöksi:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/keskiyon-piikki.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Sama aineisto, kun puuttuva kellonaika on tulkittu keskiyöksi. Piikki on opetusta varten simuloitu."><img src="../kuvat/keskiyon-piikki.png" class="img-fluid figure-img" alt="Sama pylväskuvaaja, jossa keskiyön pylväs on moninkertainen viereisiin tunteihin verrattuna."></a></p>
+<figcaption>Sama aineisto, kun puuttuva kellonaika on tulkittu keskiyöksi. Piikki on opetusta varten simuloitu.</figcaption>
+</figure>
+</div>
+<p>Toinen tavallinen ansa, erityisesti SPSS-aineistoissa ja vanhemmissa rekistereissä, on puuttuvan arvon koodaaminen luvulla <code>999</code> tai <code>888</code>. Jo 50 tällaista arvoa tuhannen potilaan joukossa nostaa systolisen verenpaineen keskiarvon 136 mmHg:sta 177 mmHg:iin. Taulukosta virhettä ei helposti huomaa, mutta histogrammista sen näkee heti:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../kuvat/eda-999-virhe.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Puuttuvan arvon koodi 999 vääristää keskiarvon täysin, mutta paljastuu kuvasta välittömästi."><img src="../kuvat/eda-999-virhe.png" class="img-fluid figure-img" alt="Systolisen verenpaineen histogrammi, jossa pääosa arvoista on 100–200 mmHg välillä ja oikeassa reunassa arvon 999 kohdalla on erillinen pylväs tekstillä 999 = ei mitattu."></a></p>
+<figcaption>Puuttuvan arvon koodi 999 vääristää keskiarvon täysin, mutta paljastuu kuvasta välittömästi.</figcaption>
+</figure>
+</div>
+<p>Keskiarvoon tai taulukkoon tällaiset virheet hukkuvat helposti. Kuvasta ne huomaa sekunnissa. Siksi aineisto piirretään aina ennen kuin sitä analysoidaan.</p>
+</section>
+<section id="yhteenveto" class="level2">
+<h2 class="anchored" data-anchor-id="yhteenveto">Yhteenveto</h2>
+<ul>
+<li><code>glimpse()</code> näyttää kaikki sarakkeet ja niiden tyypit allekkain.</li>
+<li><code>summary()</code> laskee perustunnusluvut: tarkista aina <code>Min.</code> ja <code>Max.</code> mahdottomien arvojen varalta.</li>
+<li><code>count()</code> laskee luokkien koot ja näyttää myös puuttuvat arvot (<code>NA</code>).</li>
+<li><code>View()</code> / Positronin <em>Data Explorer</em> avaa aineiston selattavana taulukkona pikahistogrammeineen.</li>
+<li><code>skimr::skim()</code> tiivistää koko aineiston yhdellä komennolla.</li>
+<li>Tyyppi ratkaisee: luku (<code>&lt;int&gt;</code>, <code>&lt;dbl&gt;</code>) vai luokka (<code>&lt;fct&gt;</code>).</li>
+<li>Piirrä aineisto aina ennen analyysia (EDA).</li>
+</ul>
+<!-- Luotu automaattisesti kirjan lähteistä. Muutokset tehdään lähdetiedostoon. -->
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopioitu!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopioitu!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rkurssi\.anssisaviluoto\.com\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../paiva1/tyoymparisto.html" class="pagination-link" aria-label="Työympäristö">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Työympäristö</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../paiva1/ensimmainen-kuvaaja.html" class="pagination-link" aria-label="Ensimmäinen kuvaaja">
+        <span class="nav-page-text"><span class="chapter-title">Ensimmäinen kuvaaja</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Anssi Saviluoto</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/finnemakatemia/r-kurssi/blob/main/paiva1/aineisto.qmd" class="toc-action"><i class="bi bi-github"></i>Näytä lähdekoodi</a></li><li><a href="https://github.com/finnemakatemia/r-kurssi/issues/new" class="toc-action"><i class="bi empty"></i>Ilmoita ongelmasta</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

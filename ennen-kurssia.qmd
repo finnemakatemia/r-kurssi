@@ -1,9 +1,9 @@
 # Asennukset ja ensimmäinen koodi {#ennen-kurssia}
 
 ::: {.tavoitteet}
--   Asennat R:n ja Positronin.
--   Asennat kurssin paketit.
--   Teet ensimmäisen Quarto-dokumentin ja ajat siinä kaksi riviä koodia.
+-   Asennetaan R ja Positron
+-   Asennetaan kurssilla tarvittavat paketit
+-   Luodaan ensimmäinen Quarto-dokumentti ja ajetaan ensimmäiset koodirivit
 :::
 
 Tee tämän luvun vaiheet ennen ensimmäistä opetuspäivää. Videon alkuosa kertoo, miksi R kannattaa opetella. Asennukset alkavat noin kohdasta 7:50, ja ne näytetään ruudulla vaihe kerrallaan. Alla on sama tiivistettynä.

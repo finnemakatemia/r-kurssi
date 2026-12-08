@@ -42,7 +42,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-8903823511f73cebfa7300b99f59be8b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-1c8689f1ea38c4ca3e8418c691fad42e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-3d9555593aa90efa1f2d9c5d611486c8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -149,7 +149,37 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../paiva1/koodiesimerkit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Päivä 1 · Luennon koodiesimerkit</span></a>
+  <a href="../paiva1/tyoymparisto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Työympäristö</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/aineisto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Aineisto</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/ensimmainen-kuvaaja.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ensimmäinen kuvaaja</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/jakaumat-ja-ryhmat.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Jakaumat ja ryhmät</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/viimeistely.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Viimeistely ja tallennus</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/kertaus.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kertaus: arvaa koodi</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../paiva1/koodiesimerkit.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Päivä 1 · Kaikki koodiesimerkit</span></a>
   </div>
 </li>
       </ul>
@@ -268,9 +298,9 @@ ul.task-list li input[type="checkbox"] {
 <td>Aja valmistelusolu. Tarkista isot ja pienet kirjaimet.</td>
 </tr>
 <tr class="odd">
-<td><code>there is no package called 'tidyverse'</code></td>
+<td><code>there is no package called 'tidyverse'</code> (tai <code>'skimr'</code>, <code>'patchwork'</code>)</td>
 <td>Pakettia ei ole asennettu.</td>
-<td>Aja konsolissa <code>install.packages("tidyverse")</code>.</td>
+<td>Aja konsolissa <code>install.packages("tidyverse")</code> ja vaihda nimi tarvittaessa.</td>
 </tr>
 <tr class="even">
 <td><code>Cannot use + with a single argument</code></td>
@@ -287,18 +317,34 @@ ul.task-list li input[type="checkbox"] {
 <td>Sarakkeen nimi on kirjoitettu väärin.</td>
 <td>Tarkista nimet: <code>glimpse(news)</code>.</td>
 </tr>
+<tr class="odd">
+<td><code>object 'pulse' not found</code> kuvaajakoodissa, vaikka sarake on olemassa</td>
+<td>Sarakkeen nimi on kirjoitettu <code>aes()</code>-funktion ulkopuolelle.</td>
+<td>Kirjoita sarakkeet <code>aes()</code>:n sisään: <code>ggplot(news, aes(age, pulse))</code>.</td>
+</tr>
+<tr class="even">
+<td><code>unexpected '='</code></td>
+<td>Ylimääräinen tai puuttuva merkki argumenttien välissä, esimerkiksi <code>width = 0.2, = height</code>.</td>
+<td>Tarkista pilkut ja <code>=</code>-merkit virheilmoituksen osoittamalla rivillä.</td>
+</tr>
+<tr class="odd">
+<td><code>stat_count() must only have an x or y aesthetic</code></td>
+<td><code>geom_bar()</code> laskee rivit itse eikä hyväksy <code>y</code>-muuttujaa.</td>
+<td>Käytä valmiille luvuille <code>geom_col()</code>.</td>
+</tr>
 </tbody>
 </table>
 </section>
 <section id="koodi-ei-anna-virhettä-mutta-tulos-on-outo" class="level2">
 <h2 class="anchored" data-anchor-id="koodi-ei-anna-virhettä-mutta-tulos-on-outo">Koodi ei anna virhettä, mutta tulos on outo</h2>
 <ul>
-<li><strong>Konsolissa näkyy <code>+</code> eikä <code>&gt;</code>.</strong> R odottaa komennolle jatkoa. Yleensä loppusulku tai lainausmerkki puuttuu. Keskeytä näppäimellä Esc tai Ctrl + C, korjaa ja aja uudelleen.</li>
+<li><strong>Konsolissa näkyy <code>+</code> eikä <code>&gt;</code>.</strong> R odottaa komennolle jatkoa. Yleensä loppusulku tai lainausmerkki puuttuu. Napsauta konsolia ja keskeytä näppäimellä <span class="avain">Esc</span> (tai <span class="avain">Ctrl</span> + <span class="avain">C</span>), korjaa ja aja uudelleen.</li>
 <li><strong>Kuva on tyhjä.</strong> Geometria puuttuu. Lisää esimerkiksi <code>+ geom_point()</code>.</li>
 <li><strong>Kaikki pisteet ovat samanvärisiä ja selitteessä lukee värin nimi.</strong> Kiinteä väri on kirjoitettu <code>aes()</code>:n sisään. Siirrä se geometrian argumentiksi.</li>
 <li><strong>Sait liukuvärin, vaikka odotit erillisiä värejä.</strong> Muuttuja on luku eikä luokka.</li>
-<li><strong>Preview ei onnistu, vaikka solut toimivat.</strong> Preview ajaa dokumentin alusta loppuun tyhjässä R-istunnossa. Tarkista, että <code>library()</code>-rivit ja aineiston valmistelu ovat dokumentin alussa.</li>
+<li><strong>Preview ei onnistu, vaikka solut toimivat.</strong> Preview ajaa dokumentin alusta loppuun tyhjässä R-istunnossa. Tarkista, että <code>library()</code>-rivit ja aineiston valmistelu ovat dokumentin alussa, äläkä jätä <code>View()</code>-komentoa ajettavaan soluun. Tarkista myös, ettei tiedoston alun YAML-otsakkeessa (<code>---</code>) ole ylimääräisiä välilyöntejä.</li>
 <li><strong>Preview pyytää pakettia rmarkdown.</strong> Aja konsolissa <code>install.packages("rmarkdown")</code>.</li>
+<li><strong>Rajasit akselia <code>ylim()</code>:llä ja suora muuttui.</strong> <code>ylim()</code> ja <code>xlim()</code> poistavat rajojen ulkopuoliset havainnot laskennasta (konsoliin tulee varoitus <em>Removed … rows</em>). Zoomaa <code>coord_cartesian(ylim = ...)</code>-funktiolla.</li>
 </ul>
 </section>
 <section id="varoitus-ei-ole-virhe" class="level2">

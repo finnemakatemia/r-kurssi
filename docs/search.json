@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Käytännönläheinen R kliinikolle",
     "section": "",
-    "text": "Tervetuloa\nTämä on kurssin Käytännönläheinen R kliinikolle opetusaineisto. Kurssi on suunniteltu tutkimusta tekeville ensihoitajille, sairaanhoitajille ja lääkäreille.\nAiempaa ohjelmointikokemusta ei tarvita, mutta osallistujalla oletetaan olevan perusymmärrys tutkimuksen lukemisesta. Tavallisten kuvaajien tulkinnan tulisi olla tuttua, ja p-arvojen merkityksestä on hyvä olla käsitys.\nKirjaan kootaan sama sisältö kuin lähiopetuksessa: selitykset, koodit, kuvaajat ja harjoitukset. Voit käyttää sitä kurssin aikana muistin tukena tai opiskella sen avulla itsenäisesti kurssin jälkeen.",
+    "text": "Tervetuloa\nTämä on kurssin Käytännönläheinen R kliinikolle opetusaineisto. Kurssi on suunniteltu tutkimusta tekeville ensihoitajille, sairaanhoitajille ja lääkäreille.\nAiempaa ohjelmointikokemusta ei tarvita, mutta osallistujalla oletetaan olevan perusymmärrys tutkimuksen lukemisesta. Tavallisten kuvaajien tulkinnan tulisi olla tuttua, ja p-arvojen merkityksestä on hyvä olla käsitys.\nKirja toimii sekä itsenäisenä oppikirjana että kurssivideoiden rinnakkaismateriaalina: se sisältää samat selitykset, ruutukaappaukset, koodiesimerkit, kuvaajat ja harjoitukset loogisessa etenemisjärjestyksessä. Voit opiskella suoraan oppikirjasta ilman videoita — tai katsoa ensin luvun alussa olevan videon, koodata mukana ja tarkistaa kirjasta koodit, käsitteet sekä videoiden ulkopuoliset lisäohjeet.",
     "crumbs": [
       "Tervetuloa"
     ]
@@ -14,7 +14,7 @@
     "href": "index.html#kurssin-rakenne",
     "title": "Käytännönläheinen R kliinikolle",
     "section": "Kurssin rakenne",
-    "text": "Kurssin rakenne\n\n\n\n\nAihe\nTila\n\n\n\n\nEnnen kurssia\nAsennukset ja ensimmäinen Quarto-dokumentti\njulkaistu\n\n\nPäivä 1\nTyöympäristö ja kuvaajat (ggplot2)\naloita tästä\n\n\nPäivä 2\nAineiston siivoaminen, muokkaaminen ja yhdistäminen\ntulossa\n\n\nPäivä 3\nAineiston kuvailu ja ryhmien vertailu\ntulossa\n\n\nPäivä 4\nUsean tekijän huomiointi ja logistinen regressio\ntulossa\n\n\nPäivä 5\nKoko analyysi alusta loppuun ja päivittyvä raportti\ntulossa\n\n\n\nPäivän 1 koodiesimerkit ovat käytettävissä opetuksen aikana. Päivän ladattava koodi- ja tuloskooste julkaistaan opetuksen jälkeen. Luvut ja luentotallenteet lisätään myöhemmin. Päivien 2–5 sisältö on alustava ja tarkentuu kurssin edetessä.",
+    "text": "Kurssin rakenne\n\n\n\n\nAihe\nTila\n\n\n\n\nEnnen kurssia\nAsennukset ja ensimmäinen Quarto-dokumentti\njulkaistu\n\n\nPäivä 1\nTyöympäristö, aineisto ja kuvaajat (ggplot2)\naloita tästä\n\n\nPäivä 2\nAineiston siivoaminen, muokkaaminen ja yhdistäminen\ntulossa\n\n\nPäivä 3\nAineiston kuvailu ja ryhmien vertailu\ntulossa\n\n\nPäivä 4\nUsean tekijän huomiointi ja logistinen regressio\ntulossa\n\n\nPäivä 5\nKoko analyysi alusta loppuun ja päivittyvä raportti\ntulossa\n\n\n\nPäivän 1 oppikirjaluvut, koodiesimerkit ja harjoitukset muodostavat valmiin itseopiskelukokonaisuuden. Päivien 2–5 sisältö täydentyy kurssin edetessä.",
     "crumbs": [
       "Tervetuloa"
     ]
@@ -24,7 +24,7 @@
     "href": "index.html#näin-käytät-kirjaa",
     "title": "Käytännönläheinen R kliinikolle",
     "section": "Näin käytät kirjaa",
-    "text": "Näin käytät kirjaa\n\nKirjoita koodi itse. Lukemalla tunnistat koodin, kirjoittamalla opit tuottamaan sitä. Kopioi vain silloin, kun teksti niin neuvoo.\nTee harjoitukset ennen ratkaisun avaamista. Jokaisessa harjoituksessa on vihje ja malliratkaisu, jotka aukeavat klikkaamalla.\nKatso video, jos teksti ei riitä. Lukujen alussa on luentotallenne, kun se on julkaistu.\nHae. Sivupalkin hakukenttä etsii koko kirjasta, esimerkiksi funktion nimellä.",
+    "text": "Näin käytät kirjaa\n\nKirjoita koodi itse. Lukemalla tunnistat koodin, kirjoittamalla opit tuottamaan sitä. Kopioi vain silloin, kun teksti niin neuvoo.\nTee harjoitukset ennen ratkaisun avaamista. Jokaisessa harjoituksessa on vihje ja malliratkaisu, jotka aukeavat klikkaamalla.\nHyödynnä videomerkintöjä. Kunkin luvun alussa ja osioissa kerrotaan selkeästi, mikä video ja mitkä aikakohdat vastaavat kyseistä tekstiä — näin videon katsoja hahmottaa heti, mitä osioita voi halutessaan silmäillä nopeammin ja mitkä tiedot löytyvät vain tekstistä.\nHae. Sivupalkin hakukenttä etsii koko kirjasta, esimerkiksi funktion nimellä.",
     "crumbs": [
       "Tervetuloa"
     ]
@@ -109,7 +109,29 @@
     "href": "paiva1/index.html",
     "title": "Päivä 1: aloita tästä",
     "section": "",
-    "text": "Lataa päivän muistikirja\nTiedostossa on valmiina otsikko, asetukset ja aineiston valmistelu. Kaiken muun koodin kirjoitat itse. Et tarvitse GitHub-tunnusta tai terminaalia.",
+    "text": "Näin opiskelet päivän 1\nPäivän 1 voi opiskella kahdella tavalla. Molemmat kattavat saman sisällön.\nKirjassa on kahdenlaisia merkintöjä:\nTämä osio käydään läpi videolla kyseisessä kohdassa. Kun videot on julkaistu, merkintää napsauttamalla video aukeaa suoraan oikeasta kohdasta.\nTämä osio täydentää videoita. Sitä ei käsitellä videoilla.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Päivä 1: aloita tästä</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/index.html#näin-opiskelet-päivän-1",
+    "href": "paiva1/index.html#näin-opiskelet-päivän-1",
+    "title": "Päivä 1: aloita tästä",
+    "section": "",
+    "text": "Videoiden kanssa: katso kunkin luvun alussa oleva opetusvideo, kirjoita koodit samalla omaan paiva1.qmd-muistikirjaasi ja tarkista kirjasta koodit ja selitykset tarvittaessa. Osioiden alussa olevat videomerkinnät kertovat, mikä video ja mikä aikaväli vastaa kyseistä tekstiä. Kun olet katsonut kohdan, voit silmäillä vastaavan tekstin nopeasti.\nPelkän kirjan avulla: etene luvusta 1 lukuun 6 järjestyksessä ja tee jokaisen luvun harjoitukset. Videoilla näytetyt asiat, ruutukaappaukset ja koodiesimerkit on kirjoitettu auki tekstiin, joten videoita ei ole välttämätöntä katsoa.\n\n\n\n▶ Video: Päivä 1, Osa 2 · 05:40–17:05\n\n\n\n📖 Vain oppikirjassa",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Päivä 1: aloita tästä</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/index.html#kurssin-tavoite-ja-päivän-ohjelma",
+    "href": "paiva1/index.html#kurssin-tavoite-ja-päivän-ohjelma",
+    "title": "Päivä 1: aloita tästä",
+    "section": "Kurssin tavoite ja päivän ohjelma",
+    "text": "Kurssin tavoite ja päivän ohjelma\n▶ Päivä 1, Osa 1: Kurssisivu, muistikirja ja kurssin tavoitteet (00:00–11:56)\nKurssin tavoite on, että viet oman tutkimusaineistosi R:llä alusta loppuun: tuonti (Excel, SPSS, CSV), siistiminen (rajaukset, uudet muuttujat, puuttuvat tiedot), analysointi (kuvaajat, tunnusluvut, testit, mallit) ja raportointi (taulukot ja kuvat julkaisuun). Hyvä analyysi on\n\naikatehokas: sama koodi toimii myös uudella tai päivitetyllä aineistolla,\ntoistettava ja tarkistettava: jokainen vaihe on kirjattu koodiin, jolloin ohjaaja, tilastotieteilijä tai vertaisarvioija voi lukea ja ajaa saman analyysin ilman, että potilasaineistoa tarvitsee lähettää,\njulkaisukelpoinen: taulukot ja kuvaajat ovat valmiita artikkeliin.\n\nKurssilla opetellaan pieni osa R:stä, mutta se riittää useimpiin kliinisiin tutkimusasetelmiin ja on hyvä pohja uusien menetelmien opetteluun. Painopiste on valmiiden pakettien käytössä, ei tilastotieteen teoriassa. Kun olet epävarma menetelmän valinnasta, konsultoi biostatistikkoa.\nPäivän 1 ohjelma etenee neljässä vaiheessa: työympäristö (R, Positron, Quarto ja paketit), aineisto (NEWS-aineisto, muuttujatyypit ja mitä kuva paljastaa), ggplot2 (hajontakuvasta viimeisteltyyn ja tallennettuun kuvaan) ja kertaus. Päivän tuotoksena sinulla on oma Quarto-muistikirja ja vähintään yksi viimeistelty, tallennettu kuvaaja. Komentoja ei tarvitse muistaa ulkoa: ne löytyvät tästä kirjasta.",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Päivä 1: aloita tästä</span>"
@@ -119,8 +141,8 @@
     "objectID": "paiva1/index.html#lataa-päivän-muistikirja",
     "href": "paiva1/index.html#lataa-päivän-muistikirja",
     "title": "Päivä 1: aloita tästä",
-    "section": "",
-    "text": "Lataa paiva1.qmd\n\n\nTallenna tiedosto kurssikansioosi, esimerkiksi Documents/r-kurssi.\nAvaa kansio Positronissa: File → Open Folder.\nAvaa paiva1.qmd ja kirjoita oma nimesi riville author.\nAja ensimmäinen koodisolu: Run Cell.\n\n\n\n\n\n\n\n\nHuomautusSelain näyttää tiedoston tekstinä eikä lataa sitä\n\n\n\n\n\nNapsauta linkkiä hiiren oikealla painikkeella ja valitse Tallenna linkki nimellä. Tarkista, että tiedoston pääte on .qmd eikä .txt.",
+    "section": "Lataa päivän muistikirja",
+    "text": "Lataa päivän muistikirja\nAloita lataamalla päivän muistikirjapohja ennen ensimmäistä lukua:\n\nLataa paiva1.qmd\n\n\nTallenna tiedosto omaan kurssikansioosi, esimerkiksi Documents/r-kurssi. (Jos tiedosto meni ensin Lataukset-kansioon, siirrä se kurssikansioosi.)\nAvaa kurssikansio Positronissa: File → Open Folder.\nNapsauta vasemmasta Explorer-paneelista paiva1.qmd auki ja kirjoita oma nimesi riville author:.\nAja tiedoston alussa oleva valmistelusolu painamalla solun yläreunasta Run Cell.\n\nTiedostossa on valmiina otsikko, asetukset ja aineiston valmistelukoodi. Kaiken muun koodin kirjoitat itse harjoitellessasi. Et tarvitse GitHub-tunnusta tai terminaalia.\n\n\n\n\n\n\nHuomautusSelain näyttää tiedoston tekstinä eikä lataa sitä\n\n\n\n\n\nNapsauta latauslinkkiä hiiren oikealla painikkeella ja valitse Tallenna linkki nimellä. Tarkista, että tiedoston pääte on .qmd eikä .txt.",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Päivä 1: aloita tästä</span>"
@@ -131,153 +153,659 @@
     "href": "paiva1/index.html#valmistelu",
     "title": "Päivä 1: aloita tästä",
     "section": "Jos lataus ei onnistu",
-    "text": "Jos lataus ei onnistu\nVoit käyttää myös dokumenttia, jonka teit ennakkovideon aikana. Lisää siihen uusi R-solu, kopioi alla oleva koodi soluun kokonaisena ja aja solu. Kopiointipainike on lohkon oikeassa yläkulmassa.\n# Synteettisen opetusaineiston valmistelu. Muokkaukset opetetaan päivänä 2.\nlibrary(tidyverse)\n\nnews &lt;- NHSRdatasets::synthetic_news_data |&gt;\n  mutate(\n    sex = factor(male, levels = 0:1,\n                 labels = c(\"Female\", \"Male\")),\n    oxygen = factor(sup, levels = 0:1,\n                    labels = c(\"Room air\", \"Oxygen\")),\n    avpu = factor(alert, levels = 0:3,\n                  labels = c(\"A\", \"V\", \"P\", \"U\")),\n    outcome = factor(died, levels = 0:1,\n                     labels = c(\"Survived\", \"Died\")),\n    risk = cut(NEWS, breaks = c(-Inf, 4, 6, Inf),\n               labels = c(\"Low (0-4)\", \"Medium (5-6)\",\n                          \"High (7+)\"))\n  ) |&gt;\n  select(age, sex, NEWS, risk, resp, sat, oxygen,\n         syst, dias, pulse, temp, avpu, died, outcome)\nLohko lataa tidyverse-paketit ja antaa aineiston luokille selkokieliset nimet, esimerkiksi 0 ja 1 → Female ja Male. Sen jälkeen aineistossa news on 1 000 riviä ja 14 saraketta. Miten lohko toimii, käydään läpi päivänä 2.",
+    "text": "Jos lataus ei onnistu\nVoit käyttää myös tyhjää Quarto-dokumenttia, jonka teit ennakkotehtävässä. Lisää dokumenttiin uusi R-solu, kopioi alla oleva koodi soluun kokonaisena ja aja solu (Run Cell). Kopiointipainike on koodilohkon oikeassa yläkulmassa.\n# Synteettisen opetusaineiston valmistelu. Muokkaukset opetetaan päivänä 2.\nlibrary(tidyverse)\n\nnews &lt;- NHSRdatasets::synthetic_news_data |&gt;\n  mutate(\n    sex = factor(male, levels = 0:1,\n                 labels = c(\"Female\", \"Male\")),\n    oxygen = factor(sup, levels = 0:1,\n                    labels = c(\"Room air\", \"Oxygen\")),\n    avpu = factor(alert, levels = 0:3,\n                  labels = c(\"A\", \"V\", \"P\", \"U\")),\n    outcome = factor(died, levels = 0:1,\n                     labels = c(\"Survived\", \"Died\")),\n    risk = cut(NEWS, breaks = c(-Inf, 4, 6, Inf),\n               labels = c(\"Low (0-4)\", \"Medium (5-6)\",\n                          \"High (7+)\"))\n  ) |&gt;\n  select(age, sex, NEWS, risk, resp, sat, oxygen,\n         syst, dias, pulse, temp, avpu, died, outcome)\nLohko lataa tidyverse-paketit ja antaa aineiston luokille selkokieliset nimet (esimerkiksi 0 ja 1 → Female ja Male). Sen jälkeen Positronin Variables-paneeliin ilmestyy aineisto news, jossa on 1 000 riviä ja 14 saraketta. Valmistelukoodin funktioita (mutate(), factor(), select()) ei tarvitse vielä ymmärtää. Ne käydään läpi päivänä 2.",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Päivä 1: aloita tästä</span>"
     ]
   },
   {
-    "objectID": "paiva1/index.html#luennon-aikana",
-    "href": "paiva1/index.html#luennon-aikana",
+    "objectID": "paiva1/index.html#päivän-1-luvut-ja-niitä-vastaavat-videot",
+    "href": "paiva1/index.html#päivän-1-luvut-ja-niitä-vastaavat-videot",
     "title": "Päivä 1: aloita tästä",
-    "section": "Luennon aikana",
-    "text": "Luennon aikana\nAvaa päivän koodiesimerkit. Demokoodi näkyy luennon järjestyksessä. Avaa tehtävän mallikoodi, kun olet kokeillut itse.",
+    "section": "Päivän 1 luvut ja niitä vastaavat videot",
+    "text": "Päivän 1 luvut ja niitä vastaavat videot\nPäivän 1 opetus on tallennettu kolmeen videoon: Osa 1 (työympäristö ja aineisto), Osa 2 (ggplot2-kuvaajat) ja jatkovideo Osa 3 (syventävät ggplot2-aiheet). Kirjassa jatkovideon aiheet on sijoitettu niihin lukuihin, joihin ne asiasisällöltään kuuluvat. Jokaisessa tällaisessa osiossa on oma videomerkintänsä, joten näet aina, mistä videosta ja mistä kohdasta asia löytyy.\n\n\n\nLuku\nSisältö\nVastaava video ja aikakohdat\n\n\n\n\nAloita tästä\nKurssisivu, muistikirjan lataus, kurssin tavoitteet\nOsa 1 00:00–11:56\n\n\n1. Työympäristö\nPositronin käyttöliittymä, konsoli, muuttujat, vektorit, funktiot, ohjeet, Quarto, Visual Editor, Preview ja paketit\nOsa 1 11:56–34:20 ja 45:48–1:02:37\n\n\n2. Aineisto\nValmistelusolu, news-aineisto, glimpse(), summary(), count(), Data Explorer, muuttujatyypit, EDA ja skimr\nOsa 1 34:20–45:48 ja 1:02:37–1:16:34 · Osa 2 00:00–05:40 · Osa 3 25:26–25:58\n\n\n3. Ensimmäinen kuvaaja\nggplot2-kielioppi, hajontakuva, värit, alpha, geom_smooth(), aes()-periytyminen ja zoomaus\nOsa 2 05:40–28:40 · Osa 3 10:02–11:49\n\n\n4. Jakaumat ja ryhmät\nHistogrammi, tiheyskuvaaja, pylväskuviot, geom_col(), coord_flip(), laatikkokuvio, geom_jitter() ja paneelit\nOsa 2 28:40–49:36 · Osa 3 00:00–07:09\n\n\n5. Viimeistely ja tallennus\nlabs(), asteikot ja prosentit, värit ja paletit, mustavalkokuvat, teemat ja ggsave()\nOsa 2 36:16 alkaen (teemat, ennen pylväskuvioita) ja 49:36–57:13 · Osa 3 07:09–25:26\n\n\n6. Kertaus: arvaa koodi\nKymmenen kuvaa mallikoodeineen, mistä apua ja päivän yhteenveto\nOsa 2 57:13–1:05:46\n\n\n\nVideoilla asiat tulevat paikoin eri järjestyksessä kuin kirjassa. Esimerkiksi valmistelusolu ja Data Explorer näytetään Osan 1 keskivaiheilla, mutta kirjassa ne ovat aineistoluvussa. Teemat esitellään Osassa 2 pylväskuvioiden yhteydessä, mutta kirjassa ne ovat viimeistelyluvussa.\n\nKoodihakemisto ja ladattava kooste\nJos haluat tarkistaa nopeasti kaikki päivän koodit ilman pitkää tekstiä, löydät ne kahdesta paikasta:\n\nKaikki Päivän 1 koodiesimerkit yhdellä sivulla — nopea hakemisto kaikista demokoodeista ja harjoitusten malliratkaisuista\nPäivän 1 kooste selaimessa (HTML) · Lataa muokattava .qmd-kooste (tallenna eri nimellä kuin oma paiva1.qmd-muistikirjasi, jotta omat muistiinpanosi säilyvät)",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Päivä 1: aloita tästä</span>"
     ]
   },
   {
-    "objectID": "paiva1/index.html#opetuksen-jälkeen",
-    "href": "paiva1/index.html#opetuksen-jälkeen",
-    "title": "Päivä 1: aloita tästä",
-    "section": "Opetuksen jälkeen",
-    "text": "Opetuksen jälkeen\nPäivän koodit ja tulokset julkaistaan tässä opetuksen jälkeen. Luvut ja luentotallenne lisätään kirjaan myöhemmin.",
+    "objectID": "paiva1/tyoymparisto.html",
+    "href": "paiva1/tyoymparisto.html",
+    "title": "Työympäristö",
+    "section": "",
+    "text": "R ja Positron\nR on ohjelmointikieli ja samalla ohjelma, joka tekee tilastollisen laskennan ja piirtää kuvaajat. Se on ilmainen ja avoin, ja sitä laajennetaan paketeilla: CRAN-arkistossa on yli 25 000 pakettia. Koska R on tilastotieteilijöiden kehittämä, uudet tilastomenetelmät ilmestyvät usein ensimmäisenä R:ään. R pohjautuu vanhempaan S-kieleen, ja nimi tulee sen kehittäjien Ross Ihakan ja Robert Gentlemanin etunimistä.\nPositron on kehitysympäristö (IDE, Integrated Development Environment), jossa R:ää käytetään. R:ää voisi periaatteessa käyttää pelkällä tekstieditorilla ja komentorivillä, mutta Positron kokoaa koodin, tulokset, muuttujat ja kuvaajat yhteen ikkunaan.\nHyvä muistisääntö on ajatella helikopteria: R on moottori, joka tekee laskennan, ja Positron on ohjaamo, josta moottoria ohjataan.",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Päivä 1: aloita tästä</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Työympäristö</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/tyoymparisto.html#r-ja-positron",
+    "href": "paiva1/tyoymparisto.html#r-ja-positron",
+    "title": "Työympäristö",
+    "section": "",
+    "text": "▶ Video: Päivä 1, Osa 1 · 11:56–16:32 (R, CRAN ja Positron)\n\n\n\n\n\n\nR on moottori ja Positron on ohjaamo.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Työympäristö</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/tyoymparisto.html#positronin-käyttöliittymä",
+    "href": "paiva1/tyoymparisto.html#positronin-käyttöliittymä",
+    "title": "Työympäristö",
+    "section": "Positronin käyttöliittymä",
+    "text": "Positronin käyttöliittymä\n▶ Video: Päivä 1, Osa 1 · 16:32–24:03 (käyttöliittymä)\nKun avaat kurssikansiosi Positronissa (File → Open Folder) ja napsautat vasemman reunan Explorer-paneelista tiedoston paiva1.qmd auki, ikkuna jakautuu neljään pääalueeseen. Lisäksi oikeassa yläkulmassa näkyy, mikä R-versio on käytössä ja mikä kansio on auki:\n\n\n\nPositronin käyttöliittymän viisi keskeistä osaa: 1) Editori, 2) Konsoli, 3) Muuttujat, 4) Kuvaajat ja 5) aktiivinen R-versio sekä avoin työkansio.\n\n\n\nEditori (keskellä ylhäällä, Explorer-paneelin oikealla puolella): tähän kirjoitat ja tallennat pysyvän koodisi sekä muistiinpanosi (esimerkiksi paiva1.qmd).\nKonsoli (editorin alapuolella): tässä R suorittaa koodin ja tulostaa vastaukset sekä mahdolliset virheilmoitukset. Kehotemerkki &gt; alareunassa tarkoittaa, että R on valmis ottamaan vastaan seuraavan komennon.\nMuuttujat / Variables (oikealla ylhäällä, Session-välilehti): näyttää kaikki arvot, vektorit ja aineistot, jotka ovat juuri nyt R:n muistissa. Saman paneelin yläreunassa ovat myös välilehdet Help (funktioiden ohjeet) ja Viewer (Quarto-esikatselu).\nKuvaajat / Plots (oikealla alhaalla): tänne piirtyvät kaikki tekemäsi ggplot2-kuvaajat. Voit selata aiempia kuvia nuolipainikkeilla (← →) ja avata kuvan isommaksi.\nR-versio ja työkansio (oikeassa yläkulmassa): pallomerkki ja R:n versionumero (esim. R 4.6.2) kertovat, että R-istunto on käynnissä. Vieressä näkyy avoin työkansio — kansio, johon R tallentaa kuvat ja josta se etsii tiedostoja.\n\n\n\n\n\n\n\nVihjeAvaa aina koko kurssikansio (File → Open Folder)\n\n\n\nAvaa Positronissa aina koko kurssikansio (File → Open Folder) yksittäisen tiedoston sijaan. Silloin oikeassa yläkulmassa näkyy kansion nimi, vasemmasta Explorer-paneelista näet kaikki kansion tiedostot ja oletuksena R tallentaa luotavat tiedostot valittuun kansioon.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Työympäristö</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/tyoymparisto.html#konsoli-laskimena",
+    "href": "paiva1/tyoymparisto.html#konsoli-laskimena",
+    "title": "Työympäristö",
+    "section": "Konsoli laskimena",
+    "text": "Konsoli laskimena\n▶ Video: Päivä 1, Osa 1 · 24:03–34:20 (muuttujat, vektorit ja funktiot)\nKokeillaan ensin R:ää suoraan konsolissa. Potilaan syke on 110/min ja systolinen verenpaine 85 mmHg. Sokki-indeksi on syke jaettuna systolisella paineella. Kirjoita lasku konsoliin &gt;-merkin perään ja paina Enter:\n\n110 / 85\n\n#&gt; [1] 1.294118\n\n\nR vastaa heti. Vastauksen alussa oleva [1] kertoo vain, että kyseessä on tuloksen ensimmäinen arvo (pidemmässä lukujonossa seuraavien rivien alussa olisi esimerkiksi [15]).",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Työympäristö</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/tyoymparisto.html#arvo-talteen-nimellä-ja-variables-paneeli",
+    "href": "paiva1/tyoymparisto.html#arvo-talteen-nimellä-ja-variables-paneeli",
+    "title": "Työympäristö",
+    "section": "Arvo talteen nimellä ja Variables-paneeli",
+    "text": "Arvo talteen nimellä ja Variables-paneeli\nPelkän laskun tulos katoaa heti ruudulta, ellei sitä tallenneta muistiin. Arvo tallennetaan nimelle sijoitusnuolella &lt;-, joka luetaan “saa arvokseen”:\n\nsyke &lt;- 110\nsystolinen &lt;- 85\nsyke / systolinen\n\n#&gt; [1] 1.294118\n\n\nKun ajat rivit, syke ja systolinen ilmestyvät oikean yläkulman Variables-paneeliin. Nyt voit käyttää nimiä uusissa laskuissa ilman, että lukuja tarvitsee kirjoittaa uudelleen. Muuttujan nimen saa valita vapaasti, kunhan se:\n\nalkaa kirjaimella (ei numerolla),\nei sisällä välilyöntejä (käytä alaviivaa, esim. sokki_indeksi),\nmuistaa kirjainkoon: R erottaa isot ja pienet kirjaimet (Syke ja syke ovat kaksi eri muuttujaa).\n\n\n\n\n\n\n\nVihjePikanäppäin sijoitusnuolelle\n\n\n\nOption + - (Windows: Alt + -) kirjoittaa sijoitusnuolen &lt;- välilyönteineen.\n\n\n\n\n\nMuuttujat näkyvät oikean yläkulman Variables-paneelissa heti koodin ajon jälkeen. Kuvassa on kokeiltu hieman eri arvoja kuin tekstin esimerkeissä (sykkeet &lt;- c(50, 60, 70) ja verenpaine &lt;- 110). Editorissa koodisolun yläpuolella on Run Cell -painike, ja konsolissa näkyvät ajetut komennot tuloksineen. Punaisella merkitty roskakori tyhjentää vain R:n muistin, ei tiedostojasi.\n\n\n\n\n\n\n\n\nHuomautusMitä Variables-paneelin roskakoripainike tekee?\n\n\n\nMuuttujat-paneelin oikeassa yläkulmassa oleva roskakori (Delete All Objects) tyhjentää kaikki muuttujat ja ladatut aineistot R:n muistista — myös esimerkiksi news-aineiston. Kiintolevyllä olevat tiedostot, Quarto-dokumentin koodi sekä ladatut paketit (library(...)) säilyvät silti täysin ennallaan. Saat aineiston takaisin muistiin ajamalla dokumentin valmistelusolun uudelleen.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Työympäristö</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/tyoymparisto.html#monta-arvoa-vektori-ja-funktio",
+    "href": "paiva1/tyoymparisto.html#monta-arvoa-vektori-ja-funktio",
+    "title": "Työympäristö",
+    "section": "Monta arvoa, vektori ja funktio",
+    "text": "Monta arvoa, vektori ja funktio\nYksittäisen luvun sijaan tutkimuksessa käsitellään yleensä kokonaisia lukusarjoja. Usean arvon sarja muodostetaan funktiolla c() (combine tai concatenate). Tällaista yksiulotteista arvosarjaa kutsutaan R:ssä vektoriksi — käytännössä myös potilastaulukon jokainen yksittäinen sarake on vektori.\nVektorille voi laskea tunnuslukuja valmiilla funktioilla, kuten mean():\n\nsykkeet &lt;- c(72, 88, 110, 95)\nmean(sykkeet)\n\n#&gt; [1] 91.25\n\n\nKaikissa R:n funktioissa on sama yksinkertainen rakenne:\nmean(sykkeet)\n# │    └─ argumentti: mille funktio tehdään (voit antaa useita pilkulla erotettuna)\n# └────── funktion nimi: mitä tehdään\n\n\n\n\n\n\nHuomautusKoodin kommentointi #-merkillä\n\n\n\nR-koodissa risuaitamerkki # aloittaa kommentin: R jättää kaiken #-merkin jälkeen saman rivin loppuun asti ajamatta. Kommentteja käytetään koodin selittämiseen itselle ja muille lukijoille — joko omalla rivillään tai koodirivin lopussa (esim. mean(sykkeet) # laskee keskiarvon).\n\n\n\nFunktion nimi kertoo, mitä tehdään (mean, summary, ggplot).\nSulut () kertovat R:lle, että kyseessä on funktio. Ilman sulkuja R tulostaa funktion koodin eikä aja sitä.\nArgumentit sulkujen sisällä kertovat, mille datalle ja millä asetuksilla funktio ajetaan.\n\nPositron ehdottaa funktioiden ja muuttujien nimiä automaattisesti kirjoittaessasi. Voit hyväksyä ehdotuksen painamalla Tab tai Enter — näin vältät kirjoitusvirheet.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Työympäristö</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/tyoymparisto.html#ohjeen-hakeminen-ja-kirjoitusvihjeet",
+    "href": "paiva1/tyoymparisto.html#ohjeen-hakeminen-ja-kirjoitusvihjeet",
+    "title": "Työympäristö",
+    "section": "Ohjeen hakeminen ja kirjoitusvihjeet",
+    "text": "Ohjeen hakeminen ja kirjoitusvihjeet\nFunktioiden parametreja ei tarvitse opetella ulkoa. Positronissa on kolme nopeaa tapaa tarkistaa, mitä argumentteja funktio hyväksyy:\n\nKysymysmerkki konsolissa: kirjoita ? ja funktion nimi ilman sulkuja (esim. ?mean). Ohjesivu aukeaa oikean yläpaneelin Help-välilehdelle.\nHelp-välilehti: napsauta oikean yläpaneelin Help-välilehteä ja hae funktion nimellä.\nAutomaattinen kirjoitusvihje: kun kirjoitat funktion nimen ja avaavan sulun (, Positron näyttää heti ponnahdusikkunassa funktion argumentit ja lyhyen selityksen.\n\n\n?mean\n\n\n\n\nKun kirjoitat aes(, Positron näyttää funktion argumentit ja kuvauksen ponnahdusikkunassa. Oikealla alhaalla Plots-paneelissa on viimeisin kuvaaja ja sen alla pienoiskuvat aiemmista kuvista. Vasemmalla alhaalla konsolin virheilmoitus unexpected '=' johtuu kirjoitusvirheestä 0.2, = height: ylimääräinen = pilkun jälkeen. Alin rivi on korjattu komento.\n\n\nOhjesivut voivat aluksi tuntua teknisiltä. Rullaa suoraan ohjesivun loppuun kohtaan Examples. Valmiit koodiesimerkit ovat yleensä nopein tapa ymmärtää funktion käyttö.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Työympäristö</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/tyoymparisto.html#quarto-dokumentti-koodi-ja-muistiinpanot-talteen",
+    "href": "paiva1/tyoymparisto.html#quarto-dokumentti-koodi-ja-muistiinpanot-talteen",
+    "title": "Työympäristö",
+    "section": "Quarto-dokumentti: koodi ja muistiinpanot talteen",
+    "text": "Quarto-dokumentti: koodi ja muistiinpanot talteen\n▶ Video: Päivä 1, Osa 1 · 45:48–59:26 (koodin ajaminen, oikotiet ja Quarto)\nKonsoli on kuin laskimen näyttö: se unohtaa kaiken, kun suljet Positronin. Siksi kaikki säilytettävä koodi kirjoitetaan tiedostoon.\nR:ssä on kaksi yleistä tiedostomuotoa:\n\nR-skripti (.R) sisältää pelkkää koodia ja #-merkillä alkavia kommenttirivejä.\nQuarto-dokumentti (.qmd) yhdistää tavallisen tekstin, R-koodisolut ja niiden tulokset (taulukot ja kuvaajat) samaan tiedostoon. Siitä voi tuottaa yhdellä painalluksella siistin HTML-, Word- tai PDF-raportin.\n\nQuarto on R Markdownin seuraaja. Quarto-dokumentti on kuin Word-dokumentti, jossa tekstin välissä on taulukoiden ja kuvien lisäksi koodi, joka ne tuottaa. Kun dokumentti ajetaan uudelleen, tulokset ja kuvaajat päivittyvät. Esimerkiksi päivystyksen vuosikertomuksen voi kirjoittaa kerran ja ajaa joka vuosi päättyneen vuoden aineistolla: potilasmäärät, hoitoajat ja kuvaajat päivittyvät itsestään.\nTällä kurssilla käytetään Quarto-dokumenttia (paiva1.qmd). Siinä on kolme osaa:\n\nYAML-otsake tiedoston alussa kolmen viivan (---) välissä: otsikko, tekijä ja renderöintiasetukset.\nTeksti: omat muistiinpanosi tavallisena tekstinä. Rivin alussa oleva ## tekee alaotsikon.\nR-koodisolut: koodi, joka on rivien ```{r} ja ``` välissä (kolme takahipsua, backtick). Solu lisätään helpoimmin pikanäppäimellä tai valikosta Insert Code Cell, joten merkkejä ei tarvitse kirjoittaa itse. Solun yläreunassa näkyy Run Cell -painike, joka ajaa solun koodin.\n\n\n\n\n\n\n\nVaroitusVälilyönnit R-koodissa vs. YAML-otsakkeessa\n\n\n\nR-koodissa välilyönnit ovat yleensä vapaita ja parantavat luettavuutta: operaattoreiden (&lt;-, =, +) ja pilkkujen ympärille saa lisätä välilyöntejä ja pitkiä komentoja voi jakaa usealle riville. Varo vain, ettet katkaise muuttujan nimeä, lainausmerkeissä olevaa tekstiä tai sijoitusnuolta &lt;- (esimerkiksi x &lt; - 5 tarkoittaa vertailua “onko x pienempi kuin −5”, ei sijoitusta).\nSen sijaan Quarto-dokumentin alussa oleva YAML-otsake (----viivojen välissä) on välilyönneille tarkka: pidä sisennykset ennallaan ja jätä välilyönti kaksoispisteen jälkeen (esim. author: \"Oma nimi\"), muuten dokumentin esikatselu voi keskeytyä virheeseen.\n\n\n\nText Editor vs. Quarto Visual Editor\n▶ Video: Päivä 1, Osa 1 · 59:26–1:02:37 (Preview ja Visual Editor)\nPositronissa voit muokata samaa .qmd-tiedostoa kahdessa eri tilassa. Tila vaihdetaan editorin oikeasta yläkulmasta valikosta, jossa lukee Text Editor tai Quarto Visual Editor:\n\nText Editor (lähdekooditila): näet kaikki merkinnät suoraan tekstinä (##, ```{r}). Tämä on varmin ja yleisin tapa koodaamiseen.\nQuarto Visual Editor: näyttää otsikot, lihavoinnit, taulukot ja tekstin muotoilupalkin samaan tapaan kuin Word, vaikka taustalla tiedosto pysyy edelleen tavallisena .qmd-tiedostona. Voit vaihtaa tilojen välillä milloin tahansa.\n\n\n\n\nEditorin oikeasta yläkulmasta (1) voit vaihtaa Text Editorin ja Word-tyylisen Quarto Visual Editorin välillä. Visual Editorissa yläreunaan tulee tuttu muotoilupalkki (2).\n\n\n\n\nKoodin ajaminen ja Preview\nSolun voi ajaa solun yläpuolella olevasta Run Cell -painikkeesta. Yksittäisen rivin tai monirivisen komennon saa ajettua viemällä kursorin sille ja painamalla Cmd + Enter. Tärkeimmät näppäinoikotiet Positronissa:\n\n\n\n\n\n\n\n\nToiminto\nMac\nWindows\n\n\n\n\nLisää uusi R-solu (Insert Code Cell)\nCmd + Shift + I\nCtrl + Shift + I\n\n\nAja nykyinen rivi tai valinta\nCmd + Enter\nCtrl + Enter\n\n\nAja koko koodisolu\nCmd + Shift + Enter\nCtrl + Shift + Enter\n\n\nAja kaikki solut\nCmd + Option + R\nCtrl + Alt + R\n\n\nTallenna tiedosto\nCmd + S\nCtrl + S\n\n\nEsikatsele valmis HTML-sivu (Preview)\nCmd + Shift + K\nCtrl + Shift + K\n\n\n\nKun painat editorin yläreunasta Preview, Quarto käynnistää uuden, tyhjän R-istunnon, ajaa kaikki dokumentin solut ylhäältä alas ja kokoaa tekstin, koodin ja kuvaajat valmiiksi HTML-sivuksi oikean puolen Viewer-paneeliin:\n\n\n\nPreview-painike (1) renderöi Quarto-dokumentin puhtaassa istunnossa valmiiksi HTML-sivuksi oikean puolen Viewer-paneeliin (2).\n\n\nTästä seuraa tärkeä sääntö: dokumentin on sisällettävä kaikki koodi, jota se tarvitsee (myös library()-lataukset ja aineiston luonnin). Jos olet luonut muuttujan vain konsolissa, Preview ei löydä sitä. Vältä myös jättämästä interaktiivista View()-komentoa renderöitävään soluun, koska HTML-sivulla ei ole Positronin taulukkoikkunaa.\n\n\nAvaa paiva1.qmd Positronissa. Jos et ole vielä ladannut sitä, hae se sivulta Päivä 1: aloita tästä.\nKirjoita oma nimesi tiedoston alun riville author:.\nSiirry otsikon Ensimmäiset komennot alle ja lisää uusi R-solu (Cmd + Shift + I tai Windowsissa Ctrl + Shift + I).\nKirjoita soluun sokki-indeksin lasku: tallenna syke 110 nimelle syke ja verenpaine 85 nimelle systolinen, ja jaa ne keskenään.\nAja solu (Run Cell), kirjoita solun alle lyhyt muistiinpano tuloksesta, tallenna (Cmd + S / Ctrl + S) ja kokeile Preview-painiketta.\n\n\n\n\n\n\n\nHuomautusMalliratkaisu\n\n\n\n\n\nsyke &lt;- 110\nsystolinen &lt;- 85\nsyke / systolinen",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Työympäristö</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/tyoymparisto.html#paketit-ja--merkintä",
+    "href": "paiva1/tyoymparisto.html#paketit-ja--merkintä",
+    "title": "Työympäristö",
+    "section": "Paketit ja ::-merkintä",
+    "text": "Paketit ja ::-merkintä\n▶ Video: Päivä 1, Osa 1 · 34:20–45:48 (paketit ladataan valmistelusolun yhteydessä)\nPaketti on kokoelma valmiita funktioita (ja joskus myös harjoitusaineistoja). Pakettien käytössä on kaksi vaihetta, jotka menevät aluksi helposti sekaisin:\n\nAsennus hakee paketin CRAN-arkistosta omalle koneellesi. Tämä tehdään vain kerran: install.packages(\"tidyverse\").\nLataus ottaa paketin käyttöön nykyiseen R-istuntoon. Tämä tehdään joka kerta, kun avaat Positronin tai kirjoitat uuden Quarto-dokumentin: library(tidyverse).\n\nVertaus puhelimeen toimii hyvin: sovellus ladataan sovelluskaupasta (CRAN) koneelle kerran, mutta se avataan aina kun sitä halutaan käyttää.\n\nlibrary(tidyverse)\n\n#&gt; ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──\n#&gt; ✔ dplyr     1.2.1     ✔ readr     2.2.0\n#&gt; ✔ forcats   1.0.1     ✔ stringr   1.6.0\n#&gt; ✔ ggplot2   4.0.4     ✔ tibble    3.3.1\n#&gt; ✔ lubridate 1.9.5     ✔ tidyr     1.3.2\n#&gt; ✔ purrr     1.2.2     \n#&gt; ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──\n#&gt; ✖ dplyr::filter() masks stats::filter()\n#&gt; ✖ dplyr::lag()    masks stats::lag()\n#&gt; ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors\n\n\nLatauksen jälkeen konsoliin tulostuu lista ladatuista paketeista sekä muutama rivi otsikolla Conflicts. Ne eivät ole virheitä. Ne kertovat vain, että kahdessa eri paketissa sattuu olemaan samanniminen funktio (esimerkiksi dplyr::filter() korvaa R:n perusfunktion stats::filter()).\n\nYksittäisen funktion kutsuminen: paketti::funktio()\nJos haluat käyttää varmasti tietyn paketin funktiota tai kutsua yhtä funktiota lataamatta koko pakettia library()-komennolla, kirjoita paketin nimi, kaksi kaksoispistettä ja funktion nimi, esimerkiksi ggplot2::ggplot() tai skimr::skim(news). Paketin täytyy silti olla asennettuna koneelle, mutta sitä ei tarvitse ladata muistiin erikseen.\nTidyverse on yhdeksän ydinpaketin kokonaisuus, joka on suunniteltu toimimaan samalla johdonmukaisella logiikalla. Yksi library(tidyverse) lataa tärkeimmät paketit kerralla:\n\n\n\n\n\n\n\nPaketti\nTehtävä\n\n\n\n\nggplot2\nkuvaajat\n\n\ndplyr\naineiston suodatus ja muokkaus\n\n\nreadr\naineiston lukeminen tiedostoista (CSV ym.)\n\n\ntidyr\ntaulukon muodon muuttaminen\n\n\nforcats\nluokkamuuttujien (factor) hallinta\n\n\nstringr\ntekstin käsittely\n\n\nlubridate\npäivämäärät ja kellonajat\n\n\ntibble\ntaulukkomuoto, jossa aineisto näytetään (&lt;tbl_df&gt;)\n\n\npurrr\nsaman toimenpiteen toistaminen monelle sarakkeelle tai tiedostolle\n\n\n\nPäivänä 1 keskitytään ggplot2-pakettiin. Päivänä 2 tulevat tutuiksi dplyr ja tidyr.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Työympäristö</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/tyoymparisto.html#yhteenveto",
+    "href": "paiva1/tyoymparisto.html#yhteenveto",
+    "title": "Työympäristö",
+    "section": "Yhteenveto",
+    "text": "Yhteenveto\n\nR tekee laskennan, Positron on ohjaamo (Editori, Konsoli, Muuttujat, Kuvaajat). Avaa aina koko kurssikansio (File → Open Folder).\nMuuttujat-paneelin roskakori tyhjentää vain R:n muistin, ei tiedostojasi.\n&lt;- tallentaa arvon nimelle, c() yhdistää arvot vektoriksi.\nFunktio = nimi ja sulut (mean(sykkeet)). Ohje löytyy ?funktio-komennolla, Help-paneelista tai kirjoitusvihjeestä.\nSäilytettävä koodi kirjoitetaan .qmd-dokumentin R-soluun; Preview ajaa dokumentin alusta loppuun puhtaassa istunnossa.\nPaketti asennetaan kerran (install.packages()) ja ladataan joka kerta (library()), tai yksittäistä funktiota kutsutaan muodossa paketti::funktio().",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Työympäristö</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/aineisto.html",
+    "href": "paiva1/aineisto.html",
+    "title": "Aineisto",
+    "section": "",
+    "text": "Päivän aineisto\nKurssin harjoitusaineisto synthetic_news_data tulee paketista NHSRdatasets. Siinä on 1 000 keinotekoista sairaalapotilasta ja heidän peruselintoimintonsa sekä NEWS-pisteet (National Early Warning Score), joilla arvioidaan potilaan tilan heikkenemisen riskiä. Aineistossa yksi rivi on yksi potilas ja yksi sarake on yksi muuttuja.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aineisto</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/aineisto.html#päivän-aineisto",
+    "href": "paiva1/aineisto.html#päivän-aineisto",
+    "title": "Aineisto",
+    "section": "",
+    "text": "▶ Video: Päivä 1, Osa 1 · 1:02:37–1:16:34 (NEWS-aineisto ja muuttujatyypit)\n\n\n\n\n\n\n\nVaroitusAineisto on synteettinen\n\n\n\nAineisto on luotu opetuskäyttöön, eikä siinä ole oikeita potilaita. Kuvaajista ei siksi tehdä kliinisiä johtopäätöksiä. Aineiston on tuottanut Muhammed Faisal ja paketoinut Gary Hutson (2021). Dokumentaatio ei kerro kuolleisuuden seuranta-aikaa eikä sitä, mistä sairaalan osasta potilaat ovat.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aineisto</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/aineisto.html#valmistelu-ja-muuttujat",
+    "href": "paiva1/aineisto.html#valmistelu-ja-muuttujat",
+    "title": "Aineisto",
+    "section": "Valmistelu ja muuttujat",
+    "text": "Valmistelu ja muuttujat\n▶ Video: Päivä 1, Osa 1 · 34:20–45:48 (valmistelusolu ja Data Explorer)\nMuistikirjasi paiva1.qmd ensimmäisessä solussa on aineiston valmistelu. Aja se nyt, jos et ole vielä ajanut: napsauta solun yläreunasta Run Cell. Solun ensimmäinen rivi library(tidyverse) lataa paketit (konsoliin tulostuvat latausviestit ovat normaaleja), ja loput rivit tekevät aineiston news. Tarkista lopuksi Variables-paneelista, että siellä on news, jossa on 1 000 riviä ja 14 saraketta.\n\nlibrary(tidyverse)\n\n\nnews &lt;- NHSRdatasets::synthetic_news_data |&gt;\n  mutate(\n    sex = factor(male, levels = 0:1,\n                 labels = c(\"Female\", \"Male\")),\n    oxygen = factor(sup, levels = 0:1,\n                    labels = c(\"Room air\", \"Oxygen\")),\n    avpu = factor(alert, levels = 0:3,\n                  labels = c(\"A\", \"V\", \"P\", \"U\")),\n    outcome = factor(died, levels = 0:1,\n                     labels = c(\"Survived\", \"Died\")),\n    risk = cut(NEWS, breaks = c(-Inf, 4, 6, Inf),\n               labels = c(\"Low (0-4)\", \"Medium (5-6)\",\n                          \"High (7+)\"))\n  ) |&gt;\n  select(age, sex, NEWS, risk, resp, sat, oxygen,\n         syst, dias, pulse, temp, avpu, died, outcome)\n\nAlkuperäisessä paketin aineistossa moni luokitteleva muuttuja on koodattu pelkillä numeroilla (0, 1, 2, 3). Valmistelusolu muuttaa ne selkokielisiksi luokiksi ja kokoaa 14 siistiä saraketta nimelle news:\n\n\n\n\n\n\n\n\nRaaka-aineisto (synthetic_news_data)\n\nValmisteltu news\n\n\n\n\nmale: 0, 1\n→\nsex: Female, Male\n\n\nsup: 0, 1\n→\noxygen: Room air, Oxygen\n\n\nalert: 0, 1, 2, 3\n→\navpu: A, V, P, U\n\n\ndied: 0, 1\n→\noutcome: Survived, Died (myös numeerinen died säilytetään)\n\n\nNEWS: 0–12\n→\nrisk: Low (0–4), Medium (5–6), High (7+)\n\n\n\nValmistelukoodin funktioita (mutate(), factor(), select()) ei tarvitse vielä ymmärtää. Ne opetellaan päivänä 2. Tässä vaiheessa riittää, että tunnet aineiston muuttujat:\n\n\n\n\n\n\n\n\nMuuttuja\nSisältö ja yksikkö\nTyyppi\n\n\n\n\nage\nPotilaan ikä (vuotta)\nluku (&lt;int&gt;)\n\n\nsex\nSukupuoli (Female, Male)\nluokka (&lt;fct&gt;)\n\n\nNEWS\nNEWS-kokonaispisteet (0–12)\nluku (&lt;int&gt;)\n\n\nrisk\nOpetusta varten tehty NEWS-riskiryhmä (Low 0–4, Medium 5–6, High 7+)\nluokka (&lt;fct&gt;)\n\n\nresp\nHengitystaajuus (/min)\nluku (&lt;int&gt;)\n\n\nsat\nHappisaturaatio (%)\nluku (&lt;int&gt;)\n\n\noxygen\nLisähappi (Room air, Oxygen)\nluokka (&lt;fct&gt;)\n\n\nsyst, dias\nSystolinen ja diastolinen verenpaine (mmHg)\nluku (&lt;int&gt;)\n\n\npulse\nSyke (/min)\nluku (&lt;int&gt;)\n\n\ntemp\nLämpötila (°C)\nluku (&lt;dbl&gt;)\n\n\navpu\nTajunnantaso (A, V, P, U)\nluokka (&lt;fct&gt;)\n\n\ndied\nKuollut numerona (0 = elossa, 1 = kuollut — kätevä osuuksien laskentaan)\nluku (&lt;int&gt;)\n\n\noutcome\nSama lopputulos sanoina (Survived, Died — kätevä väreihin ja selitteisiin)\nluokka (&lt;fct&gt;)\n\n\n\n\n\n\n\n\n\nHuomautusHyvä tietää aineiston koodauksesta\n\n\n\nAlkuperäisen paketin dokumentaatio ei täsmennä koodauksia, joten kurssilla oletetaan male 0/1 = Female/Male ja alert 0–3 = A/V/P/U. Myös risk-ryhmittely perustuu pelkkään kokonaispistemäärään eikä huomioi yksittäisen parametrin 3 pisteen hälytysrajaa — se on opetusesimerkki, ei täydellinen kliininen riskiluokitus.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aineisto</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/aineisto.html#ensisilmäys-aineistoon",
+    "href": "paiva1/aineisto.html#ensisilmäys-aineistoon",
+    "title": "Aineisto",
+    "section": "Ensisilmäys aineistoon",
+    "text": "Ensisilmäys aineistoon\nEnnen yhtäkään kuvaajaa tai testiä on aina katsottava, miltä aineisto näyttää. Kun kirjoitat pelkän aineiston nimen, R tulostaa taulukon alun (10 ensimmäistä riviä):\n\nnews\n\n#&gt; # A tibble: 1,000 × 14\n#&gt;      age sex     NEWS risk       resp   sat oxygen  syst  dias pulse  temp avpu \n#&gt;    &lt;int&gt; &lt;fct&gt;  &lt;int&gt; &lt;fct&gt;     &lt;int&gt; &lt;int&gt; &lt;fct&gt;  &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;fct&gt;\n#&gt;  1    68 Female     3 Low (0-4)    26    96 Room …   150    98    78  36.8 A    \n#&gt;  2    94 Male       1 Low (0-4)    18    96 Room …   145    67    62  35   A    \n#&gt;  3    85 Female     0 Low (0-4)    18    96 Room …   169    69    54  36.2 A    \n#&gt;  4    44 Male       0 Low (0-4)    17    96 Room …   154   106    80  36.9 A    \n#&gt;  5    77 Female     1 Low (0-4)    20    95 Room …   122    67    62  36.4 A    \n#&gt;  6    58 Female     1 Low (0-4)    20    98 Room …   146   106    73  35.3 A    \n#&gt;  7    25 Female     4 Low (0-4)    12    99 Room …    65    42    72  35.6 A    \n#&gt;  8    69 Female     0 Low (0-4)    16    97 Room …   116    56    90  37.2 A    \n#&gt;  9    91 Female     1 Low (0-4)    16    99 Room …   162    72    60  35.5 A    \n#&gt; 10    70 Female     1 Low (0-4)    16    97 Room …   132    96    67  35.3 A    \n#&gt; # ℹ 990 more rows\n#&gt; # ℹ 2 more variables: died &lt;int&gt;, outcome &lt;fct&gt;\n\n\nSarakkeen nimen alla näkyy suluissa muuttujan tyyppi. Koska kaikki sarakkeet eivät aina mahdu ruudun leveydelle, funktio glimpse() kääntää näkymän kyljelleen: sarakkeet näkyvät allekkain ja ensimmäiset arvot niiden perässä.\n\nglimpse(news)\n\n#&gt; Rows: 1,000\n#&gt; Columns: 14\n#&gt; $ age     &lt;int&gt; 68, 94, 85, 44, 77, 58, 25, 69, 91, 70, 87, 93, 61, 75, 97, 80…\n#&gt; $ sex     &lt;fct&gt; Female, Male, Female, Male, Female, Female, Female, Female, Fe…\n#&gt; $ NEWS    &lt;int&gt; 3, 1, 0, 0, 1, 1, 4, 0, 1, 1, 7, 2, 5, 1, 1, 3, 1, 5, 0, 2, 1,…\n#&gt; $ risk    &lt;fct&gt; Low (0-4), Low (0-4), Low (0-4), Low (0-4), Low (0-4), Low (0-…\n#&gt; $ resp    &lt;int&gt; 26, 18, 18, 17, 20, 20, 12, 16, 16, 16, 24, 16, 26, 12, 16, 16…\n#&gt; $ sat     &lt;int&gt; 96, 96, 96, 96, 95, 98, 99, 97, 99, 97, 87, 95, 96, 96, 98, 99…\n#&gt; $ oxygen  &lt;fct&gt; Room air, Room air, Room air, Room air, Room air, Room air, Ro…\n#&gt; $ syst    &lt;int&gt; 150, 145, 169, 154, 122, 146, 65, 116, 162, 132, 110, 166, 123…\n#&gt; $ dias    &lt;int&gt; 98, 67, 69, 106, 67, 106, 42, 56, 72, 96, 85, 90, 78, 80, 72, …\n#&gt; $ pulse   &lt;int&gt; 78, 62, 54, 80, 62, 73, 72, 90, 60, 67, 95, 87, 93, 65, 89, 14…\n#&gt; $ temp    &lt;dbl&gt; 36.8, 35.0, 36.2, 36.9, 36.4, 35.3, 35.6, 37.2, 35.5, 35.3, 37…\n#&gt; $ avpu    &lt;fct&gt; A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A,…\n#&gt; $ died    &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,…\n#&gt; $ outcome &lt;fct&gt; Survived, Survived, Survived, Survived, Survived, Survived, Su…\n\n\nTyypeistä neljä tärkeintä ovat:\n\n\n\nLyhenne\nTyyppi\nEsimerkki\n\n\n\n\n&lt;int&gt;\nkokonaisluku (integer)\nikä, syke, NEWS-pisteet\n\n\n&lt;dbl&gt;\ndesimaaliluku (double)\nlämpötila\n\n\n&lt;fct&gt;\nluokka (factor)\nsukupuoli, tajunnantaso, riskiryhmä\n\n\n&lt;chr&gt;\nteksti (character)\nvapaa teksti, nimet\n\n\n\nFunktio summary() laskee kerralla jokaiselle sarakkeelle perustunnusluvut (lukumuuttujille minimi, kvartiilit, mediaani, keskiarvo ja maksimi; luokille lukumäärät):\n\nsummary(news)\n\n#&gt;       age             sex           NEWS                  risk    \n#&gt;  Min.   : 17.00   Female:524   Min.   : 0.000   Low (0-4)   :822  \n#&gt;  1st Qu.: 60.00   Male  :476   1st Qu.: 1.000   Medium (5-6):106  \n#&gt;  Median : 74.00                Median : 2.000   High (7+)   : 72  \n#&gt;  Mean   : 69.65                Mean   : 2.444                     \n#&gt;  3rd Qu.: 84.00                3rd Qu.: 4.000                     \n#&gt;  Max.   :102.00                Max.   :12.000                     \n#&gt;       resp           sat              oxygen         syst      \n#&gt;  Min.   :10.0   Min.   : 82.00   Room air:877   Min.   : 65.0  \n#&gt;  1st Qu.:16.0   1st Qu.: 95.00   Oxygen  :123   1st Qu.:118.0  \n#&gt;  Median :18.0   Median : 97.00                  Median :134.0  \n#&gt;  Mean   :18.4   Mean   : 96.38                  Mean   :135.7  \n#&gt;  3rd Qu.:20.0   3rd Qu.: 98.00                  3rd Qu.:150.0  \n#&gt;  Max.   :43.0   Max.   :100.00                  Max.   :220.0  \n#&gt;       dias            pulse            temp       avpu         died     \n#&gt;  Min.   : 17.00   Min.   : 40.0   Min.   :33.10   A:968   Min.   :0.00  \n#&gt;  1st Qu.: 63.00   1st Qu.: 70.0   1st Qu.:35.80   V:  3   1st Qu.:0.00  \n#&gt;  Median : 74.00   Median : 84.0   Median :36.20   P: 19   Median :0.00  \n#&gt;  Mean   : 74.63   Mean   : 85.8   Mean   :36.31   U: 10   Mean   :0.07  \n#&gt;  3rd Qu.: 84.00   3rd Qu.: 98.0   3rd Qu.:36.70           3rd Qu.:0.00  \n#&gt;  Max.   :124.00   Max.   :200.0   Max.   :40.20           Max.   :1.00  \n#&gt;      outcome   \n#&gt;  Survived:930  \n#&gt;  Died    : 70  \n#&gt;                \n#&gt;                \n#&gt;                \n#&gt; \n\n\nKatso summary()-tulosteesta aina pienin (Min.) ja suurin (Max.) arvo. Ovatko arvot fysiologisesti mahdollisia? Esimerkiksi systolinen verenpaine 999 tai ikä 250 paljastuu tästä riviltä heti.\nFunktio count() laskee, montako potilasta kussakin luokassa on — ja näyttää myös mahdolliset puuttuvat arvot (NA) omana rivinään:\n\ncount(news, risk)\n\n#&gt; # A tibble: 3 × 2\n#&gt;   risk             n\n#&gt;   &lt;fct&gt;        &lt;int&gt;\n#&gt; 1 Low (0-4)      822\n#&gt; 2 Medium (5-6)   106\n#&gt; 3 High (7+)       72\n\n\n\nAineiston selaaminen taulukkona: Positronin Data Explorer\nJos kaipaat Excelistä tuttua taulukkonäkymää, napsauta Positronin Variables-paneelissa news-rivin oikeassa reunassa olevaa pientä taulukkokuvaketta tai aja konsolissa View(news). Taulukko aukeaa Positronin Data Explorer -välilehdelle, jossa voit lajitella sarakkeita, suodattaa rivejä ja nähdä vasemmassa reunassa kunkin muuttujan jakauman pikahistogrammina:\n\n\n\nPositronin Data Explorer (Data: news) näyttää aineiston taulukkona ja vasemmassa reunassa kunkin sarakkeen jakauman sekä puuttuvien arvojen osuuden. Oikealla Variables-paneelissa news on avattu puunäkymäksi.\n\n\nÄlä jätä View()-komentoa renderöitävään Quarto-soluun (tai merkitse soluun #| eval: false), vaan aja se konsolissa.\n\nView(news)\n\n\n\nKoko aineisto yhdellä komennolla: skimr\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 25:26–25:58 (bonus: skimr)\nKun avaat täysin uuden tutkimusaineiston, skimr-paketin komento skimr::skim() tiivistää yhdellä ajolla saman kuin glimpse() ja summary() yhteensä: muuttujatyypit, puuttuvien arvojen määrät, keskiarvot, keskihajonnat, kvartiilit ja pienet tekstihistogrammit.\nPaketti ei kuulu tidyverseen, joten asenna se ensin kerran konsolissa:\ninstall.packages(\"skimr\")\nKomennossa käytetään ::-merkintää, joten pakettia ei tarvitse ladata library()-komennolla.\n\nskimr::skim(news)\n\n\nData summary\n\n\nName\nnews\n\n\nNumber of rows\n1000\n\n\nNumber of columns\n14\n\n\n_______________________\n\n\n\nColumn type frequency:\n\n\n\nfactor\n5\n\n\nnumeric\n9\n\n\n________________________\n\n\n\nGroup variables\nNone\n\n\n\nVariable type: factor\n\n\n\n\n\n\n\n\n\n\n\nskim_variable\nn_missing\ncomplete_rate\nordered\nn_unique\ntop_counts\n\n\n\n\nsex\n0\n1\nFALSE\n2\nFem: 524, Mal: 476\n\n\nrisk\n0\n1\nFALSE\n3\nLow: 822, Med: 106, Hig: 72\n\n\noxygen\n0\n1\nFALSE\n2\nRoo: 877, Oxy: 123\n\n\navpu\n0\n1\nFALSE\n4\nA: 968, P: 19, U: 10, V: 3\n\n\noutcome\n0\n1\nFALSE\n2\nSur: 930, Die: 70\n\n\n\nVariable type: numeric\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nskim_variable\nn_missing\ncomplete_rate\nmean\nsd\np0\np25\np50\np75\np100\nhist\n\n\n\n\nage\n0\n1\n69.65\n18.33\n17.0\n60.0\n74.0\n84.0\n102.0\n▁▂▅▇▅\n\n\nNEWS\n0\n1\n2.44\n2.41\n0.0\n1.0\n2.0\n4.0\n12.0\n▇▂▂▁▁\n\n\nresp\n0\n1\n18.40\n4.12\n10.0\n16.0\n18.0\n20.0\n43.0\n▇▇▂▁▁\n\n\nsat\n0\n1\n96.38\n2.76\n82.0\n95.0\n97.0\n98.0\n100.0\n▁▁▁▆▇\n\n\nsyst\n0\n1\n135.69\n26.41\n65.0\n118.0\n134.0\n150.0\n220.0\n▁▆▇▂▁\n\n\ndias\n0\n1\n74.63\n15.76\n17.0\n63.0\n74.0\n84.0\n124.0\n▁▂▇▅▁\n\n\npulse\n0\n1\n85.80\n20.76\n40.0\n70.0\n84.0\n98.0\n200.0\n▅▇▂▁▁\n\n\ntemp\n0\n1\n36.31\n0.81\n33.1\n35.8\n36.2\n36.7\n40.2\n▁▃▇▁▁\n\n\ndied\n0\n1\n0.07\n0.26\n0.0\n0.0\n0.0\n0.0\n1.0\n▇▁▁▁▁",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aineisto</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/aineisto.html#luku-vai-luokka",
+    "href": "paiva1/aineisto.html#luku-vai-luokka",
+    "title": "Aineisto",
+    "section": "Luku vai luokka?",
+    "text": "Luku vai luokka?\nMuuttujan tyyppi ratkaisee, miten ggplot2 piirtää sen ja miten tilastomallit käsittelevät sitä:\n\nLuku (&lt;int&gt;, &lt;dbl&gt;): mitattu tai laskettu arvo, jolla voi laskea (ikä, syke, verenpaine). Kuvaajassa se saa jatkuvan akselin ja värinä liukuvärin.\nLuokka (&lt;fct&gt;): kertoo ryhmän, johon havainto kuuluu (sukupuoli, lisähappi, tajunnantaso). Kuvaajassa se saa erilliset paikat ja värinä erilliset värit.\n\nTarkasti ottaen kokonaisluvut, kuten ikä vuosina, hengitystaajuus ja NEWS-pisteet, ovat diskreettejä, mutta ggplot2 käsittelee kaikkia lukuja jatkuvina.\nLuku ei aina oikeasti ole luku. Alkuperäisessä aineistossa sukupuoli on koodattu numeroilla 0 ja 1. R pitää pelkkää numerosaraketta lukuna ja laskisi sille vaikkapa keskiarvon 0,52, vaikka kyse on luokasta. Siksi valmistelulohko muuttaa koodatut luokat factor-tyypiksi. Luokilla voi lisäksi olla luonnollinen järjestys (esim. NEWS-riskiryhmä tai AVPU) tai ei järjestystä (sukupuoli) — tähän palataan päivänä 2.\n\n\nAja glimpse(news) ja laske, montako luokkamuuttujaa (&lt;fct&gt;) aineistossa on.\nLaske count()-funktiolla, moniko potilas sai lisähappea.\nKatso summary()-tulosteesta nuorimman ja vanhimman potilaan ikä.\n\n\n\n\n\n\n\nVihjeVihje\n\n\n\n\n\nLisähappi on sarakkeessa oxygen. Funktiolle count() annetaan ensin aineiston nimi ja sitten sarakkeen nimi: count(news, ...).\n\n\n\n\n\n\n\n\n\nHuomautusMalliratkaisu\n\n\n\n\n\nLuokkamuuttujia (&lt;fct&gt;) on viisi: sex, risk, oxygen, avpu ja outcome.\n\ncount(news, oxygen)\n\n#&gt; # A tibble: 2 × 2\n#&gt;   oxygen       n\n#&gt;   &lt;fct&gt;    &lt;int&gt;\n#&gt; 1 Room air   877\n#&gt; 2 Oxygen     123\n\n\nKomennon summary(news) tulosteessa sarakkeen age pienin arvo (Min.) on 17 ja suurin (Max.) 102.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aineisto</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/aineisto.html#miksi-aineisto-piirretään",
+    "href": "paiva1/aineisto.html#miksi-aineisto-piirretään",
+    "title": "Aineisto",
+    "section": "Miksi aineisto piirretään?",
+    "text": "Miksi aineisto piirretään?\n▶ Päivä 1, Osa 2: Miksi aineisto kannattaa piirtää? (EDA) (00:00–05:40)\nTunnusluvut tiivistävät, kuva näyttää. Tilastotieteilijä John W. Tukey (1915–2000) teki laatikkokuviosta tunnetun ja keksi vuonna 1947 sanan bit. Hän kiteytti asian klassikkoteoksessaan Exploratory Data Analysis (1977):\n\n“The greatest value of a picture is when it forces us to notice what we never expected to see.” (Kuvan suurin arvo on siinä, että se pakottaa meidät huomaamaan sen, mitä emme osanneet odottaa.)\n\nTällaista aineiston avointa, visuaalista tutkimista ennen varsinaisia tilastollisia testejä kutsutaan eksploratiiviseksi data-analyysiksi (EDA). Kuvasta näkee yhdellä silmäyksellä neljä asiaa, jotka jää taulukosta ja tunnusluvuista herkästi huomaamatta.\n1. Rakenne. Miten arvot jakautuvat? NEWS-pisteet ovat voimakkaasti oikealle vinoja: valtaosalla potilaista on matalat pisteet ja korkeita pisteitä on vain pienellä osalla.\n\n\n\nNEWS-pisteiden jakauma. Pelkkä keskiarvo ei kerro, että jakauma on vino.\n\n\n2. Eriskummallisuudet ja mittaustapa. Kun hengitystaajuuden (resp) piirtää, parilliset lukemat (16, 18, 20) korostuvat selvästi. Kliinikolle syy on tuttu: hengitystaajuus lasketaan usein 30 sekunnilta ja kerrotaan kahdella (tai 15 sekunnilta ja kerrotaan neljällä), tai se arvioidaan silmämääräisesti. Tulos on silloin aina parillinen.\n\n\n\nHengitystaajuuden jakauma: parilliset lukemat ovat selvästi yleisempiä kuin parittomat.\n\n\n3. Tutkittavat ilmiöt ja kirjaamismuutokset. THL:n JulkiHilmo-tilastossa sepelvaltimon stenttauksen koodin FN1YT kirjaukset romahtavat vuonna 2017. Loppuiko stenttaus? Kun samaan kuvaan piirretään viereinen koodi FN2BA (sepelvaltimon laajennus stentillä), nähdään, että sen kirjaukset nousivat samaan aikaan. Kyse on todennäköisesti kirjaamiskäytännön muutoksesta eikä todellisesta kliinisestä muutoksesta.\n\n\n\nKahden toimenpidekoodin kirjaukset vuosina 2016–2025. Vuonna 2017 koodin FN1YT kirjaukset vähenevät samalla kun koodin FN2BA kirjaukset lisääntyvät. FN1YT:n tiedot puuttuvat vuosilta 2024–2025.\n\n\n4. Puutteet ja koodausvirheet. Arvot, jotka vääristävät keskiarvot täysin, ellei niitä huomata ensin kuvasta. Tästä on alla kaksi esimerkkiä.\nEnsimmäisessä kuvassa näkyy päivystykseen saapuvien potilaiden todellinen vuorokausirytmi (University of Iowa Hospitals & Clinics, 2017). Hiljaisinta on aamuyöllä ja vilkkainta iltapäivällä. Akseli alkaa kello 08, jotta hiljainen yö on kuvan keskellä:\n\n\n\nPäivystykseen saapuneet kellonajan mukaan. Akseli alkaa kello 08, jotta yö on kuvan keskellä.\n\n\nSeuraavassa kuvassa on täsmälleen sama aineisto, mutta 4 %:lta käynneistä puuttuu kellonaika. Puuttuva aika on tallentunut järjestelmään muodossa 00:00, ja analyysi tulkitsee sen keskiyöksi:\n\n\n\nSama aineisto, kun puuttuva kellonaika on tulkittu keskiyöksi. Piikki on opetusta varten simuloitu.\n\n\nToinen tavallinen ansa, erityisesti SPSS-aineistoissa ja vanhemmissa rekistereissä, on puuttuvan arvon koodaaminen luvulla 999 tai 888. Jo 50 tällaista arvoa tuhannen potilaan joukossa nostaa systolisen verenpaineen keskiarvon 136 mmHg:sta 177 mmHg:iin. Taulukosta virhettä ei helposti huomaa, mutta histogrammista sen näkee heti:\n\n\n\nPuuttuvan arvon koodi 999 vääristää keskiarvon täysin, mutta paljastuu kuvasta välittömästi.\n\n\nKeskiarvoon tai taulukkoon tällaiset virheet hukkuvat helposti. Kuvasta ne huomaa sekunnissa. Siksi aineisto piirretään aina ennen kuin sitä analysoidaan.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aineisto</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/aineisto.html#yhteenveto",
+    "href": "paiva1/aineisto.html#yhteenveto",
+    "title": "Aineisto",
+    "section": "Yhteenveto",
+    "text": "Yhteenveto\n\nglimpse() näyttää kaikki sarakkeet ja niiden tyypit allekkain.\nsummary() laskee perustunnusluvut: tarkista aina Min. ja Max. mahdottomien arvojen varalta.\ncount() laskee luokkien koot ja näyttää myös puuttuvat arvot (NA).\nView() / Positronin Data Explorer avaa aineiston selattavana taulukkona pikahistogrammeineen.\nskimr::skim() tiivistää koko aineiston yhdellä komennolla.\nTyyppi ratkaisee: luku (&lt;int&gt;, &lt;dbl&gt;) vai luokka (&lt;fct&gt;).\nPiirrä aineisto aina ennen analyysia (EDA).",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Aineisto</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/ensimmainen-kuvaaja.html",
+    "href": "paiva1/ensimmainen-kuvaaja.html",
+    "title": "Ensimmäinen kuvaaja",
+    "section": "",
+    "text": "Kuvaajan kielioppi\nPaketti ggplot2 kuuluu tidyverseen, ja se on yksi tärkeimmistä syistä, miksi R:ää käytetään. Se perustuu ajatukseen kuvaajan kieliopista (Grammar of Graphics, Leland Wilkinsonin kirja vuodelta 1999, jonka pohjalta Hadley Wickham kehitti ggplot2:n). Jokaiselle kuviotyypille ei ole omaa erilaista komentoaan, vaan jokainen kuvaaja rakennetaan samoista kerroksista, jotka liitetään toisiinsa plusmerkillä (+). Samaan tapaan kuin lauseessa on subjekti, predikaatti ja objekti, kuvaajassa on aineisto, estetiikat ja geometria.\nKuvaajaan tarvitaan aina kolme ensimmäistä osaa. Loput ovat viimeistelyä. Kun osat ovat erillisiä kerroksia, kuvaajaa voi täydentää ja muokata rivi kerrallaan aloittamatta alusta.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Ensimmäinen kuvaaja</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/ensimmainen-kuvaaja.html#kuvaajan-kielioppi",
+    "href": "paiva1/ensimmainen-kuvaaja.html#kuvaajan-kielioppi",
+    "title": "Ensimmäinen kuvaaja",
+    "section": "",
+    "text": "▶ Video: Päivä 1, Osa 2 · 05:40–17:05 (ggplot2: kuvaajan kielioppi)\n\n\n\n\nKuvaaja rakentuu kerroksista alhaalta ylöspäin: ensin aineisto, sitten akselit/estetiikat, geometria ja tarvittaessa uudet kerrokset kuten sovituskäyrä.\n\n\n\n\n\n\nOsa\nKysymys\nEsimerkki\n\n\n\n\n1\nData\nMistä aineistosta?\nggplot(news)\n\n\n2\nEstetiikat\nMikä muuttuja mihin?\naes(x, y, colour)\n\n\n3\nGeometria\nMillä muodolla?\ngeom_point()\n\n\n4\nPaneelit\nJaetaanko osakuviin?\nfacet_wrap()\n\n\n5\nSelitteet\nOtsikot ja akselien nimet\nlabs()\n\n\n6\nTeema\nUlkoasu\ntheme_bw()\n\n\n\n\n\n\n\n\n\n\nVihjeMistä näkee kaikki käytettävissä olevat geometrit?\n\n\n\nKun ggplot2 on ladattu, saat listan kaikista geom_-funktioista suoraan R:n konsolissa:\nls(\"package:ggplot2\", pattern = \"^geom_\")\nVisuaaliset esimerkit ja tulostettavan lunttilapun (cheatsheet) löydät sivustolta ggplot2.tidyverse.org. Useimmista suosituista R-paketeista löytyy myös selkeä käyttöopas (vignette) hakemalla hakukoneella paketin nimen ja sanan vignette.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Ensimmäinen kuvaaja</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/ensimmainen-kuvaaja.html#hajontakuva-osa-kerrallaan",
+    "href": "paiva1/ensimmainen-kuvaaja.html#hajontakuva-osa-kerrallaan",
+    "title": "Ensimmäinen kuvaaja",
+    "section": "Hajontakuva osa kerrallaan",
+    "text": "Hajontakuva osa kerrallaan\nKysymys: nouseeko systolinen verenpaine iän myötä? Rakennetaan kuvaaja kerros kerrallaan, jotta näet tarkasti, mitä kukin osa tekee.\n1. Data. Ensin kerrotaan, mitä aineistoa käytetään. Tuloksena on tyhjä harmaa kangas: R tietää aineiston, mutta ei vielä, mitä sarakkeita siitä piirretään.\n\nggplot(data = news)\n\n\n\n\n\n\n\n\n2. Estetiikat. Funktio aes() (aesthetics) yhdistää aineiston sarakkeen johonkin kuvan näkyvään ominaisuuteen (x-paikkaan, y-paikkaan, väriin, kokoon tai muotoon). Tässä ikä (age) menee x-akselille ja systolinen paine (syst) y-akselille. Akselit ja asteikot ilmestyvät, mutta pisteitä ei vielä ole, koska muoto puuttuu.\n\nggplot(data = news, aes(x = age, y = syst))\n\n\n\n\n\n\n\n\n3. Geometria. Geometria kertoo, millä muodolla havainnot piirretään. geom_point() piirtää jokaisen potilaan pisteenä. Kerros liitetään edelliseen plusmerkillä (+):\n\nggplot(data = news, aes(x = age, y = syst)) +\n  geom_point()\n\n\n\n\n\n\n\n\nTässä synteettisessä aineistossa iän ja verenpaineen yhteys on hyvin heikko.\nLyhyempi kirjoitusasu. Argumenttien nimet data =, x = ja y = voi jättää pois, kun järjestys on tuttu (ensin aineisto, sitten aes(x, y)). Lopputulos on täsmälleen sama, ja tästä eteenpäin käytetään tätä lyhyttä muotoa:\n\nggplot(news, aes(age, syst)) +\n  geom_point()\n\n\n\n\n\n\n\n\n\nMiltä ajaminen näyttää Positronissa?\nKun ajat ggplot-solun Positronissa, valmis kuva ilmestyy oikean alakulman Plots-paneeliin. Alla olevassa kuvassa konsolissa näkyy myös tyypillinen aloittelijan virhe. Komennosta ggplot(news(age, pulse)) puuttuvat pilkku ja aes(), joten R ei etsi saraketta pulse aineiston news sisältä vaan erillistä pulse-nimistä objektia, jota ei ole. Tuloksena on punainen ilmoitus object 'pulse' not found. Sarakkeiden nimet toimivat vain aes()-funktion sisällä:\n\n\n\nValmis hajontakuva ilmestyy Positronin oikean alakulman Plots-paneeliin. Konsolissa näkyy ensin virheellinen komento ggplot(news(age, pulse)) ja sen virheilmoitus object 'pulse' not found, sitten korjattu komento ggplot(news, aes(age, pulse)) + geom_point().\n\n\n\n\n\n\n\n\nTärkeääPlus kuuluu rivin loppuun\n\n\n\nJos plusmerkki (+) on seuraavan rivin alussa, R luulee ensimmäisen rivin olevan valmis komento ja pysähtyy virheeseen.\n\nggplot(news, aes(age, syst))\n  + geom_point()\n\n#&gt; Error:\n#&gt; ! Cannot use `+` with a single argument.\n#&gt; ℹ Did you accidentally put `+` on a new line?\n\n\nVirheilmoitus kertoo syyn suoraan: Did you accidentally put + on a new line?\n\n\n\n\n\n\n\n\nHuomautusKonsolissa näkyy + eikä &gt;\n\n\n\nJos konsolin rivin alussa on &gt;-merkin sijaan +, R odottaa edellisen komennon jatkoa — yleensä jokin loppusulku ) tai lainausmerkki \" puuttuu. Keskeytä keskeneräinen komento napsauttamalla konsolia ja painamalla Esc (tai Ctrl + C), korjaa rivi editorissa ja aja solu uudelleen.\n\n\n\n\nKirjoita omaan paiva1.qmd-muistikirjaasi hajontakuva: x-akselille ikä (age) ja y-akselille systolinen paine (syst).\nAja solu (Run Cell) ja katso kuvaa Plots-paneelissa.\nVaihda y-akselille syke (pulse) ja aja solu uudelleen.\n\n\n\n\n\n\n\nHuomautusMalliratkaisu\n\n\n\n\n\n\nggplot(news, aes(age, pulse)) +\n  geom_point()",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Ensimmäinen kuvaaja</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/ensimmainen-kuvaaja.html#väri-ja-muut-estetiikat",
+    "href": "paiva1/ensimmainen-kuvaaja.html#väri-ja-muut-estetiikat",
+    "title": "Ensimmäinen kuvaaja",
+    "section": "Väri ja muut estetiikat",
+    "text": "Väri ja muut estetiikat\n▶ Video: Päivä 1, Osa 2 · 17:05–28:40 (väri, läpinäkyvyys ja sovituskäyrä)\nKolmas muuttuja saadaan kuvaan mukaan värillä. Sekä brittiläinen colour että amerikkalainen color toimivat ggplot2:ssa täsmälleen samalla tavalla. Kun colour kirjoitetaan aes()-funktion sisälle, väri määräytyy muuttujan arvojen mukaan ja R tekee selitteen (legend) automaattisesti:\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point()\n\n\n\n\n\n\n\n\nKun värimuuttuja on luku (kuten NEWS), R käyttää erillisten värien sijaan liukuväriä:\n\nggplot(news, aes(age, syst, colour = NEWS)) +\n  geom_point()\n\n\n\n\n\n\n\n\nLiukuväri on siis aina merkki siitä, että R pitää muuttujaa lukuna. Jos odotit erillisiä ryhmävärejä ja sait liukuvärin, muuttuja täytyy muuttaa luokaksi (factor). Se opetellaan päivänä 2.\n\nKiinteä väri\nKun kaikille pisteille halutaan yksi ja sama väri, väri annetaan aes():n ulkopuolella geometrian argumenttina. Värin voi antaa englanninkielisellä nimellä (kuten \"steelblue\") tai HEX-värikoodilla (\"#0072B2\"):\n\nggplot(news, aes(age, syst)) +\n  geom_point(colour = \"steelblue\")\n\n\n\n\n\n\n\n\nJos kiinteän värin kirjoittaa vahingossa aes():n sisään, R luulee tekstiä \"steelblue\" luokkamuuttujaksi, värittää pisteet oletuspunaisella ja tekee kuvan reunaan turhan selitteen:\n\nggplot(\n  news,\n  aes(age, syst, colour = \"steelblue\")\n) +\n  geom_point()\n\n\n\n\n\n\n\n\nMuistisääntö: aes():n sisällä väri tulee muuttujasta, ulkopuolella se on sama kaikille.\n\n\nLäpinäkyvyys, muoto ja koko\nKun aineistossa on 1 000 potilasta, pisteet osuvat helposti päällekkäin ja tiheimmät alueet sulautuvat tasaiseksi massaksi. Argumentti alpha säätää pisteiden peittävyyttä välillä 0–1 (0 = täysin näkymätön, 1 = täysin peittävä; esimerkiksi alpha = 0.3 on 30 % peittävä). Päällekkäiset pisteet piirtyvät nyt tummempina, jolloin havaintojen tiheys erottuu:\n\nggplot(news, aes(age, syst)) +\n  geom_point(\n    colour = \"steelblue\",\n    alpha = 0.3\n  )\n\n\n\n\n\n\n\n\nPitkä komento kannattaa jakaa usealle riville pilkun kohdalta. Koodia on silloin helpompi lukea ja muokata.\nVärin lisäksi aes()-kutsuun voi sitoa muitakin visuaalisia ominaisuuksia:\n\nshape vaihtaa pisteen muotoa luokkamuuttujan mukaan (erittäin hyödyllinen mustavalkoisissa lehtikuvissa).\nsize säätää pisteen kokoa jatkuvan muuttujan mukaan.\nalpha voidaan sitoa myös muuttujaan, jolloin suurempi arvo piirtyy tummempana.\n\nYhteen kuvaajaan kannattaa kuitenkin harvoin laittaa enempää kuin kolme tai neljä muuttujaa kerralla. Sen jälkeen kuvaa on vaikea tulkita. Esimerkki muodon (shape) käytöstä on luvun Jakaumat ja ryhmät lopussa.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Ensimmäinen kuvaaja</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/ensimmainen-kuvaaja.html#käyrä-ja-suora",
+    "href": "paiva1/ensimmainen-kuvaaja.html#käyrä-ja-suora",
+    "title": "Ensimmäinen kuvaaja",
+    "section": "Käyrä ja suora",
+    "text": "Käyrä ja suora\nKuvaajaan voi lisätä useita geometrioita päällekkäin plusmerkillä. geom_smooth() piirtää pisteiden läpi tasoitetun käyrän, jonka ympärillä oleva harmaa vyö kuvaa käyrän 95 %:n luottamusväliä:\n\nggplot(news, aes(age, syst)) +\n  geom_point() +\n  geom_smooth()\n\n#&gt; `geom_smooth()` using method = 'gam' and formula = 'y ~ s(x, bs = \"cs\")'\n\n\n\n\n\n\n\n\n\nKonsoliin tulostuva viesti (using method = 'gam') kertoo vain, millä tasoitusmenetelmällä R laski käyrän (alle 1 000 havainnolla loess, tuhannesta alkaen gam). Se on tavallinen tiedote, ei virhe.\nSuoran lineaarisen regressioviivan saat argumentilla method = \"lm\" (linear model). Voit halutessasi vaihtaa myös suoran värin tai piilottaa luottamusvälin (se = FALSE):\n\nggplot(news, aes(age, syst)) +\n  geom_point() +\n  geom_smooth(method = \"lm\")\n\n\n\n\n\n\n\n\n\nPiirrä hajontakuva, jossa:\n\nx-akselilla on ikä (age)\ny-akselilla on syke (pulse)\nväri kertoo, saiko potilas lisähappea (oxygen).\n\n\n\n\n\n\n\nVihjeVihje\n\n\n\n\n\nLähde liikkeelle ylemmästä kuvasta, jossa väri tuli sukupuolesta (sex), ja vaihda vain kaksi sarakkeen nimeä.\n\n\n\n\n\n\n\n\n\nHuomautusMalliratkaisu\n\n\n\n\n\n\nggplot(news, aes(age, pulse, colour = oxygen)) +\n  geom_point()",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Ensimmäinen kuvaaja</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/ensimmainen-kuvaaja.html#estetiikkojen-periytyminen-ja-zoomaus",
+    "href": "paiva1/ensimmainen-kuvaaja.html#estetiikkojen-periytyminen-ja-zoomaus",
+    "title": "Ensimmäinen kuvaaja",
+    "section": "Estetiikkojen periytyminen ja zoomaus",
+    "text": "Estetiikkojen periytyminen ja zoomaus\nNämä kaksi periaatetta ratkaisevat kaksi yleisintä yllätystä, joihin törmää heti omia kuvaajia tehdessä.\n\nMissä aes() on, siellä se vaikuttaa\n▶ Video: Päivä 1, Osa 2 · 22:01–28:40 (aes()-periytyminen)\nggplot()-kutsun sisällä annetut estetiikat periytyvät kaikille seuraaville kerroksille. Kun colour = sex on ggplot()-rivillä, sekä pisteet että regressiosuorat jakautuvat sukupuolittain:\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  geom_smooth(method = \"lm\")\n\n\n\n\n\n\n\n\nJos taas haluat värittää pisteet sukupuolen mukaan mutta sovittaa koko aineistolle yhden yhteisen suoran, siirrä aes(colour = sex) pelkän geom_point()-kerroksen sisään:\n\nggplot(news, aes(age, syst)) +\n  geom_point(aes(colour = sex)) +\n  geom_smooth(method = \"lm\")\n\n\n\n\n\n\n\n\n\n\nZoomaus: coord_cartesian() vs. ylim()\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 10:02–11:49 (zoomaus: ylim vs. coord_cartesian)\nKun haluat rajata kuvaajan akselia, esimerkiksi tarkastella lähemmin systolista verenpainetta välillä 100–150 mmHg, käytä funktiota coord_cartesian(). Se toimii kuin suurennuslasi: näkyvä ikkuna rajataan, mutta kaikki 1 000 havaintoa pysyvät mukana regressiosuoran tai laatikkokuvion laskennassa:\n\nggplot(news, aes(age, syst)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  coord_cartesian(ylim = c(100, 150))\n\n\n\n\n\n\n\n\nylim(100, 150) ja xlim() näyttävät ensisilmäyksellä tekevän saman, mutta todellisuudessa ne poistavat rajojen ulkopuoliset potilaat aineistosta ennen tilastollista laskentaa. Tässä esimerkissä ylim(100, 150) pudottaa pois 317 potilasta 1 000:sta (32 %), jolloin regressiosuoran kulmakerroin muuttuu täysin vääräksi (laskee 0,21:stä 0,09:ään mmHg/vuosi). R antaa tästä konsoliin varoituksen poistetuista riveistä:\n\nggplot(news, aes(age, syst)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  ylim(100, 150)\n\n#&gt; `geom_smooth()` using formula = 'y ~ x'\n\n\n#&gt; Warning: Removed 317 rows containing non-finite outside the scale range\n#&gt; (`stat_smooth()`).\n\n\n#&gt; Warning: Removed 317 rows containing missing values or values outside the scale range\n#&gt; (`geom_point()`).\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVaroitusMuistisääntö zoomaukseen\n\n\n\nKäytä kuvaajan rajaamiseen aina coord_cartesian(xlim = ..., ylim = ...), älä xlim()- tai ylim()-komentoja.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Ensimmäinen kuvaaja</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/ensimmainen-kuvaaja.html#yhteenveto",
+    "href": "paiva1/ensimmainen-kuvaaja.html#yhteenveto",
+    "title": "Ensimmäinen kuvaaja",
+    "section": "Yhteenveto",
+    "text": "Yhteenveto\n\nKuvaajaan tarvitaan kolme osaa: ggplot(aineisto, aes(x, y)) + geom_...().\nPlusmerkki (+) kuuluu aina edellisen rivin loppuun.\naes():n sisällä väri/muoto/koko tulee muuttujasta, ulkopuolella se on sama kaikille.\nggplot()-rivin aes() periytyy kaikille kerroksille; yksittäisen geom_*()-kerroksen aes() koskee vain sitä kerrosta.\nKäytä coord_cartesian()-funktiota kuvaajan rajaamiseen, jotta havaintoja ei menetetä.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Ensimmäinen kuvaaja</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/jakaumat-ja-ryhmat.html",
+    "href": "paiva1/jakaumat-ja-ryhmat.html",
+    "title": "Jakaumat ja ryhmät",
+    "section": "",
+    "text": "Yhden luvun jakauma\nKysymys: minkä ikäisiä potilaat ovat?\nHistogrammiin annetaan vain yksi muuttuja (x-akseli). R jakaa arvot automaattisesti luokkaväleihin ja laskee y-akselille kunkin pylvään potilasmäärän itse:\nggplot(news, aes(age)) +\n  geom_histogram()\n\n#&gt; `stat_bin()` using `bins = 30`. Pick better value `binwidth`.\nKonsolin viesti (bins = 30) muistuttaa, että pylväiden leveys kannattaa valita itse aineiston yksiköiden mukaan. Argumentti binwidth määrää yhden pylvään leveyden (tässä 5 vuotta), ja vaihtoehtoisesti bins määrää pylväiden lukumäärän (esimerkiksi bins = 10).\nggplot(news, aes(age)) +\n  geom_histogram(binwidth = 5)\nValkoinen reunaviiva (colour = \"white\") erottaa vierekkäiset pylväät selkeästi toisistaan:\nggplot(news, aes(age)) +\n  geom_histogram(binwidth = 5, colour = \"white\")",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Jakaumat ja ryhmät</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/jakaumat-ja-ryhmat.html#yhden-luvun-jakauma",
+    "href": "paiva1/jakaumat-ja-ryhmat.html#yhden-luvun-jakauma",
+    "title": "Jakaumat ja ryhmät",
+    "section": "",
+    "text": "▶ Video: Päivä 1, Osa 2 · 28:40–36:16 (histogrammi ja tiheys)\n\n\n\n\n\n\n\n\nJakauma ryhmittäin\nPylvään sisävärin (täytön) määrää argumentti fill. Kun fill annetaan aes()-funktion sisällä luokkamuuttujalle, R pinoaa eri ryhmien pylväät päällekkäin:\n\nggplot(news, aes(age, fill = sex)) +\n  geom_histogram(binwidth = 5, colour = \"white\")\n\n\n\n\n\n\n\n\nPinotusta histogrammista kahden ryhmän vertailu on hankalaa, koska ylemmän ryhmän pylväät alkavat eri korkeuksilta. Tiheyskuvaaja (geom_density()) piirtää kummankin ryhmän jakauman muodon tasoitettuna käyränä samalta nollatasolta alkaen:\n\nggplot(news, aes(age, fill = sex)) +\n  geom_density()\n\n\n\n\n\n\n\n\nIlman läpinäkyvyyttä etummainen käyrä peittää taaemman. alpha = 0.4 tekee molemmat näkyviksi:\n\nggplot(news, aes(age, fill = sex)) +\n  geom_density(alpha = 0.4)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nVaroitusTiheyskuvaaja ei kerro ryhmän kokoa\n\n\n\nJokaisen tiheyskäyrän alle jäävä pinta-ala on aina 1, vaikka toisessa ryhmässä olisi 800 potilasta ja toisessa 80. Käytä histogrammia silloin, kun potilasmäärä on olennainen, ja tiheyskuvaajaa silloin, kun vertaat jakaumien muotoa ja sijaintia.\n\n\n\nPiirrä diastolisen verenpaineen (dias) jakauma histogrammina niin, että yhden pylvään leveys on 5 mmHg.\n\n\n\n\n\n\nHuomautusMalliratkaisu\n\n\n\n\n\n\nggplot(news, aes(dias)) +\n  geom_histogram(binwidth = 5)",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Jakaumat ja ryhmät</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/jakaumat-ja-ryhmat.html#lukumäärät-osuudet-ja-valmiit-arvot",
+    "href": "paiva1/jakaumat-ja-ryhmat.html#lukumäärät-osuudet-ja-valmiit-arvot",
+    "title": "Jakaumat ja ryhmät",
+    "section": "Lukumäärät, osuudet ja valmiit arvot",
+    "text": "Lukumäärät, osuudet ja valmiit arvot\n▶ Video: Päivä 1, Osa 2 · 36:16–43:39 (teemat ja pylväsdiagrammit)\n\n\n\n\n\n\nHuomautusVideon katsojalle\n\n\n\nTässä videon jaksossa esitellään pylväskuvioiden lisäksi valmiit teemat (theme_bw(), theme_minimal() ym.). Kirjassa teemat ovat luvussa Viimeistely ja tallennus.\n\n\nKysymys: moniko potilas sai lisähappea?\nLuokkamuuttujan lukumäärät piirretään pylväskuviona funktiolla geom_bar(). Kuten histogrammissa, R laskee kunkin luokan rivimäärät itse, joten annat aes()-kutsuun vain x-muuttujan:\n\nggplot(news, aes(oxygen)) +\n  geom_bar()\n\n\n\n\n\n\n\n\nLisätään toinen luokkamuuttuja värinä. Huomaa ero colour- ja fill-estetiikkojen välillä — colour värittää pylväästä vain ohuen reunaviivan:\n\nggplot(news, aes(oxygen, colour = outcome)) +\n  geom_bar()\n\n\n\n\n\n\n\n\nKun vaihdat argumentiksi fill, koko pylväs värittyy:\n\nggplot(news, aes(oxygen, fill = outcome)) +\n  geom_bar()\n\n\n\n\n\n\n\n\nMuistisääntö: colour värittää viivat ja pisteet, fill värittää pinnat (pylväät, laatikot, tiheyskuvaajat).\n\nOsuudet ja rinnakkaiset pylväät\nKuoliko lisähappea saaneista suurempi osa? Pelkistä potilasmääristä sitä on vaikea verrata, koska ryhmät ovat erikokoisia. Argumentti position = \"fill\" skaalaa jokaisen pylvään saman korkuiseksi (1.00 = 100 %), jolloin värit näyttävät suoraan osuudet:\n\nggplot(news, aes(oxygen, fill = outcome)) +\n  geom_bar(position = \"fill\")\n\n\n\n\n\n\n\n\nLisähappea saaneista kuoli suurempi osa. Se ei kuitenkaan tarkoita, että lisähappi olisi kuoleman syy: lisähappea annetaan potilaille, jotka ovat valmiiksi kriittisemmin sairaita. Yhteys ei ole syy. Huomaa myös, että y-akselin nimenä on yhä count, asteikko on desimaaleina 0.00–1.00 ja oletusvärit näyttävät eloonjääneet punaisella ja kuolleet turkoosilla — nämä kaikki korjataan viimeistelyluvussa.\nSama vertailu NEWS-riskiryhmittäin:\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"fill\")\n\n\n\n\n\n\n\n\n▶ Päivä 1, Osa 3 (jatkovideo): pylväät, kääntäminen ja paneelit (00:00–07:09)\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 00:00–00:40 (position = dodge)\nJos haluat verrata ryhmien lukumääriä rinnakkain pinon sijaan, käytä arvoa position = \"dodge\":\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"dodge\")\n\n\n\n\n\n\n\n\n\n\ngeom_bar() vs. geom_col()\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 00:40–01:20 (geom_bar vs. geom_col)\nMelkein jokainen törmää omassa tutkimuksessaan tilanteeseen, jossa pylvään korkeus on jo laskettu valmiiksi taulukkoon — esimerkiksi kunkin riskiryhmän mediaanisyke tai kuolleisuusprosentti. Jos yrität antaa y-muuttujan geom_bar()-funktiolle, R pysähtyy virheilmoitukseen, koska geom_bar() haluaa laskea rivimäärät itse.\nSilloin oikea funktio on geom_col():\n\ngeom_bar() laskee rivit itse (annat vain x).\ngeom_col() piirtää taulukossa valmiina olevan y-arvon (annat sekä x että y).\n\nAlla olevassa esimerkissä luodaan ensin pieni yhteenvetotaulukko (yhteenvetotaulukoiden tekeminen opetellaan myöhemmin kurssilla) ja piirretään valmiit mediaanisykkeet geom_col()-funktiolla:\n\nrisk_pulse &lt;- tibble(\n  risk = factor(\n    c(\"Low (0-4)\", \"Medium (5-6)\", \"High (7+)\"),\n    levels = c(\"Low (0-4)\", \"Medium (5-6)\", \"High (7+)\")\n  ),\n  median_pulse = c(81.0, 95.5, 104.0)\n)\n\nggplot(risk_pulse, aes(x = risk, y = median_pulse)) +\n  geom_col() +\n  labs(x = \"NEWS risk group\", y = \"Median heart rate (bpm)\")\n\n\n\n\n\n\n\n\n\n\nVaakasuuntainen kuvaaja: coord_flip() tai x/y-vaihto\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 01:20–02:08 (coord_flip())\nKun luokkien nimet ovat pitkiä (esimerkiksi diagnooseja, hoitoyksiköitä tai lääkeryhmiä), pystysuuntaisen pylväskuvion x-akselin tekstit menevät helposti päällekkäin. Lisäämällä + coord_flip() koko kuvaaja kääntyy vaakasuuntaiseksi palkkikuvioksi, ja tekstit pysyvät luettavina. Sama kääntö toimii pylväille, laatikkokuvioille ja viulukuvioille:\n\nggplot(news, aes(x = risk, y = pulse)) +\n  geom_boxplot() +\n  coord_flip() +\n  labs(x = \"NEWS risk group\", y = \"Heart rate (bpm)\")\n\n\n\n\n\n\n\n\nNykyisessä ggplot2-versiossa (3.3+) saman vaakasuuntaisen kuvion saa lähes kaikissa yleisissä geomeissa (geom_bar(), geom_col(), geom_boxplot(), geom_violin(), geom_histogram()) myös yksinkertaisesti vaihtamalla x:n ja y:n paikkaa suoraan aes()-kutsussa — esimerkiksi ggplot(news, aes(x = pulse, y = risk)) + geom_boxplot().\nHuomaa coord_flip()-funktiota käyttäessäsi, että labs(x = ...) nimeää kääntämisen jälkeen pystyakselin (koska se oli alkuperäinen x-muuttuja) ja labs(y = ...) vaaka-akselin. coord_flip() on silti hyvä tuntea vanhemmassa koodissa ja silloin, kun haluat kääntää monikerroksisen kuvaajan yhdellä rivillä.\n\n\nLisää kuvaajatyyppejä: geomigalleria\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 02:08–03:00 (geomigalleria ja R Graph Gallery)\nKaikki ggplot2:n geometriat esimerkkeineen löydät virallisesta geomigalleriasta (ggplot2.tidyverse.org/reference/#geoms). Sivustolla R Graph Gallery (r-graph-gallery.com) kuvaajat on ryhmitelty käyttötarkoituksen mukaan (jakauma, vertailu, osuudet, yhteys), ja jokaisen kuvan alla on valmis koodi, jota voi muokata omalle aineistolle.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Jakaumat ja ryhmät</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/jakaumat-ja-ryhmat.html#luku-ryhmittäin-laatikkokuvio",
+    "href": "paiva1/jakaumat-ja-ryhmat.html#luku-ryhmittäin-laatikkokuvio",
+    "title": "Jakaumat ja ryhmät",
+    "section": "Luku ryhmittäin: laatikkokuvio",
+    "text": "Luku ryhmittäin: laatikkokuvio\n▶ Video: Päivä 1, Osa 2 · 43:39–49:36 (laatikkokuvio ja jitter)\nKysymys: oliko kuolleilla korkeampi syke?\nLaatikkokuvio (box plot) tiivistää lukumuuttujan jakauman viiteen lukuun ja näyttää mahdolliset poikkeavat havainnot. Ennen kuin piirrät sellaisen R:llä, varmista että muistat, miten se rakentuu:\n\n\n\n1. Laatikko kattaa keskimmäisen puolikkaan havainnoista (Q1–Q3). Paksu viiva laatikon sisällä on mediaani.\n\n\nLaatikon alareuna on alakvartiili (Q1, 25 %) ja yläreuna yläkvartiili (Q3, 75 %). Niiden väli on kvartiiliväli (IQR = Q3 − Q1), jonka sisällä on puolet kaikista potilaista.\n\n\n\n2. Näin ggplot2 päättelee poikkeavat havainnot (1,5 × IQR laatikon reunoista).\n\n\nggplot2 laskee rajat 1,5 × IQR:n päähän laatikon reunoista. Esimerkissä IQR on 149 − 120 = 29, joten rajat ovat 43,5:n päässä: yläraja 192,5 ja alaraja 76,5. Rajojen ulkopuoliset havainnot tulkitaan poikkeaviksi (outliers).\n\n\n\n3. Valmis laatikkokuvio: laatikko, mediaani, viikset ja yksittäiset poikkeavat havainnot.\n\n\nViikset (whiskers) ulottuvat äärimmäiseen havaintoon, joka on vielä rajojen sisällä (eivät siis suoraan rajaviivaan asti). Rajojen ulkopuoliset havainnot piirretään pisteinä. Poikkeava ei automaattisesti tarkoita virheellistä: arvo voi olla täysin todellinen kliininen löydös, se vain eroaa muusta joukosta.\nLaatikkokuviossa x-akselille annetaan luokka ja y-akselille luku:\n\nggplot(news, aes(outcome, pulse)) +\n  geom_boxplot()\n\n\n\n\n\n\n\n\nSama sykejakauma NEWS-riskiryhmittäin:\n\nggplot(news, aes(risk, pulse)) +\n  geom_boxplot()\n\n\n\n\n\n\n\n\nJa tajunnantason mukaan (AVPU: A = Alert / hereillä, V = Voice / reagoi puheeseen, P = Pain / reagoi kipuun, U = Unresponsive / ei reagoi):\n\nggplot(news, aes(avpu, pulse)) +\n  geom_boxplot()\n\n\n\n\n\n\n\n\n\nMontako potilasta laatikon takana on?\nLaatikkokuvio näyttää päällepäin samanlaiselta, oli laatikon takana 3 tai 300 potilasta. Yksittäiset havainnot saa näkyviin kerrostamalla päälle geom_jitter(), joka siirtää pisteitä satunnaisesti hieman sivusuunnassa, jotta ne eivät kasaudu yhdeksi viivaksi:\n\nggplot(news, aes(avpu, pulse)) +\n  geom_boxplot() +\n  geom_jitter(width = 0.2, height = 0)\n\n\n\n\n\n\n\n\nArgumentti width = 0.2 määrää sivusuuntaisen siirron leveyden. height = 0 on tärkeä: se varmistaa, ettei pisteitä siirretä pystysuunnassa, jolloin y-akselin sykelukemat pysyvät täysin tarkkoina.\nRyhmäkoot voi tarkistaa suoraan luvuista komennolla count():\n\ncount(news, avpu)\n\n#&gt; # A tibble: 4 × 2\n#&gt;   avpu      n\n#&gt;   &lt;fct&gt; &lt;int&gt;\n#&gt; 1 A       968\n#&gt; 2 V         3\n#&gt; 3 P        19\n#&gt; 4 U        10\n\n\nV-ryhmässä on vain kolme potilasta. Kolmesta potilaasta piirretty laatikko ei kerro todellisesta jakaumasta juuri mitään. Tarkista ryhmäkoot aina ennen kuin tulkitset ryhmien eroja.\n\n\nPiirrä lämpötila (temp) NEWS-ryhmittäin (risk) laatikkokuviona.\nPiirrä kuolleiden osuus tajunnantason (avpu) mukaan (position = \"fill\"). Arvioi, voiko V-luokan osuuteen luottaa.\n\n\n\n\n\n\n\nHuomautusMalliratkaisu 1\n\n\n\n\n\n\nggplot(news, aes(risk, temp)) +\n  geom_boxplot()\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMalliratkaisu 2\n\n\n\n\n\n\nggplot(news, aes(avpu, fill = outcome)) +\n  geom_bar(position = \"fill\")\n\n\n\n\n\n\n\n\nV-luokassa on vain kolme potilasta. Yhden potilaan lopputulos muuttaa osuutta 33 prosenttiyksikköä, joten pelkästä pylväästä ei voi tehdä johtopäätöksiä.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Jakaumat ja ryhmät</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/jakaumat-ja-ryhmat.html#paneelit-fasetointi",
+    "href": "paiva1/jakaumat-ja-ryhmat.html#paneelit-fasetointi",
+    "title": "Jakaumat ja ryhmät",
+    "section": "Paneelit (fasetointi)",
+    "text": "Paneelit (fasetointi)\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 03:00–07:09 (facet_wrap, free_y ja facet_grid)\nFasetointi jakaa saman kuvaajan automaattisesti rinnakkaisiin alakuviin (paneeleihin) luokittelevan muuttujan mukaan. Funktion sisällä oleva vars() tulee sanasta variables: sillä kerrotaan, minkä sarakkeen arvojen mukaan paneelit muodostetaan.\n\nfacet_wrap(): yhden muuttujan paneelit\nfacet_wrap() käärii paneelit siististi riveille. Oletuksena kaikkien paneelien x- ja y-akselit ovat identtiset, mikä tekee ryhmien suorasta vertailusta reilua:\n\nggplot(news, aes(age, syst)) +\n  geom_point() +\n  facet_wrap(vars(risk))\n\n\n\n\n\n\n\n\nJos ryhmäkoot eroavat toisistaan paljon (NEWS-riskiryhmissä Low 822, Medium 106 ja High 72 potilasta), pienen ryhmän histogrammi jää yhteisellä y-akselilla hyvin matalaksi:\n\nggplot(news, aes(age)) +\n  geom_histogram(binwidth = 10, colour = \"white\", fill = \"#0072B2\") +\n  facet_wrap(vars(risk)) +\n  labs(x = \"Age (years)\", y = \"Patients\")\n\n\n\n\n\n\n\n\nParametri scales = \"free_y\" antaa kullekin paneelille oman y-asteikon, jolloin pienenkin ryhmän jakauman muoto tulee selvästi esiin. Vastaavasti voit käyttää arvoja \"free_x\" (vapaa x-akseli) tai \"free\" (molemmat akselit vapaat). Mainitse eri asteikot kuvatekstissä, jotta lukija ei vertaa pylväiden korkeuksia paneelien välillä.\n\nggplot(news, aes(age)) +\n  geom_histogram(binwidth = 10, colour = \"white\", fill = \"#0072B2\") +\n  facet_wrap(vars(risk), scales = \"free_y\") +\n  labs(x = \"Age (years)\", y = \"Patients\")\n\n\n\n\n\n\n\n\n\n\nfacet_grid(): kahden muuttujan ruudukko\nKun haluat tutkia kliinistä kysymystä kahden luokittelevan muuttujan kaikissa yhdistelmissä — esimerkiksi laskeeko systolinen verenpaine sykkeen noustessa selvemmin lisähappea saaneilla ja kuolleilla potilailla — facet_grid(rows = vars(...), cols = vars(...)) rakentaa selkeän rivit × sarakkeet -ruudukon:\n\nggplot(news, aes(pulse, syst)) +\n  geom_point(alpha = 0.35) +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  facet_grid(rows = vars(oxygen), cols = vars(outcome)) +\n  labs(x = \"Heart rate (bpm)\", y = \"Systolic BP (mmHg)\")",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Jakaumat ja ryhmät</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/jakaumat-ja-ryhmat.html#syvemmälle",
+    "href": "paiva1/jakaumat-ja-ryhmat.html#syvemmälle",
+    "title": "Jakaumat ja ryhmät",
+    "section": "Syvemmälle",
+    "text": "Syvemmälle\n\n📖 Vain oppikirjassa · Syventävät lisäesimerkit\n\n\nPäällekkäiset pisteet kokonaislukumuuttujissa\nHengitystaajuus (resp) ja happisaturaatio (sat) kirjataan kokonaislukuina. Vaikka aineistossa on 1 000 potilasta, tavallisessa hajontakuvassa pisteitä näkyy paljon vähemmän, koska kymmenet potilaat osuvat täsmälleen samaan pisteeseen:\n\nggplot(news, aes(resp, sat)) +\n  geom_point()\n\n\n\n\n\n\n\n\ngeom_jitter() hajottaa päällekkäiset pisteet näkyviin:\n\nggplot(news, aes(resp, sat)) +\n  geom_jitter()\n\n\n\n\n\n\n\n\nPisteen muodon (shape) voi sitoa luokkamuuttujaan, mikä auttaa erottamaan ryhmät myös ilman värejä:\n\nggplot(news, aes(resp, sat, shape = oxygen)) +\n  geom_jitter()\n\n\n\n\n\n\n\n\n\n\nKuolleiden osuus jatkuvan muuttujan mukaan (0/1-vaste)\nSarake died on numeerinen muuttuja, jonka arvot ovat 0 (elossa) ja 1 (kuollut). Kun sen läpi piirretään tasoitettu käyrä, käyrä näyttää nopeasti arvioidun kuolleisuusosuuden eri ikäryhmissä:\n\nggplot(news, aes(age, died)) +\n  geom_point() +\n  geom_smooth()\n\n\n\n\n\n\n\n\nTämä on kätevä tapa tutkia aineistoa silmämääräisesti, mutta pidä yksi tilastollinen varaus mielessä: oletustasoitus (loess / gam) ei tiedä, että todennäköisyyden täytyy pysyä välillä 0–1, joten luottamusväli voi karata alle nollan. Varsinainen tilastollinen malli 0/1-vasteelle on logistinen regressio, joka opetellaan päivänä 4.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Jakaumat ja ryhmät</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/jakaumat-ja-ryhmat.html#yhteenveto",
+    "href": "paiva1/jakaumat-ja-ryhmat.html#yhteenveto",
+    "title": "Jakaumat ja ryhmät",
+    "section": "Yhteenveto",
+    "text": "Yhteenveto\n\n\n\n\n\n\n\nMitä piirrät\nGeometria\n\n\n\n\nYksi luku (jakauma)\ngeom_histogram(), geom_density()\n\n\nYksi luokka (laskee rivit itse)\ngeom_bar()\n\n\nValmiit yhteenvetoarvot (x ja y)\ngeom_col()\n\n\nKaksi luokkaa (osuudet / rinnakkain)\ngeom_bar(position = \"fill\") / position = \"dodge\"\n\n\nLuku ryhmittäin\ngeom_boxplot() + geom_jitter()\n\n\nKaksi lukua\ngeom_point(), geom_smooth()\n\n\n\n\ncolour värittää viivat ja pisteet, fill pinnat.\nPitkät luokkanimet luetaan helpoiten vaakapalkkeina (coord_flip() tai vaihtamalla x ja y).\nfacet_wrap(vars(...)) ja facet_grid(rows = vars(...), cols = vars(...)) jakavat kuvaajan paneeleihin.\nTiheyskuvaaja näyttää muodon, ei potilasmäärää.\nYhteys ei ole syy. Tarkista aina myös ryhmäkoot (count()).\nUusia kuvaajatyyppejä ja valmista koodia löydät geomigalleriasta ja R Graph Gallerysta.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Jakaumat ja ryhmät</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/viimeistely.html",
+    "href": "paiva1/viimeistely.html",
+    "title": "Viimeistely ja tallennus",
+    "section": "",
+    "text": "Lähtökuva\nTähän asti kuvaajat on tehty nopeasti itseä varten aineiston tutkimiseen. Nyt kuvaajasta rakennetaan askel askeleelta julkaisukelpoinen lehtikuva. Lähtökohtana on tuttu hajontakuva, jossa väri tulee sukupuolesta ja kummallekin ryhmälle on oma regressiosuora:\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  geom_smooth(method = \"lm\")",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Viimeistely ja tallennus</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/viimeistely.html#lähtökuva",
+    "href": "paiva1/viimeistely.html#lähtökuva",
+    "title": "Viimeistely ja tallennus",
+    "section": "",
+    "text": "▶ Video: Päivä 1, Osa 2 · 49:36–57:13 (labs(), teema ja ggsave())",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Viimeistely ja tallennus</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/viimeistely.html#tekstit-labs",
+    "href": "paiva1/viimeistely.html#tekstit-labs",
+    "title": "Viimeistely ja tallennus",
+    "section": "Tekstit: labs()",
+    "text": "Tekstit: labs()\nOletuksena akselien nimet ovat suoraan aineiston sarakkeiden nimiä (age, syst), joista puuttuvat yksiköt. Funktio labs() (labels) vaihtaa tekstit kerralla siisteiksi.\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  labs(\n    x = \"Age (years)\",\n    y = \"Systolic blood pressure (mmHg)\"\n  )\n\n\n\n\n\n\n\n\nSama labs()-funktio hoitaa myös otsikon (title), alaotsikon (subtitle), lähdemerkinnän (caption) ja selitteen otsikon. Selitteen otsikko annetaan sen estetiikan nimellä, josta selite syntyi. Tässä se on colour, pylväskuvioissa ja tiheyskuvaajissa yleensä fill:\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  labs(\n    x = \"Age (years)\",\n    y = \"Systolic blood pressure (mmHg)\",\n    colour = \"Sex\",\n    title = \"Age and systolic blood pressure\",\n    subtitle = \"Synthetic hospital data\",\n    caption = \"Source: NHSRdatasets\"\n  )\n\n\n\n\n\n\n\n\nKun argumentteja on useita, kannattaa kirjoittaa kukin omalle rivilleen, jotta koodia on helpompi lukea ja muokata myöhemmin.\n\n▶ Päivä 1, Osa 3 (jatkovideo): Asteikot, värit, paletit, teemat ja ggsave() (07:09–25:26)",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Viimeistely ja tallennus</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/viimeistely.html#asteikkofunktioiden-logiikka-scale_estetiikka_tyyppi",
+    "href": "paiva1/viimeistely.html#asteikkofunktioiden-logiikka-scale_estetiikka_tyyppi",
+    "title": "Viimeistely ja tallennus",
+    "section": "Asteikkofunktioiden logiikka: scale_<estetiikka>_<tyyppi>()",
+    "text": "Asteikkofunktioiden logiikka: scale_&lt;estetiikka&gt;_&lt;tyyppi&gt;()\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 07:09–07:58 (asteikkojen logiikka)\nKaikki asteikko- ja värifunktiot noudattavat samaa kolmiosaista nimeämiskaavaa:\nscale_&lt;estetiikka&gt;_&lt;tyyppi&gt;()\n\n\n\nKaikki scale_*()-funktiot rakentuvat samalla logiikalla: ensin valitaan estetiikka (x, y, fill, colour) ja sitten menetelmä (continuous, manual, brewer, viridis_c, grey).\n\n\n\nEstetiikka: mihin kuvaajan osaan vaikutetaan — esimerkiksi x, y, colour tai fill.\nTyyppi / menetelmä: miten arvoja muokataan — esimerkiksi continuous (jatkuva luku), manual (omat arvot), brewer (ColorBrewer-paletti), viridis_c (jatkuva viridis) tai grey (harmaasävyt).\n\nKun tämän ymmärtää, funktiot hahmottaa suoraan nimestä:\n\nscale_y_continuous() → muokkaa jatkuvaa y-akselia\nscale_fill_manual() → asettaa omat värit fill-estetiikalle (pinnat)\nscale_colour_viridis_c() → antaa jatkuvan viridis-paletin colour-estetiikalle (pisteet ja viivat)",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Viimeistely ja tallennus</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/viimeistely.html#akselien-numerovälit-ja-prosentit",
+    "href": "paiva1/viimeistely.html#akselien-numerovälit-ja-prosentit",
+    "title": "Viimeistely ja tallennus",
+    "section": "Akselien numerovälit ja prosentit",
+    "text": "Akselien numerovälit ja prosentit\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 07:58–10:02 (akselit ja prosentit)\nEdellisessä luvussa huomattiin, että geom_bar(position = \"fill\") jätti y-akselin asteikon desimaaleiksi 0.00–1.00 ja nimeksi count. Molemmat korjataan yhdistämällä scale_y_continuous() ja labs():\n\nbreaks määrää, mihin kohtiin akselin jakoviivat ja numerot piirretään. Esimerkiksi seq(0, 1, by = 0.25) luo sarjan nollasta yhteen 0.25 välein (0, 0.25, 0.50, 0.75, 1.00).\nlabels = scales::percent muuttaa desimaaliosuudet automaattisesti prosenteiksi (0%–100%).\n\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"fill\") +\n  scale_y_continuous(\n    breaks = seq(0, 1, by = 0.25),\n    labels = scales::percent\n  ) +\n  labs(x = \"NEWS risk group\", y = \"Share of patients\", fill = \"Outcome\")\n\n\n\n\n\n\n\n\nSamalla tavalla scale_x_continuous() ja scale_y_continuous() siistivät jatkuvien muuttujien numerovälit esimerkiksi hajontakuvassa:\n\nggplot(news, aes(age, syst)) +\n  geom_point(alpha = 0.4) +\n  scale_x_continuous(breaks = seq(20, 100, by = 20)) +\n  scale_y_continuous(breaks = seq(60, 220, by = 20)) +\n  labs(x = \"Age (years)\", y = \"Systolic BP (mmHg)\")\n\n\n\n\n\n\n\n\nAkselin rajaamisesta (zoomauksesta) on oma osionsa luvussa Ensimmäinen kuvaaja.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Viimeistely ja tallennus</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/viimeistely.html#värit",
+    "href": "paiva1/viimeistely.html#värit",
+    "title": "Viimeistely ja tallennus",
+    "section": "Värit",
+    "text": "Värit\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 11:49–13:43 (nimi, HEX ja RGB)\nVärin voi antaa R:lle kolmella tavalla:\n\nnimellä: \"steelblue\", \"darkorange\"\nHEX-koodilla (esim. värivalitsimesta): \"#0072B2\", \"#442e33\"\nRGB-arvoilla värivalitsimesta: rgb(68, 46, 51, maxColorValue = 255) — muista lisätä maxColorValue = 255, sillä oletuksena rgb() odottaa arvoja väliltä 0–1.\n\nMikä tahansa värivalitsin (selain, kuvankäsittelyohjelma, macOS:n Digital Color Meter) antaa saman HEX- tai RGB-koodin. Näin saat kuvaajaan esimerkiksi oman organisaatiosi tunnusvärin tai sävyn valokuvasta:\n\n\n\nVärivalitsimella poimittu sävy. Samalla värillä on RGB-arvot R 68, G 46 ja B 51 sekä HEX-koodi #442E33.\n\n\nPoimitun värin voi antaa geometrialle kumpana tahansa koodina:\ngeom_col(fill = \"#442e33\")\n# sama väri RGB-arvoina:\ngeom_col(fill = rgb(68, 46, 51, maxColorValue = 255))\nLisäksi voit käyttää valmiita paletteja, joissa värit on suunniteltu erottumaan hyvin toisistaan.\nNoin joka kahdennellatoista miehellä on puna-vihervärinäön poikkeama, joten punaisen ja vihreän yhdistelmä on huono valinta tieteellisiin kuviin. Muista myös estetiikka funktion nimessä: scale_colour_... vaikuttaa viivoihin ja pisteisiin, scale_fill_... täyttöpintoihin.\n\nOmat värit nimetyllä vektorilla\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 13:43–14:48 (scale_fill_manual())\nOletuspylväskuvassa ggplot2 väritti eloonjääneet hälytyspunaisella ja kuolleet rauhoittavan turkoosilla. Omat värit lukitaan luokkiin funktioilla scale_fill_manual() tai scale_colour_manual().\nParasta on antaa värit nimettynä vektorina (\"Luokan nimi\" = \"väri\"). Silloin väri pysyy aina varmasti oikeassa luokassa, vaikka aineiston tai faktoritasojen järjestys muuttuisi myöhemmin:\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"fill\") +\n  scale_y_continuous(labels = scales::percent) +\n  scale_fill_manual(\n    values = c(\"Survived\" = \"#0072B2\", \"Died\" = \"#D55E00\")\n  ) +\n  labs(x = \"NEWS risk group\", y = \"Share of patients\", fill = \"Outcome\") +\n  theme_bw()\n\n\n\n\n\n\n\n\nSama periaate toimii piste- ja viivakuvaajissa funktiolla scale_colour_manual():\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  labs(\n    x = \"Age (years)\",\n    y = \"Systolic blood pressure (mmHg)\",\n    colour = \"Sex\",\n    title = \"Age and systolic blood pressure\",\n    subtitle = \"Synthetic hospital data\",\n    caption = \"Source: NHSRdatasets\"\n  ) +\n  theme_minimal() +\n  scale_colour_manual(\n    values = c(\n      Female = \"#E69F00\",\n      Male = \"#0072B2\"\n    )\n  )\n\n\n\n\n\n\n\n\n\n\nValmiit värisokeaystävälliset paletit käyttötarkoituksen mukaan\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 14:48–18:56 (RColorBrewer, värisokeat ja viridis)\nVärikoodeja ei tarvitse keksiä itse. ggplot2 asentaa mukanaan RColorBrewer-palettikirjaston, eikä erillistä library(RColorBrewer)-kutsua tarvita. Näet kaikki paletit suoraan Positronin Plots-paneelissa ajamalla konsolissa komennon:\n# Kaikki paletit:\nRColorBrewer::display.brewer.all()\n\n# Vain värinäköystävälliset paletit:\nRColorBrewer::display.brewer.all(colorblindFriendly = TRUE)\nVoit selata ja suodattaa samoja paletteja interaktiivisesti myös selaimessa:\n\nColorBrewer 2.0 (colorbrewer2.org) — valitse luokkien määrä, muuttujan tyyppi ja colorblind safe / print friendly\nggplot2: ColorBrewer scales (scale_brewer)\n\nValitse paletti muuttujan tyypin mukaan ja ota se käyttöön yhdellä kerroksella (scale_fill_brewer() pinnoille, scale_colour_brewer() pisteille ja viivoille, scale_colour_distiller() jatkuville luvuille):\n\nLuokittelevat paletit (qualitative, ei järjestystä — esim. sukupuoli, diagnoosi):\n\nOkabe–Ito (2–8 ryhmää): yllä käytetyt #0072B2, #E69F00 ja #D55E00 tulevat tästä paletista. Saat värikoodit R:stä komennolla palette.colors(palette = \"Okabe-Ito\") — ensimmäinen arvo on musta, joten värilliset sävyt alkavat indeksistä 2 (palette.colors(palette = \"Okabe-Ito\")[2:4]).\nRColorBrewer: scale_fill_brewer(palette = \"Dark2\") tai \"Set2\".\n\nJärjestetyt paletit (sequential, matala → korkea — esim. riskiluokka, NEWS-pisteet):\n\nRColorBrewer: scale_fill_brewer(palette = \"YlOrRd\") tai \"Blues\".\nviridis sekä jatkuville muuttujille (scale_colour_viridis_c()) että luokille (scale_fill_viridis_d()): paletin vaaleus kasvaa tasaisesti, joten se toimii värisokeilla ja säilyy luettavana myös mustavalkotulosteessa.\n\nKaksisuuntaiset paletit (diverging, poikkeama keskipisteestä — esim. lasku vs. nousu):\n\nRColorBrewer: scale_colour_distiller(palette = \"RdBu\") (jatkuva) tai scale_fill_brewer(palette = \"RdBu\") / \"BrBG\" (luokiteltu).\n\n\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"fill\") +\n  labs(y = \"Proportion\") +\n  scale_fill_brewer(palette = \"Set2\")\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, syst, colour = NEWS)) +\n  geom_point() +\n  scale_colour_viridis_c()\n\n\n\n\n\n\n\n\n\n\nMustavalkoiset julkaisukuvat\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 18:56–20:32 (shape, linetype ja scale_fill_grey())\nJos lehti painaa kuvat mustavalkoisina tai haluat kuvion pysyvän selkeänä myös mustavalkotulosteessa, käytä piste- ja viivakuvaajissa muotoa (shape), viivatyyppiä (linetype) tai harmaasävyjä (scale_colour_grey()), ja pylväissä täytön harmaasävyjä (scale_fill_grey()):\n\nggplot(news, aes(age, syst, linetype = oxygen)) +\n  geom_point(alpha = 0.12) +\n  geom_smooth(method = \"lm\", colour = \"black\", linewidth = 1.2, se = FALSE) +\n  labs(\n    x = \"Age (years)\",\n    y = \"Systolic BP (mmHg)\",\n    linetype = \"Oxygen\"\n  ) +\n  theme_classic()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"fill\", colour = \"black\") +\n  scale_y_continuous(labels = scales::percent) +\n  scale_fill_grey(start = 0.85, end = 0.25) +\n  labs(x = \"NEWS risk group\", y = \"Share of patients\", fill = \"Outcome\") +\n  theme_classic()\n\n\n\n\n\n\n\n\nscale_fill_grey()-funktion parametrit start ja end kulkevat asteikolla 0 = musta → 1 = valkoinen: yllä start = 0.85 antaa ensimmäiselle luokalle vaaleanharmaan ja end = 0.25 viimeiselle tummanharmaan (väliin jäävät luokat jakautuvat tasaisesti). Piste- ja viivakuvaajille toimii vastaavasti scale_colour_grey(start = 0.2, end = 0.7). Kaksoiskoodaus (esimerkiksi väri ja muoto tai viivatyyppi yhdessä) parantaa myös värillisten kuvien luettavuutta.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Viimeistely ja tallennus</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/viimeistely.html#teemat",
+    "href": "paiva1/viimeistely.html#teemat",
+    "title": "Viimeistely ja tallennus",
+    "section": "Teemat ja theme()-kerros",
+    "text": "Teemat ja theme()-kerros\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 20:32–23:39 (base_size ja theme())\nTeema muuttaa kuvaajan taustan, ruudukon ja fontit, mutta ei itse aineistoa. Teema lisätään yleensä viimeiseksi, ja sen vaihtaminen onnistuu vaihtamalla funktion nimi. Alla on sama kuva neljällä valmiilla teemalla:\n\n\n\nSama hajontakuva neljällä pohjateemalla: oletusteema theme_grey(), theme_bw(), theme_minimal() ja theme_classic().\n\n\nKuvaajan ulkoasu viimeistellään yleensä kahdessa vaiheessa:\n\nValmis pohjateema vaihtaa taustan, ruudukon ja perusfontit yhdellä rivillä:\n\ntheme_bw() vaihtaa harmaan taustan valkoiseksi ja säilyttää ruudukon.\ntheme_classic() poistaa ruudukon ja jättää pelkät selkeät akseliviivat (klassinen lääketieteen lehtien tyyli).\ntheme_minimal() pelkistää kehykset kevyellä ruudukolla.\nParametri base_size (esim. theme_bw(base_size = 13)) suurentaa tai pienentää kaikki kuvaajan tekstit kerralla samassa suhteessa.\n\nYksityiskohtien säätö theme()-kerroksella: voit säätää muun muassa selitteen paikan (legend.position = \"bottom\" tai \"none\"), x-akselin tekstien kallistuksen (axis.text.x = element_text(angle = 20, hjust = 1), jossa angle kääntää tekstiä 20 astetta ja hjust määrää vaakatasauksen: 0 = vasen reuna, 0.5 = keskitetty, 1 = oikea reuna — arvolla 1 kallistetun tekstin oikea pää osuu jakoviivan kohdalle), otsikon lihavoinnin (plot.title = element_text(face = \"bold\")) ja apuruudukon poiston (panel.grid.minor = element_blank()).\n\n\n\n\n\n\n\nVihjeKaikkia theme()-parametreja ei tarvitse antaa\n\n\n\nAlla olevassa esimerkissä on mukana useita säätöjä kerralla, mutta käytännössä lisäät theme()-funktioon vain ne kohdat, joita haluat muuttaa. Usein pelkkä yksi rivi riittää:\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  theme(legend.position = \"bottom\")\n\n\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  labs(\n    x = \"Age (years)\",\n    y = \"Systolic blood pressure (mmHg)\",\n    colour = \"Sex\",\n    title = \"Age and systolic blood pressure\",\n    subtitle = \"Synthetic hospital data\",\n    caption = \"Source: NHSRdatasets\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"fill\") +\n  labs(title = \"NEWS-riskiluokat\") +\n  theme_bw(base_size = 13) +                             # valkoinen pohjateema, perusfonttikoko 13 pt\n  theme(\n    legend.position = \"bottom\",                          # siirtää selitteen kuvaajan alapuolelle\n    axis.text.x = element_text(angle = 20, hjust = 1),   # kallistaa x-akselin tekstit 20°; hjust = 1 tasaa oikean reunan jakoviivaan\n    plot.title = element_text(face = \"bold\"),            # lihavoi kuvaajan pääotsikon\n    panel.grid.minor = element_blank()                   # poistaa ohuet apuruudukkoviivat\n  )\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTärkeääJärjestys ratkaisee\n\n\n\nLisää omat theme(...)-säädöt aina valmiin pohjateeman (theme_bw(), theme_minimal() jne.) jälkeen. Jos pohjateema tulee perässä, se ylikirjoittaa omat theme()-säätösi.\n\n\ntheme()-parametreja on kymmeniä, eikä niitä kannata opetella ulkoa. Löydät kaikki teemaosat ja valmiit pohjateemat ggplot2:n virallisesta dokumentaatiosta:\n\nggplot2: Modify components of a theme (theme())\nggplot2: Complete themes (theme_bw(), theme_minimal(), theme_classic() ym.)",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Viimeistely ja tallennus</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/viimeistely.html#tallennus",
+    "href": "paiva1/viimeistely.html#tallennus",
+    "title": "Viimeistely ja tallennus",
+    "section": "Tallennus: ggsave()",
+    "text": "Tallennus: ggsave()\n▶ Video: Päivä 1, Osa 3 (jatkovideo) · 23:39–25:26 (ggsave() ja vektoriformaatit)\nKun kuva on valmis, tallenna se aina ggsave()-funktiolla äläkä ota Plots-paneelista ruutukaappausta. Tiedoston pääte ratkaisee tiedostomuodon automaattisesti:\n\n.png — esitykset, Word ja verkkosivut (pikseligrafiikka)\n.pdf ja .eps — vektorigrafiikka, joka säilyy täysin terävänä millä tahansa suurennoksella (suosittu tieteellisten lehtien taittajilla)\n.tiff — monien lääketieteen lehtien vaatima korkean tarkkuuden pikselimuoto (lisää halutessasi compression = \"lzw\", jotta tiedostokoko pysyy kohtuullisena)\n\nEron pikselikuvan ja vektorikuvan välillä huomaa heti, kun kuvaa suurennetaan:\n\n\n\nSama ggplot2-kuva tallennettuna .png-pikselikuvana (vasemmalla) ja .pdf-vektorikuvana (oikealla) 7,5× suurennoksella. Vektoriteksti pysyy täysin terävänä millä tahansa suurennoksella.\n\n\nKaikkia parametreja ei tarvitse muistaa joka kerta. Lyhimmillään pelkkä tiedostonimi (ja halutessasi leveys, esim. ggsave(\"kuva.png\", width = 8)) tallentaa viimeksi piirretyn kuvan työkansioosi. Tämä on Osassa 2 näytetty tapa:\n\nggsave(\n  \"age_syst.png\",\n  width = 7, height = 5, dpi = 300\n)\n\nJulkaisukuvaa viimeistellessä varmempi tapa on tallentaa valmis kuva ensin muuttujaan samalla sijoitusnuolella kuin luku (esimerkiksi p_kuva &lt;- ggplot(...) — tallennettu kuvaaja ei piirry ruudulle heti, mutta sen voi antaa suoraan ggsave()-komennolle parametrilla plot = p_kuva). Samalla voit säätää mitat senttimetreinä (units = \"cm\"), tarkkuuden (dpi = 300 riittää yleensä värikuville; tarkista lehden ohje, jos lehti vaatii viivakuville 600–1 000 dpi) ja valkoisen taustan (bg = \"white\"), jotta kuvaan ei jää läpinäkyvää taustaa:\n\np_kuva &lt;- ggplot(news, aes(age, syst)) +  # tallennetaan yksinkertainen kuvaaja muuttujaan\n  geom_point() +\n  theme_bw()\n\nggsave(\n  \"figure1_ika_verenpaine.png\",  # tiedostonimi (pääte määrää muodon: .png, .pdf, .tiff)\n  plot = p_kuva,                 # mikä muuttujaan tallennettu kuvaaja tallennetaan\n  width = 16,                    # kuvan leveys\n  height = 10,                   # kuvan korkeus\n  units = \"cm\",                  # mittojen yksikkö (\"cm\", \"mm\" tai \"in\")\n  dpi = 300,                     # tarkkuus (300 dpi riittää yleensä värikuville)\n  bg = \"white\"                   # valkoinen tausta (estää läpinäkyvän taustan)\n)\n\nggsave(\n  \"figure1_ika_verenpaine.pdf\",  # .pdf-pääte tallentaa vektorikuvana\n  plot = p_kuva,                 # sama muuttujaan tallennettu kuvaaja\n  width = 16,                    # kuvan leveys\n  height = 10,                   # kuvan korkeus\n  units = \"cm\"                   # mittojen yksikkö\n)\n\n\n\n\n\n\n\nHuomautusSama nimi korvaa vanhan tiedoston\n\n\n\nggsave() kirjoittaa saman nimisen tiedoston päälle kysymättä. Tämä on yleensä kätevää kuvaa hioessa, mutta käytä eri nimeä, jos haluat säilyttää aiemman version.\n\n\n\n\nPiirrä ikäjakauma kuolleilla ja eloonjääneillä tiheyskuvaajana (geom_density()).\nLisää akselien nimet ja otsikko (labs()).\nVaihda pohjateema ja kokeile halutessasi omia värejä scale_fill_manual()-funktiolla.\nTallenna kuva ggsave()-komennolla.\n\n\n\n\n\n\n\nVihjeVihje\n\n\n\n\n\nTiheyskuvaajassa ryhmät erotetaan argumentilla fill, joten selitteen nimi annetaan labs()-funktiossa myös nimellä fill.\n\n\n\n\n\n\n\n\n\nHuomautusMalliratkaisu\n\n\n\n\n\n\nggplot(news, aes(age, fill = outcome)) +\n  geom_density(alpha = 0.4) +\n  labs(\n    x = \"Age (years)\",\n    y = \"Density\",\n    fill = \"Outcome\",\n    title = \"Age distribution by outcome\",\n    subtitle = \"Synthetic teaching data\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nggsave(\n  \"age_distribution.png\",\n  width = 7, height = 5, dpi = 300\n)",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Viimeistely ja tallennus</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/viimeistely.html#resepti",
+    "href": "paiva1/viimeistely.html#resepti",
+    "title": "Viimeistely ja tallennus",
+    "section": "Resepti",
+    "text": "Resepti\nJokainen julkaisukelpoinen kuvaaja syntyy samalla nelivaiheisella kaavalla:\np &lt;- ggplot(aineisto, aes(x, y, fill = ryhmä)) +\n  geom_jotain() +\n  # scale_y_continuous(labels = scales::percent) +  # vain osuuksille (0–1)\n  scale_fill_manual(values = c(\"Ryhmä A\" = \"#0072B2\", \"Ryhmä B\" = \"#D55E00\")) +\n  labs(...) +\n  theme_bw(base_size = 12) +\n  theme(legend.position = \"bottom\")\n\nggsave(\"kuva1.png\", plot = p, width = 16, height = 10, units = \"cm\", dpi = 300, bg = \"white\")\n\nMitä aineistoa käytät?\nMikä muuttuja menee mihin estetiikkaan?\nMillä geometrialla piirrät?\nAsteikot, värit, tekstit, teema ja tallennus viimeisenä.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Viimeistely ja tallennus</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/viimeistely.html#yhteenveto",
+    "href": "paiva1/viimeistely.html#yhteenveto",
+    "title": "Viimeistely ja tallennus",
+    "section": "Yhteenveto",
+    "text": "Yhteenveto\n\nlabs() hoitaa kaikki kuvan tekstit — muista lisätä yksiköt.\nscale_&lt;estetiikka&gt;_&lt;tyyppi&gt;() on yhtenäinen logiikka sekä akseleille (scale_y_continuous(breaks = ..., labels = scales::percent)) että väreille.\nAnna omat värit nimetyllä vektorilla (scale_fill_manual(), scale_colour_manual()), suosi värisokeaystävällisiä paletteja (Okabe–Ito, ColorBrewer, viridis) ja muista mustavalkovaihtoehdot (shape, linetype, scale_fill_grey()).\nAseta pohjateema (theme_bw(base_size = ...)) ensin ja vain tarvitsemasi theme()-säädöt sen jälkeen.\nTallenna valmis kuva ggsave()-komennolla: .png esityksiin, .pdf/.eps vektorina julkaisuun.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Viimeistely ja tallennus</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/kertaus.html",
+    "href": "paiva1/kertaus.html",
+    "title": "Kertaus: arvaa koodi",
+    "section": "",
+    "text": "Näin harjoittelet\nAlla on kymmenen kuvaa helpoimmasta vaativimpaan. Jokaisen kohdalla:\nUsein on monta oikeaa vastausta. Jos kuva on sama, koodi on oikein.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Kertaus: arvaa koodi</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/kertaus.html#näin-harjoittelet",
+    "href": "paiva1/kertaus.html#näin-harjoittelet",
+    "title": "Kertaus: arvaa koodi",
+    "section": "",
+    "text": "▶ Video: Päivä 1, Osa 2 · 57:13–1:04:14 (arvaa koodi -kertauspeli)\n\n\nKatso kuvaa. Mitä on x-akselilla, mitä y-akselilla? Mikä geometria? Onko väriä tai paneeleita?\nKirjoita koodi omaan muistikirjaasi ja aja se.\nVertaa omaa kuvaasi tähän. Avaa mallikoodi vasta sitten.\n\n\n\n1 · Ikäjakauma\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(age)) +\n  geom_histogram(binwidth = 10)\n\n\n\n\n\n2 · Tajunnantason luokat\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(avpu)) +\n  geom_bar()\n\n\n\n\n\n3 · Hengitystaajuus ja happisaturaatio\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(resp, sat)) +\n  geom_point(alpha = 0.2)\n\n\n\n\n\n4 · NEWS kuolleilla ja eloonjääneillä\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(outcome, NEWS)) +\n  geom_boxplot()\n\n\n\n\n\n5 · NEWS-ryhmät ja lisähappi\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(risk, fill = oxygen)) +\n  geom_bar()\n\n\n\n\n\n6 · Lämpötilan jakauma\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(temp, fill = outcome)) +\n  geom_density(alpha = 0.5)\n\n\n\n\n\n7 · Syke ja verenpaine\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(pulse, syst, colour = NEWS)) +\n  geom_point()\n\n\n\n\n\n8 · Saturaatio ilman lisähappea ja lisähapella\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(sat)) +\n  geom_bar() +\n  facet_wrap(vars(oxygen))\n\n\n\n\n\n9 · Ikä ja NEWS sukupuolittain\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(age, NEWS)) +\n  geom_jitter(alpha = 0.3) +\n  facet_wrap(vars(sex))\n\n\n\n\n\n10 · Viimeistelty kuva\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(NEWS, fill = outcome)) +\n  geom_bar() +\n  labs(\n    x = \"NEWS\",\n    y = \"Patients\",\n    fill = \"Outcome\"\n  ) +\n  theme_minimal()",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Kertaus: arvaa koodi</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/kertaus.html#mistä-apua",
+    "href": "paiva1/kertaus.html#mistä-apua",
+    "title": "Kertaus: arvaa koodi",
+    "section": "Mistä apua?",
+    "text": "Mistä apua?\n▶ Video: Päivä 1, Osa 2 · 1:04:14–1:05:46 (mistä apua ja yhteenveto)\nKoodi ei toimi kenelläkään ensimmäisellä kerralla. Tässä järjestyksessä ongelma ratkeaa useimmiten:\n\nLue virheilmoitus. Se kertoo usein suoraan, mikä on vialla ja millä rivillä. Yleisimmät on koottu liitteeseen Kun koodi ei toimi.\nAvaa funktion ohje: ?geom_boxplot tai Positronin Help-välilehti. Katso ohjeen lopun esimerkit (Examples).\nTarkista kirjoitusasu. R erottaa isot ja pienet kirjaimet: News ei ole sama kuin news.\nKysy tekoälyltä. Liitä koodi ja virheilmoitus. Älä liitä potilastietoja: koodi ja virheilmoitus riittävät.\nKysy ihmiseltä. Kurssikaveri, ohjaaja tai tilastotieteilijä voi lukea koodisi ja ajaa sen.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Kertaus: arvaa koodi</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/kertaus.html#lisälukemista",
+    "href": "paiva1/kertaus.html#lisälukemista",
+    "title": "Kertaus: arvaa koodi",
+    "section": "Lisälukemista",
+    "text": "Lisälukemista\n\nHadley Wickham, Mine Çetinkaya-Rundel ja Garrett Grolemund: R for Data Science, 2. painos. Vapaasti luettavissa verkossa. Luvut 1 ja 9–11 käsittelevät kuvaajia.\nggplot2-paketin sivusto: kaikki geometriat esimerkkeineen ja tulostettava lunttilappu (cheatsheet).\nR Programming 101: Greg Martinin YouTube-kanava. Irlannissa työskentelevä lääkäri ja kansanterveyden asiantuntija opettaa R:n perusasioita lyhyillä, selkeillä videoilla.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Kertaus: arvaa koodi</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/kertaus.html#päivän-1-yhteenveto",
+    "href": "paiva1/kertaus.html#päivän-1-yhteenveto",
+    "title": "Kertaus: arvaa koodi",
+    "section": "Päivän 1 yhteenveto",
+    "text": "Päivän 1 yhteenveto\n\nKoodi ajetaan Positronissa konsolissa tai Quarto-dokumentin R-solussa.\nAineistoa katsotaan ensin: glimpse(), summary(), count() ja skimr::skim().\nKuvaaja rakennetaan osista: aineisto, aes() ja geometria.\nKuvaaja valitaan muuttujan tyypin mukaan (geom_bar() laskee rivit, geom_col() piirtää valmiit luvut).\nZoomaa aina coord_cartesian()-funktiolla, älä ylim()- tai xlim()-komennoilla.\nViimeistele värit (nimetty vektori, värisokeaystävälliset paletit), akselit (scales::percent), teema (theme_bw(), theme()) ja tallenna ggsave()-funktiolla.\n\nPäivänä 2 aineistoa siivotaan ja muokataan: filter(), select() ja mutate(). Silloin selviää myös, mitä aineiston valmistelulohko tekee.",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Kertaus: arvaa koodi</span>"
     ]
   },
   {
     "objectID": "paiva1/koodiesimerkit.html",
     "href": "paiva1/koodiesimerkit.html",
-    "title": "Päivä 1 · Luennon koodiesimerkit",
+    "title": "Päivä 1 · Kaikki koodiesimerkit",
     "section": "",
-    "text": "Konsoli ja Quarto\nPidä oma muistikirjasi auki Positronissa. Demokoodi etenee luennon järjestyksessä. Harjoittele omassa tiedostossasi ja avaa mallikoodi vasta oman kokeilun jälkeen.\nLaske sokki-indeksi konsolissa. Tallenna seuraavaksi arvot nimillä ja käytä niitä laskussa.\n110 / 85\n\n#&gt; [1] 1.294118\nsyke &lt;- 110\nsystolinen &lt;- 85\nsyke / systolinen\n\n#&gt; [1] 1.294118\nsykkeet &lt;- c(72, 88, 110, 95)\nmean(sykkeet)\n\n#&gt; [1] 91.25\nAvaa ohje Positronin Help-paneeliin.\n?mean",
+    "text": "Konsoli ja Quarto\nTälle sivulle on koottu kaikki Päivän 1 demokoodit ja harjoitusten malliratkaisut nopeaksi hakemistoksi. Pidä oma muistikirjasi auki Positronissa, kokeile itse ja avaa mallikoodi vasta oman yrityksen jälkeen. Selitykset ja ruutukaappaukset löytyvät varsinaisista luvuista.\nLaske sokki-indeksi konsolissa. Tallenna seuraavaksi arvot nimillä ja käytä niitä laskussa.\n110 / 85\n\n#&gt; [1] 1.294118\nsyke &lt;- 110\nsystolinen &lt;- 85\nsyke / systolinen\n\n#&gt; [1] 1.294118\nsykkeet &lt;- c(72, 88, 110, 95)\nmean(sykkeet)\n\n#&gt; [1] 91.25\nAvaa ohje Positronin Help-paneeliin.\n?mean",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Päivä 1 · Luennon koodiesimerkit</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Päivä 1 · Kaikki koodiesimerkit</span>"
     ]
   },
   {
     "objectID": "paiva1/koodiesimerkit.html#konsoli-ja-quarto",
     "href": "paiva1/koodiesimerkit.html#konsoli-ja-quarto",
-    "title": "Päivä 1 · Luennon koodiesimerkit",
+    "title": "Päivä 1 · Kaikki koodiesimerkit",
     "section": "",
     "text": "Kokeile itse · Koodisolu ja Preview\nTallenna sykearvo 110 ja systolinen paine 85 koodisoluun. Laske sokki-indeksi, kirjoita tuloksesta muistiinpano solun alle ja avaa Preview.\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\n\nsyke &lt;- 110\nsystolinen &lt;- 85\nsyke / systolinen",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Päivä 1 · Luennon koodiesimerkit</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Päivä 1 · Kaikki koodiesimerkit</span>"
     ]
   },
   {
     "objectID": "paiva1/koodiesimerkit.html#paketit-ja-aineisto",
     "href": "paiva1/koodiesimerkit.html#paketit-ja-aineisto",
-    "title": "Päivä 1 · Luennon koodiesimerkit",
+    "title": "Päivä 1 · Kaikki koodiesimerkit",
     "section": "Paketit ja aineisto",
     "text": "Paketit ja aineisto\nAja oman muistikirjasi valmistelusolu ennen esimerkkejä. Se lataa tidyverse-paketit ja luo muuttujan news NHSRdatasets-paketin synteettisestä aineistosta.\n\n# Synteettisen opetusaineiston valmistelu. Muokkaukset opetetaan päivänä 2.\nlibrary(tidyverse)\n\nnews &lt;- NHSRdatasets::synthetic_news_data |&gt;\n  mutate(\n    sex = factor(male, levels = 0:1,\n                 labels = c(\"Female\", \"Male\")),\n    oxygen = factor(sup, levels = 0:1,\n                    labels = c(\"Room air\", \"Oxygen\")),\n    avpu = factor(alert, levels = 0:3,\n                  labels = c(\"A\", \"V\", \"P\", \"U\")),\n    outcome = factor(died, levels = 0:1,\n                     labels = c(\"Survived\", \"Died\")),\n    risk = cut(NEWS, breaks = c(-Inf, 4, 6, Inf),\n               labels = c(\"Low (0-4)\", \"Medium (5-6)\",\n                          \"High (7+)\"))\n  ) |&gt;\n  select(age, sex, NEWS, risk, resp, sat, oxygen,\n         syst, dias, pulse, temp, avpu, died, outcome)\n\nTutki rivejä, sarakkeiden tyyppejä, tunnuslukuja ja ryhmäkokoja.\n\nnews\n\n#&gt; # A tibble: 1,000 × 14\n#&gt;      age sex     NEWS risk     resp   sat oxygen  syst  dias pulse  temp avpu \n#&gt;    &lt;int&gt; &lt;fct&gt;  &lt;int&gt; &lt;fct&gt;   &lt;int&gt; &lt;int&gt; &lt;fct&gt;  &lt;int&gt; &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;fct&gt;\n#&gt;  1    68 Female     3 Low (0…    26    96 Room …   150    98    78  36.8 A    \n#&gt;  2    94 Male       1 Low (0…    18    96 Room …   145    67    62  35   A    \n#&gt;  3    85 Female     0 Low (0…    18    96 Room …   169    69    54  36.2 A    \n#&gt;  4    44 Male       0 Low (0…    17    96 Room …   154   106    80  36.9 A    \n#&gt;  5    77 Female     1 Low (0…    20    95 Room …   122    67    62  36.4 A    \n#&gt;  6    58 Female     1 Low (0…    20    98 Room …   146   106    73  35.3 A    \n#&gt;  7    25 Female     4 Low (0…    12    99 Room …    65    42    72  35.6 A    \n#&gt;  8    69 Female     0 Low (0…    16    97 Room …   116    56    90  37.2 A    \n#&gt;  9    91 Female     1 Low (0…    16    99 Room …   162    72    60  35.5 A    \n#&gt; 10    70 Female     1 Low (0…    16    97 Room …   132    96    67  35.3 A    \n#&gt; # ℹ 990 more rows\n#&gt; # ℹ 2 more variables: died &lt;int&gt;, outcome &lt;fct&gt;\n\n\n\nglimpse(news)\n\n#&gt; Rows: 1,000\n#&gt; Columns: 14\n#&gt; $ age     &lt;int&gt; 68, 94, 85, 44, 77, 58, 25, 69, 91, 70, 87, 93, 61, 75, 97, …\n#&gt; $ sex     &lt;fct&gt; Female, Male, Female, Male, Female, Female, Female, Female, …\n#&gt; $ NEWS    &lt;int&gt; 3, 1, 0, 0, 1, 1, 4, 0, 1, 1, 7, 2, 5, 1, 1, 3, 1, 5, 0, 2, …\n#&gt; $ risk    &lt;fct&gt; Low (0-4), Low (0-4), Low (0-4), Low (0-4), Low (0-4), Low (…\n#&gt; $ resp    &lt;int&gt; 26, 18, 18, 17, 20, 20, 12, 16, 16, 16, 24, 16, 26, 12, 16, …\n#&gt; $ sat     &lt;int&gt; 96, 96, 96, 96, 95, 98, 99, 97, 99, 97, 87, 95, 96, 96, 98, …\n#&gt; $ oxygen  &lt;fct&gt; Room air, Room air, Room air, Room air, Room air, Room air, …\n#&gt; $ syst    &lt;int&gt; 150, 145, 169, 154, 122, 146, 65, 116, 162, 132, 110, 166, 1…\n#&gt; $ dias    &lt;int&gt; 98, 67, 69, 106, 67, 106, 42, 56, 72, 96, 85, 90, 78, 80, 72…\n#&gt; $ pulse   &lt;int&gt; 78, 62, 54, 80, 62, 73, 72, 90, 60, 67, 95, 87, 93, 65, 89, …\n#&gt; $ temp    &lt;dbl&gt; 36.8, 35.0, 36.2, 36.9, 36.4, 35.3, 35.6, 37.2, 35.5, 35.3, …\n#&gt; $ avpu    &lt;fct&gt; A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, …\n#&gt; $ died    &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, …\n#&gt; $ outcome &lt;fct&gt; Survived, Survived, Survived, Survived, Survived, Survived, …\n\n\n\nsummary(news)\n\n#&gt;       age             sex           NEWS                  risk    \n#&gt;  Min.   : 17.00   Female:524   Min.   : 0.000   Low (0-4)   :822  \n#&gt;  1st Qu.: 60.00   Male  :476   1st Qu.: 1.000   Medium (5-6):106  \n#&gt;  Median : 74.00                Median : 2.000   High (7+)   : 72  \n#&gt;  Mean   : 69.65                Mean   : 2.444                     \n#&gt;  3rd Qu.: 84.00                3rd Qu.: 4.000                     \n#&gt;  Max.   :102.00                Max.   :12.000                     \n#&gt;       resp           sat              oxygen         syst      \n#&gt;  Min.   :10.0   Min.   : 82.00   Room air:877   Min.   : 65.0  \n#&gt;  1st Qu.:16.0   1st Qu.: 95.00   Oxygen  :123   1st Qu.:118.0  \n#&gt;  Median :18.0   Median : 97.00                  Median :134.0  \n#&gt;  Mean   :18.4   Mean   : 96.38                  Mean   :135.7  \n#&gt;  3rd Qu.:20.0   3rd Qu.: 98.00                  3rd Qu.:150.0  \n#&gt;  Max.   :43.0   Max.   :100.00                  Max.   :220.0  \n#&gt;       dias            pulse            temp       avpu         died     \n#&gt;  Min.   : 17.00   Min.   : 40.0   Min.   :33.10   A:968   Min.   :0.00  \n#&gt;  1st Qu.: 63.00   1st Qu.: 70.0   1st Qu.:35.80   V:  3   1st Qu.:0.00  \n#&gt;  Median : 74.00   Median : 84.0   Median :36.20   P: 19   Median :0.00  \n#&gt;  Mean   : 74.63   Mean   : 85.8   Mean   :36.31   U: 10   Mean   :0.07  \n#&gt;  3rd Qu.: 84.00   3rd Qu.: 98.0   3rd Qu.:36.70           3rd Qu.:0.00  \n#&gt;  Max.   :124.00   Max.   :200.0   Max.   :40.20           Max.   :1.00  \n#&gt;      outcome   \n#&gt;  Survived:930  \n#&gt;  Died    : 70  \n#&gt;                \n#&gt;                \n#&gt;                \n#&gt; \n\n\n\ncount(news, risk)\n\n#&gt; # A tibble: 3 × 2\n#&gt;   risk             n\n#&gt;   &lt;fct&gt;        &lt;int&gt;\n#&gt; 1 Low (0-4)      822\n#&gt; 2 Medium (5-6)   106\n#&gt; 3 High (7+)       72\n\n\nAvaa aineisto Positronin taulukkonäkymään.\n\nView(news)\n\n\nKokeile itse · Tutustu aineistoon\nLaske luokkamuuttujat, selvitä lisähappea saaneiden määrä ja etsi ikäjakauman pienin ja suurin arvo.\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\n\nglimpse(news)\n\n#&gt; Rows: 1,000\n#&gt; Columns: 14\n#&gt; $ age     &lt;int&gt; 68, 94, 85, 44, 77, 58, 25, 69, 91, 70, 87, 93, 61, 75, 97, …\n#&gt; $ sex     &lt;fct&gt; Female, Male, Female, Male, Female, Female, Female, Female, …\n#&gt; $ NEWS    &lt;int&gt; 3, 1, 0, 0, 1, 1, 4, 0, 1, 1, 7, 2, 5, 1, 1, 3, 1, 5, 0, 2, …\n#&gt; $ risk    &lt;fct&gt; Low (0-4), Low (0-4), Low (0-4), Low (0-4), Low (0-4), Low (…\n#&gt; $ resp    &lt;int&gt; 26, 18, 18, 17, 20, 20, 12, 16, 16, 16, 24, 16, 26, 12, 16, …\n#&gt; $ sat     &lt;int&gt; 96, 96, 96, 96, 95, 98, 99, 97, 99, 97, 87, 95, 96, 96, 98, …\n#&gt; $ oxygen  &lt;fct&gt; Room air, Room air, Room air, Room air, Room air, Room air, …\n#&gt; $ syst    &lt;int&gt; 150, 145, 169, 154, 122, 146, 65, 116, 162, 132, 110, 166, 1…\n#&gt; $ dias    &lt;int&gt; 98, 67, 69, 106, 67, 106, 42, 56, 72, 96, 85, 90, 78, 80, 72…\n#&gt; $ pulse   &lt;int&gt; 78, 62, 54, 80, 62, 73, 72, 90, 60, 67, 95, 87, 93, 65, 89, …\n#&gt; $ temp    &lt;dbl&gt; 36.8, 35.0, 36.2, 36.9, 36.4, 35.3, 35.6, 37.2, 35.5, 35.3, …\n#&gt; $ avpu    &lt;fct&gt; A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, A, …\n#&gt; $ died    &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, …\n#&gt; $ outcome &lt;fct&gt; Survived, Survived, Survived, Survived, Survived, Survived, …\n\ncount(news, oxygen)\n\n#&gt; # A tibble: 2 × 2\n#&gt;   oxygen       n\n#&gt;   &lt;fct&gt;    &lt;int&gt;\n#&gt; 1 Room air   877\n#&gt; 2 Oxygen     123\n\nsummary(news$age)\n\n#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n#&gt;   17.00   60.00   74.00   69.65   84.00  102.00\n\n\nAineistossa on viisi luokkamuuttujaa. Lisähappea sai 123 potilasta. Iät ovat 17–102 vuotta.",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Päivä 1 · Luennon koodiesimerkit</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Päivä 1 · Kaikki koodiesimerkit</span>"
     ]
   },
   {
     "objectID": "paiva1/koodiesimerkit.html#ensimmäinen-hajontakuva",
     "href": "paiva1/koodiesimerkit.html#ensimmäinen-hajontakuva",
-    "title": "Päivä 1 · Luennon koodiesimerkit",
+    "title": "Päivä 1 · Kaikki koodiesimerkit",
     "section": "Ensimmäinen hajontakuva",
     "text": "Ensimmäinen hajontakuva\nAineisto. Kerro ggplot2:lle, mistä aineistosta kuva piirretään.\n\nggplot(data = news)\n\n\n\n\n\n\n\n\nAkselit. Liitä ikä x-akselille ja systolinen verenpaine y-akselille.\n\nggplot(data = news, aes(x = age, y = syst))\n\n\n\n\n\n\n\n\nPisteet. Lisää geom_point(). Lyhyemmässä muodossa argumenttien nimet voi jättää pois.\n\nggplot(data = news, aes(x = age, y = syst)) +\n  geom_point()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, syst)) +\n  geom_point()\n\n\nKokeile itse · Vaihda y-akselin muuttuja\nPiirrä ikä ja systolinen verenpaine. Vaihda sitten y-akselille syke.\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\n\nggplot(news, aes(age, pulse)) +\n  geom_point()",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Päivä 1 · Luennon koodiesimerkit</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Päivä 1 · Kaikki koodiesimerkit</span>"
     ]
   },
   {
     "objectID": "paiva1/koodiesimerkit.html#väri-läpinäkyvyys-ja-suora",
     "href": "paiva1/koodiesimerkit.html#väri-läpinäkyvyys-ja-suora",
-    "title": "Päivä 1 · Luennon koodiesimerkit",
+    "title": "Päivä 1 · Kaikki koodiesimerkit",
     "section": "Väri, läpinäkyvyys ja suora",
     "text": "Väri, läpinäkyvyys ja suora\nVäritä pisteet muuttujan mukaan tai anna kaikille sama väri. Säädä läpinäkyvyyttä ja vertaa tasoitettua käyrää suoraan.\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, syst, colour = NEWS)) +\n  geom_point()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, syst)) +\n  geom_point(colour = \"steelblue\")\n\n\nggplot(\n  news,\n  aes(age, syst, colour = \"steelblue\")\n) +\n  geom_point()\n\n\nggplot(news, aes(age, syst)) +\n  geom_point(\n    colour = \"steelblue\",\n    alpha = 0.3\n  )\n\n\nggplot(news, aes(age, syst)) +\n  geom_point() +\n  geom_smooth()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, syst)) +\n  geom_point() +\n  geom_smooth(method = \"lm\")\n\n\n\n\n\n\n\n\n\nLisäesimerkit · Ryhmittely ja zoomaus\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  geom_smooth(method = \"lm\")\n\n\nggplot(news, aes(age, syst)) +\n  geom_point(aes(colour = sex)) +\n  geom_smooth(method = \"lm\")\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, syst)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  coord_cartesian(ylim = c(100, 150))\n\n\nggplot(news, aes(age, syst)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  ylim(100, 150)\n\n\n\n\n\n\n\n\n\n\nKokeile itse · Tehtävä 1\nPiirrä ikä ja syke hajontakuvana. Väritä pisteet lisähapen (oxygen) mukaan.\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\n\nggplot(news, aes(age, pulse, colour = oxygen)) +\n  geom_point()",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Päivä 1 · Luennon koodiesimerkit</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Päivä 1 · Kaikki koodiesimerkit</span>"
     ]
   },
   {
     "objectID": "paiva1/koodiesimerkit.html#jakaumat",
     "href": "paiva1/koodiesimerkit.html#jakaumat",
-    "title": "Päivä 1 · Luennon koodiesimerkit",
+    "title": "Päivä 1 · Kaikki koodiesimerkit",
     "section": "Jakaumat",
     "text": "Jakaumat\nSäädä histogrammin pylvään leveyttä ja vertaile ryhmiä. Tiheyskuvaaja näyttää jakauman tasoitettuna.\n\nggplot(news, aes(age)) +\n  geom_histogram()\n\n\nggplot(news, aes(age)) +\n  geom_histogram(binwidth = 5)\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age)) +\n  geom_histogram(binwidth = 5, colour = \"white\")\n\n\nggplot(news, aes(age, fill = sex)) +\n  geom_histogram(binwidth = 5, colour = \"white\")\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, fill = sex)) +\n  geom_density()\n\n\nggplot(news, aes(age, fill = sex)) +\n  geom_density(alpha = 0.4)\n\n\n\n\n\n\n\n\n\nKokeile itse · Tehtävä 2\nPiirrä diastolinen verenpaine (dias) histogrammina. Aseta pylväiden leveydeksi 5 mmHg.\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\n\nggplot(news, aes(dias)) +\n  geom_histogram(binwidth = 5)",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Päivä 1 · Luennon koodiesimerkit</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Päivä 1 · Kaikki koodiesimerkit</span>"
     ]
   },
   {
     "objectID": "paiva1/koodiesimerkit.html#lukumäärät-ja-osuudet",
     "href": "paiva1/koodiesimerkit.html#lukumäärät-ja-osuudet",
-    "title": "Päivä 1 · Luennon koodiesimerkit",
+    "title": "Päivä 1 · Kaikki koodiesimerkit",
     "section": "Lukumäärät ja osuudet",
     "text": "Lukumäärät ja osuudet\ngeom_bar() laskee ryhmien lukumäärät. Valinnalla position = \"fill\" kunkin pylvään kokonaiskorkeus on yksi.\n\nggplot(news, aes(oxygen)) +\n  geom_bar()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(oxygen, colour = outcome)) +\n  geom_bar()\n\n\nggplot(news, aes(oxygen, fill = outcome)) +\n  geom_bar()\n\n\nggplot(news, aes(oxygen, fill = outcome)) +\n  geom_bar(position = \"fill\")\n\n\n\n\n\n\n\n\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"fill\")\n\n\n\n\n\n\n\n\nRinnakkaiset pylväät ovat lisäesimerkki.\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"dodge\")",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Päivä 1 · Luennon koodiesimerkit</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Päivä 1 · Kaikki koodiesimerkit</span>"
     ]
   },
   {
     "objectID": "paiva1/koodiesimerkit.html#laatikkokuviot",
     "href": "paiva1/koodiesimerkit.html#laatikkokuviot",
-    "title": "Päivä 1 · Luennon koodiesimerkit",
+    "title": "Päivä 1 · Kaikki koodiesimerkit",
     "section": "Laatikkokuviot",
     "text": "Laatikkokuviot\nVertaa sykkeen jakaumaa eri ryhmissä. Lisää yksittäiset havainnot ja tarkista ryhmäkoot.\n\nggplot(news, aes(outcome, pulse)) +\n  geom_boxplot()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(risk, pulse)) +\n  geom_boxplot()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(avpu, pulse)) +\n  geom_boxplot()\n\n\nggplot(news, aes(avpu, pulse)) +\n  geom_boxplot() +\n  geom_jitter(width = 0.2, height = 0)\n\n\n\n\n\n\n\n\n\ncount(news, avpu)\n\n#&gt; # A tibble: 4 × 2\n#&gt;   avpu      n\n#&gt;   &lt;fct&gt; &lt;int&gt;\n#&gt; 1 A       968\n#&gt; 2 V         3\n#&gt; 3 P        19\n#&gt; 4 U        10\n\n\n\nKokeile itse · Tehtävä 3\nPiirrä lämpötila (temp) NEWS-ryhmittäin (risk) laatikkokuviona.\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\n\nggplot(news, aes(risk, temp)) +\n  geom_boxplot()\n\n\n\n\n\n\n\n\n\n\n\n\n\nKokeile itse · Tehtävä 4\nPiirrä kuolleiden osuus tajunnantason (avpu) mukaan. Tarkista, kuinka monesta havainnosta V-ryhmän osuus on laskettu.\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\n\nggplot(news, aes(avpu, fill = outcome)) +\n  geom_bar(position = \"fill\")\n\n\n\n\n\n\n\n\n\nnews |&gt;\n  filter(avpu == \"V\") |&gt;\n  count(outcome)\n\n#&gt; # A tibble: 2 × 2\n#&gt;   outcome      n\n#&gt;   &lt;fct&gt;    &lt;int&gt;\n#&gt; 1 Survived     2\n#&gt; 2 Died         1\n\n\nV-ryhmässä kuoli yksi kolmesta.",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Päivä 1 · Luennon koodiesimerkit</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Päivä 1 · Kaikki koodiesimerkit</span>"
     ]
   },
   {
     "objectID": "paiva1/koodiesimerkit.html#lisäesimerkit-muoto-koko-osuus-ja-paneelit",
     "href": "paiva1/koodiesimerkit.html#lisäesimerkit-muoto-koko-osuus-ja-paneelit",
-    "title": "Päivä 1 · Luennon koodiesimerkit",
+    "title": "Päivä 1 · Kaikki koodiesimerkit",
     "section": "Lisäesimerkit · Muoto, koko, osuus ja paneelit",
     "text": "Lisäesimerkit · Muoto, koko, osuus ja paneelit\nKokeile pisteiden siirtämistä, muotoa ja kokoa. Piirrä kuolleiden osuutta kuvaava käyrä tai jaa havaintoja paneeleihin.\n\nggplot(news, aes(resp, sat)) +\n  geom_point()\n\n\nggplot(news, aes(resp, sat)) +\n  geom_jitter()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(resp, sat, shape = oxygen)) +\n  geom_jitter()\n\n\nggplot(news, aes(pulse, syst,\n                 colour = outcome,\n                 size = NEWS)) +\n  geom_point(alpha = 0.5)\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, died)) +\n  geom_point() +\n  geom_smooth()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, syst)) +\n  geom_point() +\n  facet_wrap(vars(risk))",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Päivä 1 · Luennon koodiesimerkit</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Päivä 1 · Kaikki koodiesimerkit</span>"
     ]
   },
   {
     "objectID": "paiva1/koodiesimerkit.html#viimeistely-ja-tallennus",
     "href": "paiva1/koodiesimerkit.html#viimeistely-ja-tallennus",
-    "title": "Päivä 1 · Luennon koodiesimerkit",
+    "title": "Päivä 1 · Kaikki koodiesimerkit",
     "section": "Viimeistely ja tallennus",
     "text": "Viimeistely ja tallennus\nLisää akselien nimet, otsikko ja lähde. Vaihda teema ja aja tallennuskomento omassa Positron-istunnossasi heti kuvaajan piirtämisen jälkeen.\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  geom_smooth(method = \"lm\")\n\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  labs(\n    x = \"Age (years)\",\n    y = \"Systolic blood pressure (mmHg)\"\n  )\n\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  labs(\n    x = \"Age (years)\",\n    y = \"Systolic blood pressure (mmHg)\",\n    colour = \"Sex\",\n    title = \"Age and systolic blood pressure\",\n    subtitle = \"Synthetic hospital data\",\n    caption = \"Source: NHSRdatasets\"\n  )\n\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  labs(\n    x = \"Age (years)\",\n    y = \"Systolic blood pressure (mmHg)\",\n    colour = \"Sex\",\n    title = \"Age and systolic blood pressure\",\n    subtitle = \"Synthetic hospital data\",\n    caption = \"Source: NHSRdatasets\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nggsave(\n  \"age_syst.png\",\n  width = 7, height = 5, dpi = 300\n)\n\n\nKokeile itse · Tehtävä 5\nPiirrä ikäjakauma eloonjääneille ja kuolleille tiheyskuvaajana. Lisää otsikko ja akselien nimet, vaihda teema ja tallenna kuva.\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\n\nggplot(news, aes(age, fill = outcome)) +\n  geom_density(alpha = 0.4) +\n  labs(\n    x = \"Age (years)\",\n    y = \"Density\",\n    fill = \"Outcome\",\n    title = \"Age distribution by outcome\",\n    subtitle = \"Synthetic teaching data\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nggsave(\n  \"age_distribution.png\",\n  width = 7, height = 5, dpi = 300\n)\n\n\n\n\n\n\nLisäesimerkit · Värit\n\nggplot(news, aes(age, syst, colour = sex)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  labs(\n    x = \"Age (years)\",\n    y = \"Systolic blood pressure (mmHg)\",\n    colour = \"Sex\",\n    title = \"Age and systolic blood pressure\",\n    subtitle = \"Synthetic hospital data\",\n    caption = \"Source: NHSRdatasets\"\n  ) +\n  theme_minimal() +\n  scale_colour_manual(\n    values = c(\n      Female = \"#E69F00\",\n      Male = \"#0072B2\"\n    )\n  )\n\n\n\n\n\n\n\n\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"fill\") +\n  labs(y = \"Proportion\") +\n  scale_fill_brewer(palette = \"Set2\")\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, syst, colour = NEWS)) +\n  geom_point() +\n  scale_colour_viridis_c()",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Päivä 1 · Luennon koodiesimerkit</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Päivä 1 · Kaikki koodiesimerkit</span>"
+    ]
+  },
+  {
+    "objectID": "paiva1/koodiesimerkit.html#jatkovideon-koodiesimerkit",
+    "href": "paiva1/koodiesimerkit.html#jatkovideon-koodiesimerkit",
+    "title": "Päivä 1 · Kaikki koodiesimerkit",
+    "section": "Jatkovideon koodiesimerkit",
+    "text": "Jatkovideon koodiesimerkit\nNämä esimerkit syventävät pylväskuvaajia, paneeleita, akseleita, värejä, teemoja ja kuvan tallennusta (Päivä 1, Osa 3 · jatkovideo). Selitykset ovat luvuissa Jakaumat ja ryhmät ja Viimeistely ja tallennus.\n\nPylväät ja suunta\n\nrisk_pulse &lt;- tibble(\n  risk = factor(\n    c(\"Low (0-4)\", \"Medium (5-6)\", \"High (7+)\"),\n    levels = c(\"Low (0-4)\", \"Medium (5-6)\", \"High (7+)\")\n  ),\n  median_pulse = c(81.0, 95.5, 104.0)\n)\n\nggplot(risk_pulse, aes(x = risk, y = median_pulse)) +\n  geom_col() +\n  labs(x = \"NEWS risk group\", y = \"Median heart rate (bpm)\")\n\n\n\n\n\n\n\n\n\nggplot(news, aes(x = risk, y = pulse)) +\n  geom_boxplot() +\n  coord_flip() +\n  labs(x = \"NEWS risk group\", y = \"Heart rate (bpm)\")\n\n\n\n\n\n\n\n\n\n\nPaneelit\n\nggplot(news, aes(age)) +\n  geom_histogram(binwidth = 10, colour = \"white\", fill = \"#0072B2\") +\n  facet_wrap(vars(risk), scales = \"free_y\") +\n  labs(x = \"Age (years)\", y = \"Patients\")\n\n\n\n\n\n\n\n\n\nggplot(news, aes(pulse, syst)) +\n  geom_point(alpha = 0.35) +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  facet_grid(rows = vars(oxygen), cols = vars(outcome)) +\n  labs(x = \"Heart rate (bpm)\", y = \"Systolic BP (mmHg)\")\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, syst)) +\n  geom_point() +\n  facet_grid(\n    rows = vars(sex),\n    cols = vars(oxygen)\n  )\n\n\n\n\n\n\n\n\n\n\nAkselit ja värit\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"fill\") +\n  scale_y_continuous(\n    breaks = seq(0, 1, by = 0.25),\n    labels = scales::percent\n  ) +\n  labs(x = \"NEWS risk group\", y = \"Share of patients\", fill = \"Outcome\")\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, syst)) +\n  geom_point(alpha = 0.4) +\n  scale_x_continuous(breaks = seq(20, 100, by = 20)) +\n  scale_y_continuous(breaks = seq(60, 220, by = 20)) +\n  labs(x = \"Age (years)\", y = \"Systolic BP (mmHg)\")\n\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"fill\") +\n  scale_y_continuous(labels = scales::percent) +\n  scale_fill_manual(\n    values = c(\"Survived\" = \"#0072B2\", \"Died\" = \"#D55E00\")\n  ) +\n  labs(x = \"NEWS risk group\", y = \"Share of patients\", fill = \"Outcome\") +\n  theme_bw()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(age, syst, linetype = oxygen)) +\n  geom_point(alpha = 0.12) +\n  geom_smooth(method = \"lm\", colour = \"black\", linewidth = 1.2, se = FALSE) +\n  labs(\n    x = \"Age (years)\",\n    y = \"Systolic BP (mmHg)\",\n    linetype = \"Oxygen\"\n  ) +\n  theme_classic()\n\n\n\n\n\n\n\n\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"fill\", colour = \"black\") +\n  scale_y_continuous(labels = scales::percent) +\n  scale_fill_grey(start = 0.85, end = 0.25) +\n  labs(x = \"NEWS risk group\", y = \"Share of patients\", fill = \"Outcome\") +\n  theme_classic()\n\n\n\nTeema, tallennus ja skimr\n\nggplot(news, aes(risk, fill = outcome)) +\n  geom_bar(position = \"fill\") +\n  labs(title = \"NEWS-riskiluokat\") +\n  theme_bw(base_size = 13) +                             # valkoinen pohjateema, perusfonttikoko 13 pt\n  theme(\n    legend.position = \"bottom\",                          # siirtää selitteen kuvaajan alapuolelle\n    axis.text.x = element_text(angle = 20, hjust = 1),   # kallistaa x-akselin tekstit 20°; hjust = 1 tasaa oikean reunan jakoviivaan\n    plot.title = element_text(face = \"bold\"),            # lihavoi kuvaajan pääotsikon\n    panel.grid.minor = element_blank()                   # poistaa ohuet apuruudukkoviivat\n  )\n\n\n\n\n\n\n\n\n\np_kuva &lt;- ggplot(news, aes(age, syst)) +  # tallennetaan yksinkertainen kuvaaja muuttujaan\n  geom_point() +\n  theme_bw()\n\nggsave(\n  \"figure1_ika_verenpaine.png\",  # tiedostonimi (pääte määrää muodon: .png, .pdf, .tiff)\n  plot = p_kuva,                 # mikä muuttujaan tallennettu kuvaaja tallennetaan\n  width = 16,                    # kuvan leveys\n  height = 10,                   # kuvan korkeus\n  units = \"cm\",                  # mittojen yksikkö (\"cm\", \"mm\" tai \"in\")\n  dpi = 300,                     # tarkkuus (300 dpi riittää yleensä värikuville)\n  bg = \"white\"                   # valkoinen tausta (estää läpinäkyvän taustan)\n)\n\nggsave(\n  \"figure1_ika_verenpaine.pdf\",  # .pdf-pääte tallentaa vektorikuvana\n  plot = p_kuva,                 # sama muuttujaan tallennettu kuvaaja\n  width = 16,                    # kuvan leveys\n  height = 10,                   # kuvan korkeus\n  units = \"cm\"                   # mittojen yksikkö\n)\n\n\nskimr::skim(news)\n\n\nData summary\n\n\nName\nnews\n\n\nNumber of rows\n1000\n\n\nNumber of columns\n14\n\n\n_______________________\n\n\n\nColumn type frequency:\n\n\n\nfactor\n5\n\n\nnumeric\n9\n\n\n________________________\n\n\n\nGroup variables\nNone\n\n\n\nVariable type: factor\n\n\n\n\n\n\n\n\n\n\n\nskim_variable\nn_missing\ncomplete_rate\nordered\nn_unique\ntop_counts\n\n\n\n\nsex\n0\n1\nFALSE\n2\nFem: 524, Mal: 476\n\n\nrisk\n0\n1\nFALSE\n3\nLow: 822, Med: 106, Hig: 72\n\n\noxygen\n0\n1\nFALSE\n2\nRoo: 877, Oxy: 123\n\n\navpu\n0\n1\nFALSE\n4\nA: 968, P: 19, U: 10, V: 3\n\n\noutcome\n0\n1\nFALSE\n2\nSur: 930, Die: 70\n\n\n\nVariable type: numeric\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nskim_variable\nn_missing\ncomplete_rate\nmean\nsd\np0\np25\np50\np75\np100\nhist\n\n\n\n\nage\n0\n1\n69.65\n18.33\n17.0\n60.0\n74.0\n84.0\n102.0\n▁▂▅▇▅\n\n\nNEWS\n0\n1\n2.44\n2.41\n0.0\n1.0\n2.0\n4.0\n12.0\n▇▂▂▁▁\n\n\nresp\n0\n1\n18.40\n4.12\n10.0\n16.0\n18.0\n20.0\n43.0\n▇▇▂▁▁\n\n\nsat\n0\n1\n96.38\n2.76\n82.0\n95.0\n97.0\n98.0\n100.0\n▁▁▁▆▇\n\n\nsyst\n0\n1\n135.69\n26.41\n65.0\n118.0\n134.0\n150.0\n220.0\n▁▆▇▂▁\n\n\ndias\n0\n1\n74.63\n15.76\n17.0\n63.0\n74.0\n84.0\n124.0\n▁▂▇▅▁\n\n\npulse\n0\n1\n85.80\n20.76\n40.0\n70.0\n84.0\n98.0\n200.0\n▅▇▂▁▁\n\n\ntemp\n0\n1\n36.31\n0.81\n33.1\n35.8\n36.2\n36.7\n40.2\n▁▃▇▁▁\n\n\ndied\n0\n1\n0.07\n0.26\n0.0\n0.0\n0.0\n0.0\n1.0\n▇▁▁▁▁",
+    "crumbs": [
+      "Päivä 1 · Työympäristö ja kuvaajat",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Päivä 1 · Kaikki koodiesimerkit</span>"
     ]
   },
   {
     "objectID": "paiva1/koodiesimerkit.html#arvaa-koodi",
     "href": "paiva1/koodiesimerkit.html#arvaa-koodi",
-    "title": "Päivä 1 · Luennon koodiesimerkit",
+    "title": "Päivä 1 · Kaikki koodiesimerkit",
     "section": "Arvaa koodi",
     "text": "Arvaa koodi\nKatso kuvaajaa ja mieti, millä koodilla tekisit sen. Avaa mallikoodi yrityksen jälkeen.\n\n1 · Ikäjakauma\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(age)) +\n  geom_histogram(binwidth = 10)\n\n\n\n\n\n2 · Tajunnantason luokat\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(avpu)) +\n  geom_bar()\n\n\n\n\n\n3 · Hengitystaajuus ja happisaturaatio\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(resp, sat)) +\n  geom_point(alpha = 0.2)\n\n\n\n\n\n4 · NEWS kuolleilla ja eloonjääneillä\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(outcome, NEWS)) +\n  geom_boxplot()\n\n\n\n\n\n5 · NEWS-ryhmät ja lisähappi\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(risk, fill = oxygen)) +\n  geom_bar()\n\n\n\n\n\n6 · Lämpötilan jakauma\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(temp, fill = outcome)) +\n  geom_density(alpha = 0.5)\n\n\n\n\n\n7 · Syke ja verenpaine\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(pulse, syst, colour = NEWS)) +\n  geom_point()\n\n\n\n\n\n8 · Saturaatio ilman lisähappea ja lisähapella\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(sat)) +\n  geom_bar() +\n  facet_wrap(vars(oxygen))\n\n\n\n\n\n9 · Ikä ja NEWS sukupuolittain\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(age, NEWS)) +\n  geom_jitter(alpha = 0.3) +\n  facet_wrap(vars(sex))\n\n\n\n\n\n10 · Viimeistelty kuva\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nHuomautusMallikoodi\n\n\n\n\n\nggplot(news, aes(NEWS, fill = outcome)) +\n  geom_bar() +\n  labs(\n    x = \"NEWS\",\n    y = \"Patients\",\n    fill = \"Outcome\"\n  ) +\n  theme_minimal()",
     "crumbs": [
       "Päivä 1 · Työympäristö ja kuvaajat",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Päivä 1 · Luennon koodiesimerkit</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Päivä 1 · Kaikki koodiesimerkit</span>"
     ]
   },
   {
@@ -288,7 +816,7 @@
     "text": "Seuraavien päivien luvut ilmestyvät tähän kirjaan sitä mukaa kuin opetus etenee. Osoite pysyy samana, joten tallenna se kirjanmerkiksi.\n\n\n\n\nAihe\n\n\n\n\nPäivä 2\nAineiston siivoaminen, muokkaaminen ja yhdistäminen\n\n\nPäivä 3\nAineiston kuvailu ja ryhmien vertailu\n\n\nPäivä 4\nUsean tekijän huomiointi ja logistinen regressio\n\n\nPäivä 5\nKoko analyysi alusta loppuun ja päivittyvä raportti\n\n\n\nSisältö on alustava ja tarkentuu kurssin edetessä.\nJokaiselle päivälle tulee oma aloitussivu, jolta lataat päivän muistikirjan. Uuden päivän tiedosto ei korvaa aiempia: paiva1.qmd, paiva2.qmd ja niin edelleen ovat samassa kurssikansiossa rinnakkain.",
     "crumbs": [
       "Seuraavat päivät",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Päivät 2–5</span>"
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Päivät 2–5</span>"
     ]
   },
   {
@@ -307,7 +835,7 @@
     "href": "lataukset.html#päivä-1",
     "title": "Liite A — Lataukset",
     "section": "",
-    "text": "paiva1.qmd: päivän muistikirja, jossa on valmiina otsikko, asetukset ja aineiston valmistelu",
+    "text": "paiva1.qmd: päivän muistikirja, jossa on valmiina otsikko, asetukset ja aineiston valmistelu\n\n\npaiva1-esimerkit.html: opetuksessa käydyt koodit ja tulokset, avautuu selaimessa\npaiva1-esimerkit.qmd: sama muokattavana Quarto-dokumenttina",
     "crumbs": [
       "Liitteet",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>Lataukset</span>"
@@ -340,7 +868,7 @@
     "href": "liitteet/nappaimet.html#koodin-kirjoittaminen-ja-ajaminen",
     "title": "Liite B — Näppäinoikotiet",
     "section": "",
-    "text": "Toiminto\nMac\nWindows\n\n\n\n\nAja rivi tai komento\nCmd + Enter\nCtrl + Enter\n\n\nAja koko solu\nCmd + Shift + Enter\nCtrl + Shift + Enter\n\n\nLisää R-solu\nCmd + Shift + I\nCtrl + Shift + I\n\n\nSijoitusnuoli &lt;-\nOption + miinus\nAlt + miinus\n\n\nPutki |&gt;\nCmd + Shift + M\nCtrl + Shift + M\n\n\nTäydennä nimi\nTab\nTab\n\n\nTallenna\nCmd + S\nCtrl + S\n\n\nTee dokumentista HTML-sivu (Preview)\nCmd + Shift + K\nCtrl + Shift + K",
+    "text": "Toiminto\nMac\nWindows\n\n\n\n\nAja rivi tai komento\nCmd + Enter\nCtrl + Enter\n\n\nAja koko solu\nCmd + Shift + Enter\nCtrl + Shift + Enter\n\n\nAja kaikki solut\nCmd + Option + R\nCtrl + Alt + R\n\n\nLisää R-solu\nCmd + Shift + I\nCtrl + Shift + I\n\n\nSijoitusnuoli &lt;-\nOption + miinus\nAlt + miinus\n\n\nPutki |&gt;\nCmd + Shift + M\nCtrl + Shift + M\n\n\nTäydennä nimi\nTab\nTab\n\n\nTallenna\nCmd + S\nCtrl + S\n\n\nTee dokumentista HTML-sivu (Preview)\nCmd + Shift + K\nCtrl + Shift + K",
     "crumbs": [
       "Liitteet",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>Näppäinoikotiet</span>"
@@ -373,7 +901,7 @@
     "href": "liitteet/virheet.html#yleisimmät-virheilmoitukset",
     "title": "Liite C — Kun koodi ei toimi",
     "section": "",
-    "text": "Ilmoitus\nSyy\nKorjaus\n\n\n\n\ncould not find function \"ggplot\"\nPakettia ei ole ladattu tässä istunnossa.\nAja library(tidyverse).\n\n\nobject 'news' not found\nAineistoa ei ole tehty, tai nimessä on kirjoitusvirhe.\nAja valmistelusolu. Tarkista isot ja pienet kirjaimet.\n\n\nthere is no package called 'tidyverse'\nPakettia ei ole asennettu.\nAja konsolissa install.packages(\"tidyverse\").\n\n\nCannot use + with a single argument\nPlus on rivin alussa.\nSiirrä plus edellisen rivin loppuun.\n\n\nunexpected symbol tai unexpected ')'\nPilkku, sulku tai lainausmerkki puuttuu tai on liikaa.\nTarkista virheilmoituksen osoittama rivi ja sitä edeltävä rivi.\n\n\nobject 'Age' not found\nSarakkeen nimi on kirjoitettu väärin.\nTarkista nimet: glimpse(news).",
+    "text": "Ilmoitus\nSyy\nKorjaus\n\n\n\n\ncould not find function \"ggplot\"\nPakettia ei ole ladattu tässä istunnossa.\nAja library(tidyverse).\n\n\nobject 'news' not found\nAineistoa ei ole tehty, tai nimessä on kirjoitusvirhe.\nAja valmistelusolu. Tarkista isot ja pienet kirjaimet.\n\n\nthere is no package called 'tidyverse' (tai 'skimr', 'patchwork')\nPakettia ei ole asennettu.\nAja konsolissa install.packages(\"tidyverse\") ja vaihda nimi tarvittaessa.\n\n\nCannot use + with a single argument\nPlus on rivin alussa.\nSiirrä plus edellisen rivin loppuun.\n\n\nunexpected symbol tai unexpected ')'\nPilkku, sulku tai lainausmerkki puuttuu tai on liikaa.\nTarkista virheilmoituksen osoittama rivi ja sitä edeltävä rivi.\n\n\nobject 'Age' not found\nSarakkeen nimi on kirjoitettu väärin.\nTarkista nimet: glimpse(news).\n\n\nobject 'pulse' not found kuvaajakoodissa, vaikka sarake on olemassa\nSarakkeen nimi on kirjoitettu aes()-funktion ulkopuolelle.\nKirjoita sarakkeet aes():n sisään: ggplot(news, aes(age, pulse)).\n\n\nunexpected '='\nYlimääräinen tai puuttuva merkki argumenttien välissä, esimerkiksi width = 0.2, = height.\nTarkista pilkut ja =-merkit virheilmoituksen osoittamalla rivillä.\n\n\nstat_count() must only have an x or y aesthetic\ngeom_bar() laskee rivit itse eikä hyväksy y-muuttujaa.\nKäytä valmiille luvuille geom_col().",
     "crumbs": [
       "Liitteet",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Kun koodi ei toimi</span>"
@@ -384,7 +912,7 @@
     "href": "liitteet/virheet.html#koodi-ei-anna-virhettä-mutta-tulos-on-outo",
     "title": "Liite C — Kun koodi ei toimi",
     "section": "Koodi ei anna virhettä, mutta tulos on outo",
-    "text": "Koodi ei anna virhettä, mutta tulos on outo\n\nKonsolissa näkyy + eikä &gt;. R odottaa komennolle jatkoa. Yleensä loppusulku tai lainausmerkki puuttuu. Keskeytä näppäimellä Esc tai Ctrl + C, korjaa ja aja uudelleen.\nKuva on tyhjä. Geometria puuttuu. Lisää esimerkiksi + geom_point().\nKaikki pisteet ovat samanvärisiä ja selitteessä lukee värin nimi. Kiinteä väri on kirjoitettu aes():n sisään. Siirrä se geometrian argumentiksi.\nSait liukuvärin, vaikka odotit erillisiä värejä. Muuttuja on luku eikä luokka.\nPreview ei onnistu, vaikka solut toimivat. Preview ajaa dokumentin alusta loppuun tyhjässä R-istunnossa. Tarkista, että library()-rivit ja aineiston valmistelu ovat dokumentin alussa.\nPreview pyytää pakettia rmarkdown. Aja konsolissa install.packages(\"rmarkdown\").",
+    "text": "Koodi ei anna virhettä, mutta tulos on outo\n\nKonsolissa näkyy + eikä &gt;. R odottaa komennolle jatkoa. Yleensä loppusulku tai lainausmerkki puuttuu. Napsauta konsolia ja keskeytä näppäimellä Esc (tai Ctrl + C), korjaa ja aja uudelleen.\nKuva on tyhjä. Geometria puuttuu. Lisää esimerkiksi + geom_point().\nKaikki pisteet ovat samanvärisiä ja selitteessä lukee värin nimi. Kiinteä väri on kirjoitettu aes():n sisään. Siirrä se geometrian argumentiksi.\nSait liukuvärin, vaikka odotit erillisiä värejä. Muuttuja on luku eikä luokka.\nPreview ei onnistu, vaikka solut toimivat. Preview ajaa dokumentin alusta loppuun tyhjässä R-istunnossa. Tarkista, että library()-rivit ja aineiston valmistelu ovat dokumentin alussa, äläkä jätä View()-komentoa ajettavaan soluun. Tarkista myös, ettei tiedoston alun YAML-otsakkeessa (---) ole ylimääräisiä välilyöntejä.\nPreview pyytää pakettia rmarkdown. Aja konsolissa install.packages(\"rmarkdown\").\nRajasit akselia ylim():llä ja suora muuttui. ylim() ja xlim() poistavat rajojen ulkopuoliset havainnot laskennasta (konsoliin tulee varoitus Removed … rows). Zoomaa coord_cartesian(ylim = ...)-funktiolla.",
     "crumbs": [
       "Liitteet",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Kun koodi ei toimi</span>"

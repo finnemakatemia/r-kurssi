@@ -8,6 +8,7 @@ Oikotiet ovat Positronin oletuksia suomalaisella näppäimistöllä. Samat toimi
 |----|----|----|
 | Aja rivi tai komento | Cmd + Enter | Ctrl + Enter |
 | Aja koko solu | Cmd + Shift + Enter | Ctrl + Shift + Enter |
+| Aja kaikki solut | Cmd + Option + R | Ctrl + Alt + R |
 | Lisää R-solu | Cmd + Shift + I | Ctrl + Shift + I |
 | Sijoitusnuoli `<-` | Option + miinus | Alt + miinus |
 | Putki `|>` | Cmd + Shift + M | Ctrl + Shift + M |

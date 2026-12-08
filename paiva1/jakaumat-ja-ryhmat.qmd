@@ -1,0 +1,433 @@
+---
+lightbox: true
+---
+
+# Jakaumat ja ryhmät {#jakaumat-ja-ryhmat}
+
+```{r}
+#| include: false
+# Synteettisen opetusaineiston valmistelu. Muokkaukset opetetaan päivänä 2.
+library(tidyverse)
+
+news <- NHSRdatasets::synthetic_news_data |>
+  mutate(
+    sex = factor(male, levels = 0:1,
+                 labels = c("Female", "Male")),
+    oxygen = factor(sup, levels = 0:1,
+                    labels = c("Room air", "Oxygen")),
+    avpu = factor(alert, levels = 0:3,
+                  labels = c("A", "V", "P", "U")),
+    outcome = factor(died, levels = 0:1,
+                     labels = c("Survived", "Died")),
+    risk = cut(NEWS, breaks = c(-Inf, 4, 6, Inf),
+               labels = c("Low (0-4)", "Medium (5-6)",
+                          "High (7+)"))
+  ) |>
+  select(age, sex, NEWS, risk, resp, sat, oxygen,
+         syst, dias, pulse, temp, avpu, died, outcome)
+options(width = 80)
+set.seed(2026)
+```
+
+::: {.tavoitteet}
+-   Opetellaan piirtämään yhden muuttujan jakauma histogrammina ja tiheyskuvaajana
+-   Harjoitellaan pylväskuvioiden ja laatikkokuvioiden tekemistä ryhmien vertailuun
+-   Opitaan jakamaan kuvaaja alakuvaajiin paneeleilla
+:::
+
+{{< kurssivideo paiva1-osa2 otsikko="Päivä 1, Osa 2: Jakaumat, pylväskuviot ja laatikkokuvio" kohdat="28:40–49:36" alku="1720" >}}
+
+## Yhden luvun jakauma
+
+{{< videokohta paiva1-osa2 kohdat="28:40–36:16" aihe="histogrammi ja tiheys" >}}
+
+Kysymys: minkä ikäisiä potilaat ovat?
+
+Histogrammiin annetaan vain yksi muuttuja (`x`-akseli). R jakaa arvot automaattisesti luokkaväleihin ja laskee y-akselille kunkin pylvään potilasmäärän itse:
+
+```{r}
+#| label: D1
+#| message: true
+ggplot(news, aes(age)) +
+  geom_histogram()
+```
+
+Konsolin viesti (`bins = 30`) muistuttaa, että pylväiden leveys kannattaa valita itse aineiston yksiköiden mukaan. Argumentti `binwidth` määrää yhden pylvään leveyden (tässä 5 vuotta), ja vaihtoehtoisesti `bins` määrää pylväiden lukumäärän (esimerkiksi `bins = 10`).
+
+```{r}
+#| label: D2
+ggplot(news, aes(age)) +
+  geom_histogram(binwidth = 5)
+```
+
+Valkoinen reunaviiva (`colour = "white"`) erottaa vierekkäiset pylväät selkeästi toisistaan:
+
+```{r}
+#| label: D3
+ggplot(news, aes(age)) +
+  geom_histogram(binwidth = 5, colour = "white")
+```
+
+### Jakauma ryhmittäin
+
+Pylvään sisävärin (täytön) määrää argumentti `fill`. Kun `fill` annetaan `aes()`-funktion sisällä luokkamuuttujalle, R pinoaa eri ryhmien pylväät päällekkäin:
+
+```{r}
+#| label: D4
+ggplot(news, aes(age, fill = sex)) +
+  geom_histogram(binwidth = 5, colour = "white")
+```
+
+Pinotusta histogrammista kahden ryhmän vertailu on hankalaa, koska ylemmän ryhmän pylväät alkavat eri korkeuksilta. **Tiheyskuvaaja** (`geom_density()`) piirtää kummankin ryhmän jakauman muodon tasoitettuna käyränä samalta nollatasolta alkaen:
+
+```{r}
+#| label: D5
+ggplot(news, aes(age, fill = sex)) +
+  geom_density()
+```
+
+Ilman läpinäkyvyyttä etummainen käyrä peittää taaemman. `alpha = 0.4` tekee molemmat näkyviksi:
+
+```{r}
+#| label: D6
+ggplot(news, aes(age, fill = sex)) +
+  geom_density(alpha = 0.4)
+```
+
+::: {.callout-warning title="Tiheyskuvaaja ei kerro ryhmän kokoa"}
+Jokaisen tiheyskäyrän alle jäävä pinta-ala on aina `1`, vaikka toisessa ryhmässä olisi 800 potilasta ja toisessa 80. Käytä histogrammia silloin, kun potilasmäärä on olennainen, ja tiheyskuvaajaa silloin, kun vertaat jakaumien muotoa ja sijaintia.
+:::
+
+::: {.harjoitus}
+Piirrä diastolisen verenpaineen (`dias`) jakauma histogrammina niin, että yhden pylvään leveys on 5 mmHg.
+
+::: {.callout-note collapse="true" title="Malliratkaisu"}
+```{r}
+#| label: T2
+ggplot(news, aes(dias)) +
+  geom_histogram(binwidth = 5)
+```
+:::
+:::
+
+## Lukumäärät, osuudet ja valmiit arvot
+
+{{< videokohta paiva1-osa2 kohdat="36:16–43:39" aihe="teemat ja pylväsdiagrammit" >}}
+
+::: {.callout-note title="Videon katsojalle"}
+Tässä videon jaksossa esitellään pylväskuvioiden lisäksi valmiit teemat (`theme_bw()`, `theme_minimal()` ym.). Kirjassa teemat ovat luvussa [Viimeistely ja tallennus](viimeistely.qmd#teemat).
+:::
+
+Kysymys: moniko potilas sai lisähappea?
+
+Luokkamuuttujan lukumäärät piirretään pylväskuviona funktiolla `geom_bar()`. Kuten histogrammissa, R laskee kunkin luokan rivimäärät itse, joten annat `aes()`-kutsuun vain `x`-muuttujan:
+
+```{r}
+#| label: E1
+ggplot(news, aes(oxygen)) +
+  geom_bar()
+```
+
+Lisätään toinen luokkamuuttuja värinä. Huomaa ero `colour`- ja `fill`-estetiikkojen välillä — `colour` värittää pylväästä vain ohuen reunaviivan:
+
+```{r}
+#| label: E2
+ggplot(news, aes(oxygen, colour = outcome)) +
+  geom_bar()
+```
+
+Kun vaihdat argumentiksi `fill`, koko pylväs värittyy:
+
+```{r}
+#| label: E3
+ggplot(news, aes(oxygen, fill = outcome)) +
+  geom_bar()
+```
+
+**Muistisääntö:** `colour` värittää **viivat ja pisteet**, `fill` värittää **pinnat** (pylväät, laatikot, tiheyskuvaajat).
+
+### Osuudet ja rinnakkaiset pylväät
+
+Kuoliko lisähappea saaneista suurempi osa? Pelkistä potilasmääristä sitä on vaikea verrata, koska ryhmät ovat erikokoisia. Argumentti `position = "fill"` skaalaa jokaisen pylvään saman korkuiseksi (`1.00` = 100 %), jolloin värit näyttävät suoraan osuudet:
+
+```{r}
+#| label: E4
+ggplot(news, aes(oxygen, fill = outcome)) +
+  geom_bar(position = "fill")
+```
+
+Lisähappea saaneista kuoli suurempi osa. Se ei kuitenkaan tarkoita, että lisähappi olisi kuoleman syy: lisähappea annetaan potilaille, jotka ovat valmiiksi kriittisemmin sairaita. **Yhteys ei ole syy.** Huomaa myös, että y-akselin nimenä on yhä `count`, asteikko on desimaaleina `0.00–1.00` ja oletusvärit näyttävät eloonjääneet punaisella ja kuolleet turkoosilla — nämä kaikki korjataan [viimeistelyluvussa](viimeistely.qmd).
+
+Sama vertailu NEWS-riskiryhmittäin:
+
+```{r}
+#| label: E5
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "fill")
+```
+
+{{< kurssivideo paiva1-osa3 otsikko="Päivä 1, Osa 3 (jatkovideo): pylväät, kääntäminen ja paneelit" kohdat="00:00–07:09" alku="0" >}}
+
+{{< videokohta paiva1-osa3 kohdat="00:00–00:40" aihe="position = dodge" >}}
+
+Jos haluat verrata ryhmien lukumääriä rinnakkain pinon sijaan, käytä arvoa `position = "dodge"`:
+
+```{r}
+#| label: E6
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "dodge")
+```
+
+### `geom_bar()` vs. `geom_col()`
+
+{{< videokohta paiva1-osa3 kohdat="00:40–01:20" aihe="geom_bar vs. geom_col" >}}
+
+Melkein jokainen törmää omassa tutkimuksessaan tilanteeseen, jossa pylvään korkeus on jo laskettu valmiiksi taulukkoon — esimerkiksi kunkin riskiryhmän mediaanisyke tai kuolleisuusprosentti. Jos yrität antaa `y`-muuttujan `geom_bar()`-funktiolle, R pysähtyy virheilmoitukseen, koska `geom_bar()` haluaa laskea rivimäärät itse.
+
+Silloin oikea funktio on **`geom_col()`**:
+
+-   **`geom_bar()`** laskee rivit itse (annat vain `x`).
+-   **`geom_col()`** piirtää taulukossa valmiina olevan `y`-arvon (annat sekä `x` että `y`).
+
+Alla olevassa esimerkissä luodaan ensin pieni yhteenvetotaulukko (yhteenvetotaulukoiden tekeminen opetellaan myöhemmin kurssilla) ja piirretään valmiit mediaanisykkeet `geom_col()`-funktiolla:
+
+```{r}
+#| label: K1
+risk_pulse <- tibble(
+  risk = factor(
+    c("Low (0-4)", "Medium (5-6)", "High (7+)"),
+    levels = c("Low (0-4)", "Medium (5-6)", "High (7+)")
+  ),
+  median_pulse = c(81.0, 95.5, 104.0)
+)
+
+ggplot(risk_pulse, aes(x = risk, y = median_pulse)) +
+  geom_col() +
+  labs(x = "NEWS risk group", y = "Median heart rate (bpm)")
+```
+
+### Vaakasuuntainen kuvaaja: `coord_flip()` tai `x`/`y`-vaihto
+
+{{< videokohta paiva1-osa3 kohdat="01:20–02:08" aihe="coord_flip()" >}}
+
+Kun luokkien nimet ovat pitkiä (esimerkiksi diagnooseja, hoitoyksiköitä tai lääkeryhmiä), pystysuuntaisen pylväskuvion x-akselin tekstit menevät helposti päällekkäin. Lisäämällä `+ coord_flip()` koko kuvaaja kääntyy vaakasuuntaiseksi palkkikuvioksi, ja tekstit pysyvät luettavina. Sama kääntö toimii pylväille, laatikkokuvioille ja viulukuvioille:
+
+```{r}
+#| label: K2
+ggplot(news, aes(x = risk, y = pulse)) +
+  geom_boxplot() +
+  coord_flip() +
+  labs(x = "NEWS risk group", y = "Heart rate (bpm)")
+```
+
+Nykyisessä `ggplot2`-versiossa (3.3+) saman vaakasuuntaisen kuvion saa lähes kaikissa yleisissä geomeissa (`geom_bar()`, `geom_col()`, `geom_boxplot()`, `geom_violin()`, `geom_histogram()`) myös yksinkertaisesti vaihtamalla `x`:n ja `y`:n paikkaa suoraan `aes()`-kutsussa — esimerkiksi `ggplot(news, aes(x = pulse, y = risk)) + geom_boxplot()`.
+
+Huomaa `coord_flip()`-funktiota käyttäessäsi, että `labs(x = ...)` nimeää kääntämisen jälkeen **pystyakselin** (koska se oli alkuperäinen `x`-muuttuja) ja `labs(y = ...)` vaaka-akselin. `coord_flip()` on silti hyvä tuntea vanhemmassa koodissa ja silloin, kun haluat kääntää monikerroksisen kuvaajan yhdellä rivillä.
+
+### Lisää kuvaajatyyppejä: geomigalleria
+
+{{< videokohta paiva1-osa3 kohdat="02:08–03:00" aihe="geomigalleria ja R Graph Gallery" >}}
+
+Kaikki `ggplot2`:n geometriat esimerkkeineen löydät virallisesta [geomigalleriasta (`ggplot2.tidyverse.org/reference/#geoms`)](https://ggplot2.tidyverse.org/reference/#geoms). Sivustolla [R Graph Gallery (`r-graph-gallery.com`)](https://r-graph-gallery.com) kuvaajat on ryhmitelty käyttötarkoituksen mukaan (jakauma, vertailu, osuudet, yhteys), ja jokaisen kuvan alla on valmis koodi, jota voi muokata omalle aineistolle.
+
+## Luku ryhmittäin: laatikkokuvio
+
+{{< videokohta paiva1-osa2 kohdat="43:39–49:36" aihe="laatikkokuvio ja jitter" >}}
+
+Kysymys: oliko kuolleilla korkeampi syke?
+
+**Laatikkokuvio** (*box plot*) tiivistää lukumuuttujan jakauman viiteen lukuun ja näyttää mahdolliset poikkeavat havainnot. Ennen kuin piirrät sellaisen R:llä, varmista että muistat, miten se rakentuu:
+
+![1. Laatikko kattaa keskimmäisen puolikkaan havainnoista (Q1–Q3). Paksu viiva laatikon sisällä on mediaani.](../kuvat/laatikkokuvio-3.png){fig-alt="Havainnot järjestettynä pienimmästä suurimpaan. Laatikko ulottuu alakvartiilista (Q1 = 120) yläkvartiiliin (Q3 = 149), ja mediaani (134) on merkitty viivalla."}
+
+Laatikon alareuna on alakvartiili (**Q1**, 25 %) ja yläreuna yläkvartiili (**Q3**, 75 %). Niiden väli on kvartiiliväli (**IQR** = Q3 − Q1), jonka sisällä on puolet kaikista potilaista.
+
+![2. Näin ggplot2 päättelee poikkeavat havainnot (1,5 × IQR laatikon reunoista).](../kuvat/laatikkokuvio-4.png){fig-alt="Laatikon molemmin puolin on katkoviiva etäisyydellä 1,5 kertaa kvartiiliväli laatikon reunasta. Rajojen ulkopuoliset havainnot on väritetty punaisiksi."}
+
+`ggplot2` laskee rajat 1,5 × IQR:n päähän laatikon reunoista. Esimerkissä IQR on `149 − 120 = 29`, joten rajat ovat `43,5`:n päässä: yläraja `192,5` ja alaraja `76,5`. Rajojen ulkopuoliset havainnot tulkitaan poikkeaviksi (*outliers*).
+
+![3. Valmis laatikkokuvio: laatikko, mediaani, viikset ja yksittäiset poikkeavat havainnot.](../kuvat/laatikkokuvio-6.png){fig-alt="Valmis laatikkokuvio: laatikko, mediaaniviiva, viikset ja kolme poikkeavaa havaintoa pisteinä."}
+
+Viikset (*whiskers*) ulottuvat äärimmäiseen havaintoon, joka on vielä rajojen sisällä (eivät siis suoraan rajaviivaan asti). Rajojen ulkopuoliset havainnot piirretään pisteinä. **Poikkeava ei automaattisesti tarkoita virheellistä:** arvo voi olla täysin todellinen kliininen löydös, se vain eroaa muusta joukosta.
+
+Laatikkokuviossa x-akselille annetaan luokka ja y-akselille luku:
+
+```{r}
+#| label: F1
+ggplot(news, aes(outcome, pulse)) +
+  geom_boxplot()
+```
+
+Sama sykejakauma NEWS-riskiryhmittäin:
+
+```{r}
+#| label: F2
+ggplot(news, aes(risk, pulse)) +
+  geom_boxplot()
+```
+
+Ja tajunnantason mukaan (**AVPU**: **A** = *Alert* / hereillä, **V** = *Voice* / reagoi puheeseen, **P** = *Pain* / reagoi kipuun, **U** = *Unresponsive* / ei reagoi):
+
+```{r}
+#| label: F3
+ggplot(news, aes(avpu, pulse)) +
+  geom_boxplot()
+```
+
+### Montako potilasta laatikon takana on?
+
+Laatikkokuvio näyttää päällepäin samanlaiselta, oli laatikon takana 3 tai 300 potilasta. Yksittäiset havainnot saa näkyviin kerrostamalla päälle `geom_jitter()`, joka siirtää pisteitä satunnaisesti hieman sivusuunnassa, jotta ne eivät kasaudu yhdeksi viivaksi:
+
+```{r}
+#| label: F4
+ggplot(news, aes(avpu, pulse)) +
+  geom_boxplot() +
+  geom_jitter(width = 0.2, height = 0)
+```
+
+Argumentti `width = 0.2` määrää sivusuuntaisen siirron leveyden. `height = 0` on tärkeä: se varmistaa, ettei pisteitä siirretä pystysuunnassa, jolloin y-akselin sykelukemat pysyvät täysin tarkkoina.
+
+Ryhmäkoot voi tarkistaa suoraan luvuista komennolla `count()`:
+
+```{r}
+count(news, avpu)
+```
+
+V-ryhmässä on vain **kolme potilasta**. Kolmesta potilaasta piirretty laatikko ei kerro todellisesta jakaumasta juuri mitään. **Tarkista ryhmäkoot aina** ennen kuin tulkitset ryhmien eroja.
+
+::: {.harjoitus}
+1.  Piirrä lämpötila (`temp`) NEWS-ryhmittäin (`risk`) laatikkokuviona.
+2.  Piirrä kuolleiden osuus tajunnantason (`avpu`) mukaan (`position = "fill"`). Arvioi, voiko V-luokan osuuteen luottaa.
+
+::: {.callout-note collapse="true" title="Malliratkaisu 1"}
+```{r}
+#| label: T3
+ggplot(news, aes(risk, temp)) +
+  geom_boxplot()
+```
+:::
+
+::: {.callout-note collapse="true" title="Malliratkaisu 2"}
+```{r}
+#| label: T4
+ggplot(news, aes(avpu, fill = outcome)) +
+  geom_bar(position = "fill")
+```
+
+V-luokassa on vain kolme potilasta. Yhden potilaan lopputulos muuttaa osuutta 33 prosenttiyksikköä, joten pelkästä pylväästä ei voi tehdä johtopäätöksiä.
+:::
+:::
+
+## Paneelit (fasetointi)
+
+{{< videokohta paiva1-osa3 kohdat="03:00–07:09" aihe="facet_wrap, free_y ja facet_grid" >}}
+
+**Fasetointi** jakaa saman kuvaajan automaattisesti rinnakkaisiin alakuviin (paneeleihin) luokittelevan muuttujan mukaan. Funktion sisällä oleva `vars()` tulee sanasta *variables*: sillä kerrotaan, minkä sarakkeen arvojen mukaan paneelit muodostetaan.
+
+### `facet_wrap()`: yhden muuttujan paneelit
+
+`facet_wrap()` käärii paneelit siististi riveille. Oletuksena kaikkien paneelien x- ja y-akselit ovat identtiset, mikä tekee ryhmien suorasta vertailusta reilua:
+
+```{r}
+#| label: I1
+ggplot(news, aes(age, syst)) +
+  geom_point() +
+  facet_wrap(vars(risk))
+```
+
+Jos ryhmäkoot eroavat toisistaan paljon (NEWS-riskiryhmissä Low 822, Medium 106 ja High 72 potilasta), pienen ryhmän histogrammi jää yhteisellä y-akselilla hyvin matalaksi:
+
+```{r}
+ggplot(news, aes(age)) +
+  geom_histogram(binwidth = 10, colour = "white", fill = "#0072B2") +
+  facet_wrap(vars(risk)) +
+  labs(x = "Age (years)", y = "Patients")
+```
+
+Parametri `scales = "free_y"` antaa kullekin paneelille oman y-asteikon, jolloin pienenkin ryhmän jakauman muoto tulee selvästi esiin. Vastaavasti voit käyttää arvoja `"free_x"` (vapaa x-akseli) tai `"free"` (molemmat akselit vapaat). Mainitse eri asteikot kuvatekstissä, jotta lukija ei vertaa pylväiden korkeuksia paneelien välillä.
+
+```{r}
+#| label: K3
+ggplot(news, aes(age)) +
+  geom_histogram(binwidth = 10, colour = "white", fill = "#0072B2") +
+  facet_wrap(vars(risk), scales = "free_y") +
+  labs(x = "Age (years)", y = "Patients")
+```
+
+### `facet_grid()`: kahden muuttujan ruudukko
+
+Kun haluat tutkia kliinistä kysymystä **kahden** luokittelevan muuttujan kaikissa yhdistelmissä — esimerkiksi laskeeko systolinen verenpaine sykkeen noustessa selvemmin lisähappea saaneilla ja kuolleilla potilailla — `facet_grid(rows = vars(...), cols = vars(...))` rakentaa selkeän rivit × sarakkeet -ruudukon:
+
+```{r}
+#| label: K3b
+ggplot(news, aes(pulse, syst)) +
+  geom_point(alpha = 0.35) +
+  geom_smooth(method = "lm", se = FALSE) +
+  facet_grid(rows = vars(oxygen), cols = vars(outcome)) +
+  labs(x = "Heart rate (bpm)", y = "Systolic BP (mmHg)")
+```
+
+## Syvemmälle
+
+::: {.video-merkinta .kirja-vain}
+📖 Vain oppikirjassa · Syventävät lisäesimerkit
+:::
+
+### Päällekkäiset pisteet kokonaislukumuuttujissa
+
+Hengitystaajuus (`resp`) ja happisaturaatio (`sat`) kirjataan kokonaislukuina. Vaikka aineistossa on 1 000 potilasta, tavallisessa hajontakuvassa pisteitä näkyy paljon vähemmän, koska kymmenet potilaat osuvat täsmälleen samaan pisteeseen:
+
+```{r}
+#| label: G1
+ggplot(news, aes(resp, sat)) +
+  geom_point()
+```
+
+`geom_jitter()` hajottaa päällekkäiset pisteet näkyviin:
+
+```{r}
+#| label: G2
+ggplot(news, aes(resp, sat)) +
+  geom_jitter()
+```
+
+Pisteen muodon (`shape`) voi sitoa luokkamuuttujaan, mikä auttaa erottamaan ryhmät myös ilman värejä:
+
+```{r}
+#| label: G3
+ggplot(news, aes(resp, sat, shape = oxygen)) +
+  geom_jitter()
+```
+
+### Kuolleiden osuus jatkuvan muuttujan mukaan (0/1-vaste)
+
+Sarake `died` on numeerinen muuttuja, jonka arvot ovat `0` (elossa) ja `1` (kuollut). Kun sen läpi piirretään tasoitettu käyrä, käyrä näyttää nopeasti arvioidun kuolleisuusosuuden eri ikäryhmissä:
+
+```{r}
+#| label: H2
+ggplot(news, aes(age, died)) +
+  geom_point() +
+  geom_smooth()
+```
+
+Tämä on kätevä tapa tutkia aineistoa silmämääräisesti, mutta pidä yksi tilastollinen varaus mielessä: oletustasoitus (`loess` / `gam`) ei tiedä, että todennäköisyyden täytyy pysyä välillä `0–1`, joten luottamusväli voi karata alle nollan. Varsinainen tilastollinen malli 0/1-vasteelle on **logistinen regressio**, joka opetellaan päivänä 4.
+
+## Yhteenveto
+
+| Mitä piirrät | Geometria |
+|----|----|
+| Yksi luku (jakauma) | `geom_histogram()`, `geom_density()` |
+| Yksi luokka (laskee rivit itse) | `geom_bar()` |
+| Valmiit yhteenvetoarvot (`x` ja `y`) | `geom_col()` |
+| Kaksi luokkaa (osuudet / rinnakkain) | `geom_bar(position = "fill")` / `position = "dodge"` |
+| Luku ryhmittäin | `geom_boxplot()` + `geom_jitter()` |
+| Kaksi lukua | `geom_point()`, `geom_smooth()` |
+
+-   `colour` värittää viivat ja pisteet, `fill` pinnat.
+-   Pitkät luokkanimet luetaan helpoiten vaakapalkkeina (`coord_flip()` tai vaihtamalla `x` ja `y`).
+-   `facet_wrap(vars(...))` ja `facet_grid(rows = vars(...), cols = vars(...))` jakavat kuvaajan paneeleihin.
+-   Tiheyskuvaaja näyttää muodon, ei potilasmäärää.
+-   Yhteys ei ole syy. Tarkista aina myös ryhmäkoot (`count()`).
+-   Uusia kuvaajatyyppejä ja valmista koodia löydät geomigalleriasta ja R Graph Gallerysta.
+
+<!-- Luotu automaattisesti kirjan lähteistä. Muutokset tehdään lähdetiedostoon. -->

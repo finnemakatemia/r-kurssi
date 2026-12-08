@@ -1,0 +1,257 @@
+---
+lightbox: true
+---
+
+# Työympäristö {#tyoymparisto}
+
+```{r}
+#| include: false
+options(width = 80)
+```
+
+::: {.tavoitteet}
+-   Tutustutaan Positronin käyttöliittymään ja keskeisiin paneeleihin
+-   Harjoitellaan R:n perusrakenteita: konsoli, muuttujat, vektorit ja funktiot
+-   Opetellaan käyttämään Quarto-muistikirjaa ja asentamaan R-paketteja
+:::
+
+{{< kurssivideo paiva1-osa1 otsikko="Päivä 1, Osa 1: Positron ja R-perusteet" kohdat="11:56–34:20 ja 45:48–1:02:37" alku="716" >}}
+
+## R ja Positron
+
+{{< videokohta paiva1-osa1 kohdat="11:56–16:32" aihe="R, CRAN ja Positron" >}}
+
+**R** on ohjelmointikieli ja samalla ohjelma, joka tekee tilastollisen laskennan ja piirtää kuvaajat. Se on ilmainen ja avoin, ja sitä laajennetaan paketeilla: CRAN-arkistossa on yli 25 000 pakettia. Koska R on tilastotieteilijöiden kehittämä, uudet tilastomenetelmät ilmestyvät usein ensimmäisenä R:ään. R pohjautuu vanhempaan S-kieleen, ja nimi tulee sen kehittäjien Ross Ihakan ja Robert Gentlemanin etunimistä.
+
+**Positron** on kehitysympäristö (*IDE*, Integrated Development Environment), jossa R:ää käytetään. R:ää voisi periaatteessa käyttää pelkällä tekstieditorilla ja komentorivillä, mutta Positron kokoaa koodin, tulokset, muuttujat ja kuvaajat yhteen ikkunaan.
+
+Hyvä muistisääntö on ajatella helikopteria: **R on moottori**, joka tekee laskennan, ja **Positron on ohjaamo**, josta moottoria ohjataan.
+
+![R on moottori ja Positron on ohjaamo.](../kuvat/moottori-ja-ohjaamo.jpg){fig-alt="Kuvitus helikopterin läpileikkauksesta, jossa moottori ja ohjaamo on korostettu." width="68%"}
+
+## Positronin käyttöliittymä
+
+{{< videokohta paiva1-osa1 kohdat="16:32–24:03" aihe="käyttöliittymä" >}}
+
+Kun avaat kurssikansiosi Positronissa (**File → Open Folder**) ja napsautat vasemman reunan **Explorer**-paneelista tiedoston `paiva1.qmd` auki, ikkuna jakautuu neljään pääalueeseen. Lisäksi oikeassa yläkulmassa näkyy, mikä R-versio on käytössä ja mikä kansio on auki:
+
+![Positronin käyttöliittymän viisi keskeistä osaa: 1) Editori, 2) Konsoli, 3) Muuttujat, 4) Kuvaajat ja 5) aktiivinen R-versio sekä avoin työkansio.](../kuvat/positron-nelja-aluetta.png){fig-alt="Positronin ikkuna, jossa paiva1.qmd on auki ja viisi aluetta on merkitty numeroilla: 1 Editori, 2 Konsoli, 3 Muuttujat, 4 Kuvaajat ja 5 R-versio ja työkansio oikeassa yläkulmassa."}
+
+1.  **Editori (keskellä ylhäällä, Explorer-paneelin oikealla puolella):** tähän kirjoitat ja tallennat pysyvän koodisi sekä muistiinpanosi (esimerkiksi `paiva1.qmd`).
+2.  **Konsoli (editorin alapuolella):** tässä R suorittaa koodin ja tulostaa vastaukset sekä mahdolliset virheilmoitukset. Kehotemerkki `>` alareunassa tarkoittaa, että R on valmis ottamaan vastaan seuraavan komennon.
+3.  **Muuttujat / *Variables* (oikealla ylhäällä, *Session*-välilehti):** näyttää kaikki arvot, vektorit ja aineistot, jotka ovat juuri nyt R:n muistissa. Saman paneelin yläreunassa ovat myös välilehdet **Help** (funktioiden ohjeet) ja **Viewer** (Quarto-esikatselu).
+4.  **Kuvaajat / *Plots* (oikealla alhaalla):** tänne piirtyvät kaikki tekemäsi `ggplot2`-kuvaajat. Voit selata aiempia kuvia nuolipainikkeilla (`←` `→`) ja avata kuvan isommaksi.
+5.  **R-versio ja työkansio (oikeassa yläkulmassa):** pallomerkki ja R:n versionumero (esim. `R 4.6.2`) kertovat, että R-istunto on käynnissä. Vieressä näkyy avoin työkansio — kansio, johon R tallentaa kuvat ja josta se etsii tiedostoja.
+
+::: {.callout-tip title="Avaa aina koko kurssikansio (File → Open Folder)"}
+Avaa Positronissa aina koko kurssikansio (**File → Open Folder**) yksittäisen tiedoston sijaan. Silloin oikeassa yläkulmassa näkyy kansion nimi, vasemmasta **Explorer**-paneelista näet kaikki kansion tiedostot ja oletuksena R tallentaa luotavat tiedostot valittuun kansioon.
+:::
+
+## Konsoli laskimena
+
+{{< videokohta paiva1-osa1 kohdat="24:03–34:20" aihe="muuttujat, vektorit ja funktiot" >}}
+
+Kokeillaan ensin R:ää suoraan konsolissa. Potilaan syke on 110/min ja systolinen verenpaine 85 mmHg. Sokki-indeksi on syke jaettuna systolisella paineella. Kirjoita lasku konsoliin `>`-merkin perään ja paina [Enter]{.avain}:
+
+```{r}
+#| label: R1
+110 / 85
+```
+
+R vastaa heti. Vastauksen alussa oleva `[1]` kertoo vain, että kyseessä on tuloksen ensimmäinen arvo (pidemmässä lukujonossa seuraavien rivien alussa olisi esimerkiksi `[15]`).
+
+## Arvo talteen nimellä ja *Variables*-paneeli
+
+Pelkän laskun tulos katoaa heti ruudulta, ellei sitä tallenneta muistiin. Arvo tallennetaan nimelle **sijoitusnuolella `<-`**, joka luetaan *"saa arvokseen"*:
+
+```{r}
+#| label: R2
+syke <- 110
+systolinen <- 85
+syke / systolinen
+```
+
+Kun ajat rivit, `syke` ja `systolinen` ilmestyvät oikean yläkulman **Variables**-paneeliin. Nyt voit käyttää nimiä uusissa laskuissa ilman, että lukuja tarvitsee kirjoittaa uudelleen. Muuttujan nimen saa valita vapaasti, kunhan se:
+
+-   alkaa kirjaimella (ei numerolla),
+-   ei sisällä välilyöntejä (käytä alaviivaa, esim. `sokki_indeksi`),
+-   muistaa kirjainkoon: R erottaa isot ja pienet kirjaimet (`Syke` ja `syke` ovat kaksi eri muuttujaa).
+
+::: {.callout-tip title="Pikanäppäin sijoitusnuolelle"}
+[Option]{.avain} + [-]{.avain} (Windows: [Alt]{.avain} + [-]{.avain}) kirjoittaa sijoitusnuolen ` <- ` välilyönteineen.
+:::
+
+![Muuttujat näkyvät oikean yläkulman Variables-paneelissa heti koodin ajon jälkeen. Kuvassa on kokeiltu hieman eri arvoja kuin tekstin esimerkeissä (`sykkeet <- c(50, 60, 70)` ja `verenpaine <- 110`). Editorissa koodisolun yläpuolella on **Run Cell** -painike, ja konsolissa näkyvät ajetut komennot tuloksineen. Punaisella merkitty roskakori tyhjentää vain R:n muistin, ei tiedostojasi.](../kuvat/positron-muuttujat-ja-konsoli.png){fig-alt="Positronin ikkuna, jossa koodisolu on ajettu: konsolissa näkyy mean(sykkeet) = 60, Variables-paneelissa näkyvät news, sykkeet ja verenpaine, ja paneelin oikean yläkulman roskakorikuvake on korostettu."}
+
+::: {.callout-note title="Mitä Variables-paneelin roskakoripainike tekee?"}
+Muuttujat-paneelin oikeassa yläkulmassa oleva roskakori (**Delete All Objects**) tyhjentää kaikki muuttujat ja ladatut aineistot R:n muistista — myös esimerkiksi `news`-aineiston. Kiintolevyllä olevat tiedostot, Quarto-dokumentin koodi sekä ladatut paketit (`library(...)`) säilyvät silti täysin ennallaan. Saat aineiston takaisin muistiin ajamalla dokumentin valmistelusolun uudelleen.
+:::
+
+## Monta arvoa, vektori ja funktio
+
+Yksittäisen luvun sijaan tutkimuksessa käsitellään yleensä kokonaisia lukusarjoja. Usean arvon sarja muodostetaan funktiolla `c()` (*combine* tai *concatenate*). Tällaista yksiulotteista arvosarjaa kutsutaan R:ssä **vektoriksi** — käytännössä myös potilastaulukon jokainen yksittäinen sarake on vektori.
+
+Vektorille voi laskea tunnuslukuja valmiilla funktioilla, kuten `mean()`:
+
+```{r}
+#| label: R3
+sykkeet <- c(72, 88, 110, 95)
+mean(sykkeet)
+```
+
+Kaikissa R:n funktioissa on sama yksinkertainen rakenne:
+
+``` r
+mean(sykkeet)
+# │    └─ argumentti: mille funktio tehdään (voit antaa useita pilkulla erotettuna)
+# └────── funktion nimi: mitä tehdään
+```
+
+::: {.callout-note title="Koodin kommentointi #-merkillä"}
+R-koodissa risuaitamerkki **`#`** aloittaa kommentin: R jättää kaiken `#`-merkin jälkeen saman rivin loppuun asti ajamatta. Kommentteja käytetään koodin selittämiseen itselle ja muille lukijoille — joko omalla rivillään tai koodirivin lopussa (esim. `mean(sykkeet) # laskee keskiarvon`).
+:::
+
+-   **Funktion nimi** kertoo, mitä tehdään (`mean`, `summary`, `ggplot`).
+-   **Sulut `()`** kertovat R:lle, että kyseessä on funktio. Ilman sulkuja R tulostaa funktion koodin eikä aja sitä.
+-   **Argumentit** sulkujen sisällä kertovat, mille datalle ja millä asetuksilla funktio ajetaan.
+
+Positron ehdottaa funktioiden ja muuttujien nimiä automaattisesti kirjoittaessasi. Voit hyväksyä ehdotuksen painamalla [Tab]{.avain} tai [Enter]{.avain} — näin vältät kirjoitusvirheet.
+
+## Ohjeen hakeminen ja kirjoitusvihjeet
+
+Funktioiden parametreja ei tarvitse opetella ulkoa. Positronissa on kolme nopeaa tapaa tarkistaa, mitä argumentteja funktio hyväksyy:
+
+1.  **Kysymysmerkki konsolissa:** kirjoita `?` ja funktion nimi ilman sulkuja (esim. `?mean`). Ohjesivu aukeaa oikean yläpaneelin **Help**-välilehdelle.
+2.  **Help-välilehti:** napsauta oikean yläpaneelin *Help*-välilehteä ja hae funktion nimellä.
+3.  **Automaattinen kirjoitusvihje:** kun kirjoitat funktion nimen ja avaavan sulun `(`, Positron näyttää heti ponnahdusikkunassa funktion argumentit ja lyhyen selityksen.
+
+```{r}
+#| label: R4
+#| eval: false
+?mean
+```
+
+![Kun kirjoitat `aes(`, Positron näyttää funktion argumentit ja kuvauksen ponnahdusikkunassa. Oikealla alhaalla Plots-paneelissa on viimeisin kuvaaja ja sen alla pienoiskuvat aiemmista kuvista. Vasemmalla alhaalla konsolin virheilmoitus `unexpected '='` johtuu kirjoitusvirheestä `0.2, = height`: ylimääräinen `=` pilkun jälkeen. Alin rivi on korjattu komento.](../kuvat/positron-ohje-ja-plots.png){fig-alt="Positronin ikkuna, jossa koodirivin yläpuolella näkyy aes(x, y, ...)-funktion ohjeikkuna, oikealla alhaalla Plots-paneelissa laatikkokuvio ja vasemmalla alhaalla konsolin punainen virheilmoitus."}
+
+Ohjesivut voivat aluksi tuntua teknisiltä. Rullaa suoraan ohjesivun loppuun kohtaan **Examples**. Valmiit koodiesimerkit ovat yleensä nopein tapa ymmärtää funktion käyttö.
+
+## Quarto-dokumentti: koodi ja muistiinpanot talteen
+
+{{< videokohta paiva1-osa1 kohdat="45:48–59:26" aihe="koodin ajaminen, oikotiet ja Quarto" >}}
+
+Konsoli on kuin laskimen näyttö: se unohtaa kaiken, kun suljet Positronin. Siksi kaikki säilytettävä koodi kirjoitetaan tiedostoon.
+
+R:ssä on kaksi yleistä tiedostomuotoa:
+
+-   **R-skripti (`.R`)** sisältää pelkkää koodia ja `#`-merkillä alkavia kommenttirivejä.
+-   **Quarto-dokumentti (`.qmd`)** yhdistää tavallisen tekstin, R-koodisolut ja niiden tulokset (taulukot ja kuvaajat) samaan tiedostoon. Siitä voi tuottaa yhdellä painalluksella siistin HTML-, Word- tai PDF-raportin.
+
+Quarto on R Markdownin seuraaja. Quarto-dokumentti on kuin Word-dokumentti, jossa tekstin välissä on taulukoiden ja kuvien lisäksi koodi, joka ne tuottaa. Kun dokumentti ajetaan uudelleen, tulokset ja kuvaajat päivittyvät. Esimerkiksi päivystyksen vuosikertomuksen voi kirjoittaa kerran ja ajaa joka vuosi päättyneen vuoden aineistolla: potilasmäärät, hoitoajat ja kuvaajat päivittyvät itsestään.
+
+Tällä kurssilla käytetään Quarto-dokumenttia (`paiva1.qmd`). Siinä on kolme osaa:
+
+1.  **YAML-otsake** tiedoston alussa kolmen viivan (`---`) välissä: otsikko, tekijä ja renderöintiasetukset.
+2.  **Teksti:** omat muistiinpanosi tavallisena tekstinä. Rivin alussa oleva `##` tekee alaotsikon.
+3.  **R-koodisolut:** koodi, joka on rivien ```` ```{r} ```` ja ```` ``` ```` välissä (kolme takahipsua, *backtick*). Solu lisätään helpoimmin pikanäppäimellä tai valikosta **Insert Code Cell**, joten merkkejä ei tarvitse kirjoittaa itse. Solun yläreunassa näkyy **Run Cell** -painike, joka ajaa solun koodin.
+
+::: {.callout-warning title="Välilyönnit R-koodissa vs. YAML-otsakkeessa"}
+R-koodissa välilyönnit ovat yleensä vapaita ja parantavat luettavuutta: operaattoreiden (`<-`, `=`, `+`) ja pilkkujen ympärille saa lisätä välilyöntejä ja pitkiä komentoja voi jakaa usealle riville. Varo vain, ettet katkaise muuttujan nimeä, lainausmerkeissä olevaa tekstiä tai sijoitusnuolta `<-` (esimerkiksi `x < - 5` tarkoittaa vertailua *"onko x pienempi kuin −5"*, ei sijoitusta).
+
+Sen sijaan Quarto-dokumentin alussa oleva **YAML-otsake** (`---`-viivojen välissä) on välilyönneille tarkka: pidä sisennykset ennallaan ja jätä välilyönti kaksoispisteen jälkeen (esim. `author: "Oma nimi"`), muuten dokumentin esikatselu voi keskeytyä virheeseen.
+:::
+
+### Text Editor vs. Quarto Visual Editor
+
+{{< videokohta paiva1-osa1 kohdat="59:26–1:02:37" aihe="Preview ja Visual Editor" >}}
+
+Positronissa voit muokata samaa `.qmd`-tiedostoa kahdessa eri tilassa. Tila vaihdetaan editorin oikeasta yläkulmasta valikosta, jossa lukee **Text Editor** tai **Quarto Visual Editor**:
+
+-   **Text Editor (lähdekooditila):** näet kaikki merkinnät suoraan tekstinä (`##`, ```` ```{r} ````). Tämä on varmin ja yleisin tapa koodaamiseen.
+-   **Quarto Visual Editor:** näyttää otsikot, lihavoinnit, taulukot ja tekstin muotoilupalkin samaan tapaan kuin Word, vaikka taustalla tiedosto pysyy edelleen tavallisena `.qmd`-tiedostona. Voit vaihtaa tilojen välillä milloin tahansa.
+
+![Editorin oikeasta yläkulmasta (1) voit vaihtaa Text Editorin ja Word-tyylisen Quarto Visual Editorin välillä. Visual Editorissa yläreunaan tulee tuttu muotoilupalkki (2).](../kuvat/positron-visual-editor.png){fig-alt="Positronin Quarto Visual Editor -näkymä, jossa yläoikean tilavalikko ja muotoilupalkki on merkitty numeroilla 1 ja 2."}
+
+### Koodin ajaminen ja Preview
+
+Solun voi ajaa solun yläpuolella olevasta **Run Cell** -painikkeesta. Yksittäisen rivin tai monirivisen komennon saa ajettua viemällä kursorin sille ja painamalla [Cmd]{.avain} + [Enter]{.avain}. Tärkeimmät näppäinoikotiet Positronissa:
+
+| Toiminto | Mac | Windows |
+|----|----|----|
+| Lisää uusi R-solu (*Insert Code Cell*) | [Cmd]{.avain} + [Shift]{.avain} + [I]{.avain} | [Ctrl]{.avain} + [Shift]{.avain} + [I]{.avain} |
+| Aja nykyinen rivi tai valinta | [Cmd]{.avain} + [Enter]{.avain} | [Ctrl]{.avain} + [Enter]{.avain} |
+| Aja koko koodisolu | [Cmd]{.avain} + [Shift]{.avain} + [Enter]{.avain} | [Ctrl]{.avain} + [Shift]{.avain} + [Enter]{.avain} |
+| Aja kaikki solut | [Cmd]{.avain} + [Option]{.avain} + [R]{.avain} | [Ctrl]{.avain} + [Alt]{.avain} + [R]{.avain} |
+| Tallenna tiedosto | [Cmd]{.avain} + [S]{.avain} | [Ctrl]{.avain} + [S]{.avain} |
+| Esikatsele valmis HTML-sivu (**Preview**) | [Cmd]{.avain} + [Shift]{.avain} + [K]{.avain} | [Ctrl]{.avain} + [Shift]{.avain} + [K]{.avain} |
+
+Kun painat editorin yläreunasta **Preview**, Quarto käynnistää uuden, tyhjän R-istunnon, ajaa kaikki dokumentin solut ylhäältä alas ja kokoaa tekstin, koodin ja kuvaajat valmiiksi HTML-sivuksi oikean puolen **Viewer**-paneeliin:
+
+![Preview-painike (1) renderöi Quarto-dokumentin puhtaassa istunnossa valmiiksi HTML-sivuksi oikean puolen Viewer-paneeliin (2).](../kuvat/positron-quarto-preview.png){fig-alt="Positronin ikkuna, jossa vasemmalla näkyy paiva1.qmd ja Preview-painike (1), ja oikealla Viewer-paneelissa valmiiksi renderöity HTML-sivu (2)."}
+
+Tästä seuraa tärkeä sääntö: **dokumentin on sisällettävä kaikki koodi, jota se tarvitsee** (myös `library()`-lataukset ja aineiston luonnin). Jos olet luonut muuttujan vain konsolissa, Preview ei löydä sitä. Vältä myös jättämästä interaktiivista `View()`-komentoa renderöitävään soluun, koska HTML-sivulla ei ole Positronin taulukkoikkunaa.
+
+::: {.harjoitus}
+1.  Avaa `paiva1.qmd` Positronissa. Jos et ole vielä ladannut sitä, hae se sivulta [Päivä 1: aloita tästä](index.qmd).
+2.  Kirjoita oma nimesi tiedoston alun riville `author:`.
+3.  Siirry otsikon *Ensimmäiset komennot* alle ja lisää uusi R-solu ([Cmd]{.avain} + [Shift]{.avain} + [I]{.avain} tai Windowsissa [Ctrl]{.avain} + [Shift]{.avain} + [I]{.avain}).
+4.  Kirjoita soluun sokki-indeksin lasku: tallenna syke 110 nimelle `syke` ja verenpaine 85 nimelle `systolinen`, ja jaa ne keskenään.
+5.  Aja solu (**Run Cell**), kirjoita solun alle lyhyt muistiinpano tuloksesta, tallenna ([Cmd]{.avain} + [S]{.avain} / [Ctrl]{.avain} + [S]{.avain}) ja kokeile **Preview**-painiketta.
+
+::: {.callout-note collapse="true" title="Malliratkaisu"}
+``` r
+syke <- 110
+systolinen <- 85
+syke / systolinen
+```
+:::
+:::
+
+## Paketit ja `::`-merkintä
+
+{{< videokohta paiva1-osa1 kohdat="34:20–45:48" aihe="paketit ladataan valmistelusolun yhteydessä" >}}
+
+Paketti on kokoelma valmiita funktioita (ja joskus myös harjoitusaineistoja). Pakettien käytössä on kaksi vaihetta, jotka menevät aluksi helposti sekaisin:
+
+1.  **Asennus** hakee paketin CRAN-arkistosta omalle koneellesi. Tämä tehdään **vain kerran**: `install.packages("tidyverse")`.
+2.  **Lataus** ottaa paketin käyttöön nykyiseen R-istuntoon. Tämä tehdään **joka kerta**, kun avaat Positronin tai kirjoitat uuden Quarto-dokumentin: `library(tidyverse)`.
+
+Vertaus puhelimeen toimii hyvin: sovellus ladataan sovelluskaupasta (CRAN) koneelle kerran, mutta se avataan aina kun sitä halutaan käyttää.
+
+```{r}
+#| label: P2
+#| message: true
+library(tidyverse)
+```
+
+Latauksen jälkeen konsoliin tulostuu lista ladatuista paketeista sekä muutama rivi otsikolla *Conflicts*. **Ne eivät ole virheitä.** Ne kertovat vain, että kahdessa eri paketissa sattuu olemaan samanniminen funktio (esimerkiksi `dplyr::filter()` korvaa R:n perusfunktion `stats::filter()`).
+
+### Yksittäisen funktion kutsuminen: `paketti::funktio()`
+
+Jos haluat käyttää varmasti tietyn paketin funktiota tai kutsua yhtä funktiota lataamatta koko pakettia `library()`-komennolla, kirjoita paketin nimi, kaksi kaksoispistettä ja funktion nimi, esimerkiksi `ggplot2::ggplot()` tai `skimr::skim(news)`. Paketin täytyy silti olla asennettuna koneelle, mutta sitä ei tarvitse ladata muistiin erikseen.
+
+**Tidyverse** on yhdeksän ydinpaketin kokonaisuus, joka on suunniteltu toimimaan samalla johdonmukaisella logiikalla. Yksi `library(tidyverse)` lataa tärkeimmät paketit kerralla:
+
+| Paketti | Tehtävä |
+|----|----|
+| `ggplot2` | kuvaajat |
+| `dplyr` | aineiston suodatus ja muokkaus |
+| `readr` | aineiston lukeminen tiedostoista (CSV ym.) |
+| `tidyr` | taulukon muodon muuttaminen |
+| `forcats` | luokkamuuttujien (*factor*) hallinta |
+| `stringr` | tekstin käsittely |
+| `lubridate` | päivämäärät ja kellonajat |
+| `tibble` | taulukkomuoto, jossa aineisto näytetään (`<tbl_df>`) |
+| `purrr` | saman toimenpiteen toistaminen monelle sarakkeelle tai tiedostolle |
+
+Päivänä 1 keskitytään `ggplot2`-pakettiin. Päivänä 2 tulevat tutuiksi `dplyr` ja `tidyr`.
+
+## Yhteenveto
+
+-   **R** tekee laskennan, **Positron** on ohjaamo (Editori, Konsoli, Muuttujat, Kuvaajat). Avaa aina koko kurssikansio (**File → Open Folder**).
+-   Muuttujat-paneelin **roskakori** tyhjentää vain R:n muistin, ei tiedostojasi.
+-   `<-` tallentaa arvon nimelle, `c()` yhdistää arvot vektoriksi.
+-   Funktio = nimi ja sulut (`mean(sykkeet)`). Ohje löytyy `?funktio`-komennolla, *Help*-paneelista tai kirjoitusvihjeestä.
+-   Säilytettävä koodi kirjoitetaan `.qmd`-dokumentin R-soluun; **Preview** ajaa dokumentin alusta loppuun puhtaassa istunnossa.
+-   Paketti asennetaan kerran (`install.packages()`) ja ladataan joka kerta (`library()`), tai yksittäistä funktiota kutsutaan muodossa `paketti::funktio()`.
+
+<!-- Luotu automaattisesti kirjan lähteistä. Muutokset tehdään lähdetiedostoon. -->

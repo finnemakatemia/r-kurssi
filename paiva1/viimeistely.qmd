@@ -1,0 +1,478 @@
+---
+lightbox: true
+---
+
+# Viimeistely ja tallennus {#viimeistely}
+
+```{r}
+#| include: false
+# Synteettisen opetusaineiston valmistelu. Muokkaukset opetetaan päivänä 2.
+library(tidyverse)
+
+news <- NHSRdatasets::synthetic_news_data |>
+  mutate(
+    sex = factor(male, levels = 0:1,
+                 labels = c("Female", "Male")),
+    oxygen = factor(sup, levels = 0:1,
+                    labels = c("Room air", "Oxygen")),
+    avpu = factor(alert, levels = 0:3,
+                  labels = c("A", "V", "P", "U")),
+    outcome = factor(died, levels = 0:1,
+                     labels = c("Survived", "Died")),
+    risk = cut(NEWS, breaks = c(-Inf, 4, 6, Inf),
+               labels = c("Low (0-4)", "Medium (5-6)",
+                          "High (7+)"))
+  ) |>
+  select(age, sex, NEWS, risk, resp, sat, oxygen,
+         syst, dias, pulse, temp, avpu, died, outcome)
+options(width = 80)
+```
+
+::: {.tavoitteet}
+-   Viimeistellään kuvaajan otsikot, akselien nimet ja asteikot julkaisukuntoon
+-   Tutustutaan värien, palettien, mustavalkokuvien ja teemojen muokkaamiseen
+-   Opetellaan tallentamaan julkaisulaatuinen kuvatiedosto
+:::
+
+{{< kurssivideo paiva1-osa2 otsikko="Päivä 1, Osa 2: Kuvaajan viimeistely — labs(), pohjateema ja tallennus" kohdat="49:36–57:13" alku="2976" >}}
+
+## Lähtökuva
+
+{{< videokohta paiva1-osa2 kohdat="49:36–57:13" aihe="labs(), teema ja ggsave()" >}}
+
+Tähän asti kuvaajat on tehty nopeasti itseä varten aineiston tutkimiseen. Nyt kuvaajasta rakennetaan askel askeleelta julkaisukelpoinen lehtikuva. Lähtökohtana on tuttu hajontakuva, jossa väri tulee sukupuolesta ja kummallekin ryhmälle on oma regressiosuora:
+
+```{r}
+#| label: J1
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+```
+
+## Tekstit: `labs()`
+
+Oletuksena akselien nimet ovat suoraan aineiston sarakkeiden nimiä (`age`, `syst`), joista puuttuvat yksiköt. Funktio `labs()` (*labels*) vaihtaa tekstit kerralla siisteiksi.
+
+```{r}
+#| label: J2
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(
+    x = "Age (years)",
+    y = "Systolic blood pressure (mmHg)"
+  )
+```
+
+Sama `labs()`-funktio hoitaa myös otsikon (`title`), alaotsikon (`subtitle`), lähdemerkinnän (`caption`) ja selitteen otsikon. Selitteen otsikko annetaan sen estetiikan nimellä, josta selite syntyi. Tässä se on `colour`, pylväskuvioissa ja tiheyskuvaajissa yleensä `fill`:
+
+```{r}
+#| label: J3
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(
+    x = "Age (years)",
+    y = "Systolic blood pressure (mmHg)",
+    colour = "Sex",
+    title = "Age and systolic blood pressure",
+    subtitle = "Synthetic hospital data",
+    caption = "Source: NHSRdatasets"
+  )
+```
+
+Kun argumentteja on useita, kannattaa kirjoittaa kukin omalle rivilleen, jotta koodia on helpompi lukea ja muokata myöhemmin.
+
+---
+
+{{< kurssivideo paiva1-osa3 otsikko="Päivä 1, Osa 3 (jatkovideo): Asteikot, värit, paletit, teemat ja ggsave()" kohdat="07:09–25:26" alku="429" >}}
+
+## Asteikkofunktioiden logiikka: `scale_<estetiikka>_<tyyppi>()`
+
+{{< videokohta paiva1-osa3 kohdat="07:09–07:58" aihe="asteikkojen logiikka" >}}
+
+Kaikki asteikko- ja värifunktiot noudattavat samaa kolmiosaista nimeämiskaavaa:
+
+``` r
+scale_<estetiikka>_<tyyppi>()
+```
+
+![Kaikki `scale_*()`-funktiot rakentuvat samalla logiikalla: ensin valitaan estetiikka (`x`, `y`, `fill`, `colour`) ja sitten menetelmä (`continuous`, `manual`, `brewer`, `viridis_c`, `grey`).](../kuvat/scale-logiikka.png){fig-alt="Kaavio scale_<estetiikka>_<tyyppi>()-rakenteesta: estetiikkavaihtoehdot x, y, fill, colour ja tyyppivaihtoehdot continuous, manual, brewer, viridis_c, grey sekä esimerkki scale_y_-komennosta ja pylväskuviosta."}
+
+-   **Estetiikka:** mihin kuvaajan osaan vaikutetaan — esimerkiksi `x`, `y`, `colour` tai `fill`.
+-   **Tyyppi / menetelmä:** miten arvoja muokataan — esimerkiksi `continuous` (jatkuva luku), `manual` (omat arvot), `brewer` (ColorBrewer-paletti), `viridis_c` (jatkuva viridis) tai `grey` (harmaasävyt).
+
+Kun tämän ymmärtää, funktiot hahmottaa suoraan nimestä:
+
+-   `scale_y_continuous()` → muokkaa jatkuvaa `y`-akselia
+-   `scale_fill_manual()` → asettaa omat värit `fill`-estetiikalle (pinnat)
+-   `scale_colour_viridis_c()` → antaa jatkuvan viridis-paletin `colour`-estetiikalle (pisteet ja viivat)
+
+## Akselien numerovälit ja prosentit
+
+{{< videokohta paiva1-osa3 kohdat="07:58–10:02" aihe="akselit ja prosentit" >}}
+
+Edellisessä luvussa huomattiin, että `geom_bar(position = "fill")` jätti y-akselin asteikon desimaaleiksi `0.00–1.00` ja nimeksi `count`. Molemmat korjataan yhdistämällä `scale_y_continuous()` ja `labs()`:
+
+-   **`breaks`** määrää, mihin kohtiin akselin jakoviivat ja numerot piirretään. Esimerkiksi `seq(0, 1, by = 0.25)` luo sarjan nollasta yhteen `0.25` välein (`0, 0.25, 0.50, 0.75, 1.00`).
+-   **`labels = scales::percent`** muuttaa desimaaliosuudet automaattisesti prosenteiksi (`0%–100%`).
+
+```{r}
+#| label: K4
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "fill") +
+  scale_y_continuous(
+    breaks = seq(0, 1, by = 0.25),
+    labels = scales::percent
+  ) +
+  labs(x = "NEWS risk group", y = "Share of patients", fill = "Outcome")
+```
+
+Samalla tavalla `scale_x_continuous()` ja `scale_y_continuous()` siistivät jatkuvien muuttujien numerovälit esimerkiksi hajontakuvassa:
+
+```{r}
+#| label: K4b
+ggplot(news, aes(age, syst)) +
+  geom_point(alpha = 0.4) +
+  scale_x_continuous(breaks = seq(20, 100, by = 20)) +
+  scale_y_continuous(breaks = seq(60, 220, by = 20)) +
+  labs(x = "Age (years)", y = "Systolic BP (mmHg)")
+```
+
+Akselin rajaamisesta (zoomauksesta) on oma osionsa luvussa [Ensimmäinen kuvaaja](ensimmainen-kuvaaja.qmd#zoomaus).
+
+## Värit
+
+{{< videokohta paiva1-osa3 kohdat="11:49–13:43" aihe="nimi, HEX ja RGB" >}}
+
+Värin voi antaa R:lle kolmella tavalla:
+
+-   **nimellä:** `"steelblue"`, `"darkorange"`
+-   **HEX-koodilla** (esim. värivalitsimesta): `"#0072B2"`, `"#442e33"`
+-   **RGB-arvoilla** värivalitsimesta: `rgb(68, 46, 51, maxColorValue = 255)` — muista lisätä `maxColorValue = 255`, sillä oletuksena `rgb()` odottaa arvoja väliltä `0–1`.
+
+Mikä tahansa värivalitsin (selain, kuvankäsittelyohjelma, macOS:n *Digital Color Meter*) antaa saman HEX- tai RGB-koodin. Näin saat kuvaajaan esimerkiksi oman organisaatiosi tunnusvärin tai sävyn valokuvasta:
+
+![Värivalitsimella poimittu sävy. Samalla värillä on RGB-arvot R 68, G 46 ja B 51 sekä HEX-koodi `#442E33`.](../kuvat/varivalitsin.png){fig-alt="Photoshopin värivalitsin. Pipetillä on poimittu punaisen talon seinän tumma sävy. Kuvan alareunan apukortit suurentavat korostetut RGB-arvot 68, 46 ja 51 sekä HEX-koodin #442E33."}
+
+Poimitun värin voi antaa geometrialle kumpana tahansa koodina:
+
+``` r
+geom_col(fill = "#442e33")
+# sama väri RGB-arvoina:
+geom_col(fill = rgb(68, 46, 51, maxColorValue = 255))
+```
+
+Lisäksi voit käyttää **valmiita paletteja**, joissa värit on suunniteltu erottumaan hyvin toisistaan.
+
+Noin joka kahdennellatoista miehellä on puna-vihervärinäön poikkeama, joten punaisen ja vihreän yhdistelmä on huono valinta tieteellisiin kuviin. Muista myös estetiikka funktion nimessä: `scale_colour_...` vaikuttaa viivoihin ja pisteisiin, `scale_fill_...` täyttöpintoihin.
+
+### Omat värit nimetyllä vektorilla
+
+{{< videokohta paiva1-osa3 kohdat="13:43–14:48" aihe="scale_fill_manual()" >}}
+
+Oletuspylväskuvassa `ggplot2` väritti eloonjääneet hälytyspunaisella ja kuolleet rauhoittavan turkoosilla. Omat värit lukitaan luokkiin funktioilla `scale_fill_manual()` tai `scale_colour_manual()`.
+
+Parasta on antaa värit **nimettynä vektorina** (`"Luokan nimi" = "väri"`). Silloin väri pysyy aina varmasti oikeassa luokassa, vaikka aineiston tai faktoritasojen järjestys muuttuisi myöhemmin:
+
+```{r}
+#| label: K5
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "fill") +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_manual(
+    values = c("Survived" = "#0072B2", "Died" = "#D55E00")
+  ) +
+  labs(x = "NEWS risk group", y = "Share of patients", fill = "Outcome") +
+  theme_bw()
+```
+
+Sama periaate toimii piste- ja viivakuvaajissa funktiolla `scale_colour_manual()`:
+
+```{r}
+#| label: J6
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(
+    x = "Age (years)",
+    y = "Systolic blood pressure (mmHg)",
+    colour = "Sex",
+    title = "Age and systolic blood pressure",
+    subtitle = "Synthetic hospital data",
+    caption = "Source: NHSRdatasets"
+  ) +
+  theme_minimal() +
+  scale_colour_manual(
+    values = c(
+      Female = "#E69F00",
+      Male = "#0072B2"
+    )
+  )
+```
+
+### Valmiit värisokeaystävälliset paletit käyttötarkoituksen mukaan
+
+{{< videokohta paiva1-osa3 kohdat="14:48–18:56" aihe="RColorBrewer, värisokeat ja viridis" >}}
+
+Värikoodeja ei tarvitse keksiä itse. `ggplot2` asentaa mukanaan **`RColorBrewer`**-palettikirjaston, eikä erillistä `library(RColorBrewer)`-kutsua tarvita. Näet kaikki paletit suoraan Positronin *Plots*-paneelissa ajamalla konsolissa komennon:
+
+``` r
+# Kaikki paletit:
+RColorBrewer::display.brewer.all()
+
+# Vain värinäköystävälliset paletit:
+RColorBrewer::display.brewer.all(colorblindFriendly = TRUE)
+```
+
+Voit selata ja suodattaa samoja paletteja interaktiivisesti myös selaimessa:
+
+-   [ColorBrewer 2.0 (`colorbrewer2.org`)](https://colorbrewer2.org) — valitse luokkien määrä, muuttujan tyyppi ja *colorblind safe* / *print friendly*
+-   [ggplot2: ColorBrewer scales (`scale_brewer`)](https://ggplot2.tidyverse.org/reference/scale_brewer.html)
+
+Valitse paletti muuttujan tyypin mukaan ja ota se käyttöön yhdellä kerroksella (`scale_fill_brewer()` pinnoille, `scale_colour_brewer()` pisteille ja viivoille, `scale_colour_distiller()` jatkuville luvuille):
+
+1.  **Luokittelevat paletit (*qualitative*, ei järjestystä — esim. sukupuoli, diagnoosi):**
+    -   **Okabe–Ito** (2–8 ryhmää): yllä käytetyt `#0072B2`, `#E69F00` ja `#D55E00` tulevat tästä paletista. Saat värikoodit R:stä komennolla `palette.colors(palette = "Okabe-Ito")` — ensimmäinen arvo on musta, joten värilliset sävyt alkavat indeksistä 2 (`palette.colors(palette = "Okabe-Ito")[2:4]`).
+    -   **`RColorBrewer`**: `scale_fill_brewer(palette = "Dark2")` tai `"Set2"`.
+2.  **Järjestetyt paletit (*sequential*, matala → korkea — esim. riskiluokka, NEWS-pisteet):**
+    -   **`RColorBrewer`**: `scale_fill_brewer(palette = "YlOrRd")` tai `"Blues"`.
+    -   **`viridis`** sekä jatkuville muuttujille (`scale_colour_viridis_c()`) että luokille (`scale_fill_viridis_d()`): paletin vaaleus kasvaa tasaisesti, joten se toimii värisokeilla ja säilyy luettavana myös mustavalkotulosteessa.
+3.  **Kaksisuuntaiset paletit (*diverging*, poikkeama keskipisteestä — esim. lasku vs. nousu):**
+    -   **`RColorBrewer`**: `scale_colour_distiller(palette = "RdBu")` (jatkuva) tai `scale_fill_brewer(palette = "RdBu")` / `"BrBG"` (luokiteltu).
+
+```{r}
+#| label: J7
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "fill") +
+  labs(y = "Proportion") +
+  scale_fill_brewer(palette = "Set2")
+```
+
+```{r}
+#| label: J8
+ggplot(news, aes(age, syst, colour = NEWS)) +
+  geom_point() +
+  scale_colour_viridis_c()
+```
+
+### Mustavalkoiset julkaisukuvat
+
+{{< videokohta paiva1-osa3 kohdat="18:56–20:32" aihe="shape, linetype ja scale_fill_grey()" >}}
+
+Jos lehti painaa kuvat mustavalkoisina tai haluat kuvion pysyvän selkeänä myös mustavalkotulosteessa, käytä piste- ja viivakuvaajissa muotoa (`shape`), viivatyyppiä (`linetype`) tai harmaasävyjä (`scale_colour_grey()`), ja pylväissä täytön harmaasävyjä (`scale_fill_grey()`):
+
+```{r}
+#| label: K6
+ggplot(news, aes(age, syst, linetype = oxygen)) +
+  geom_point(alpha = 0.12) +
+  geom_smooth(method = "lm", colour = "black", linewidth = 1.2, se = FALSE) +
+  labs(
+    x = "Age (years)",
+    y = "Systolic BP (mmHg)",
+    linetype = "Oxygen"
+  ) +
+  theme_classic()
+```
+
+```{r}
+#| label: K6b
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "fill", colour = "black") +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_grey(start = 0.85, end = 0.25) +
+  labs(x = "NEWS risk group", y = "Share of patients", fill = "Outcome") +
+  theme_classic()
+```
+
+`scale_fill_grey()`-funktion parametrit `start` ja `end` kulkevat asteikolla **`0` = musta → `1` = valkoinen**: yllä `start = 0.85` antaa ensimmäiselle luokalle vaaleanharmaan ja `end = 0.25` viimeiselle tummanharmaan (väliin jäävät luokat jakautuvat tasaisesti). Piste- ja viivakuvaajille toimii vastaavasti `scale_colour_grey(start = 0.2, end = 0.7)`. Kaksoiskoodaus (esimerkiksi väri **ja** muoto tai viivatyyppi yhdessä) parantaa myös värillisten kuvien luettavuutta.
+
+## Teemat ja `theme()`-kerros {#teemat}
+
+{{< videokohta paiva1-osa3 kohdat="20:32–23:39" aihe="base_size ja theme()" >}}
+
+Teema muuttaa kuvaajan taustan, ruudukon ja fontit, mutta ei itse aineistoa. Teema lisätään yleensä viimeiseksi, ja sen vaihtaminen onnistuu vaihtamalla funktion nimi. Alla on sama kuva neljällä valmiilla teemalla:
+
+![Sama hajontakuva neljällä pohjateemalla: oletusteema `theme_grey()`, `theme_bw()`, `theme_minimal()` ja `theme_classic()`.](../kuvat/teemat-vertailu.png){fig-alt="Neljä samaa iän ja systolisen verenpaineen hajontakuvaa. theme_grey-kuvassa on harmaa tausta ja valkoinen ruudukko, theme_bw-kuvassa valkoinen tausta, ruudukko ja kehys, theme_minimal-kuvassa kevyt ruudukko ilman kehystä ja theme_classic-kuvassa pelkät akseliviivat ilman ruudukkoa."}
+
+Kuvaajan ulkoasu viimeistellään yleensä kahdessa vaiheessa:
+
+1.  **Valmis pohjateema** vaihtaa taustan, ruudukon ja perusfontit yhdellä rivillä:
+    -   `theme_bw()` vaihtaa harmaan taustan valkoiseksi ja säilyttää ruudukon.
+    -   `theme_classic()` poistaa ruudukon ja jättää pelkät selkeät akseliviivat (klassinen lääketieteen lehtien tyyli).
+    -   `theme_minimal()` pelkistää kehykset kevyellä ruudukolla.
+    -   Parametri **`base_size`** (esim. `theme_bw(base_size = 13)`) suurentaa tai pienentää kaikki kuvaajan tekstit kerralla samassa suhteessa.
+2.  **Yksityiskohtien säätö `theme()`-kerroksella:** voit säätää muun muassa selitteen paikan (`legend.position = "bottom"` tai `"none"`), x-akselin tekstien kallistuksen (`axis.text.x = element_text(angle = 20, hjust = 1)`, jossa `angle` kääntää tekstiä 20 astetta ja `hjust` määrää vaakatasauksen: `0` = vasen reuna, `0.5` = keskitetty, `1` = oikea reuna — arvolla `1` kallistetun tekstin oikea pää osuu jakoviivan kohdalle), otsikon lihavoinnin (`plot.title = element_text(face = "bold")`) ja apuruudukon poiston (`panel.grid.minor = element_blank()`).
+
+::: {.callout-tip title="Kaikkia theme()-parametreja ei tarvitse antaa"}
+Alla olevassa esimerkissä on mukana useita säätöjä kerralla, mutta käytännössä lisäät `theme()`-funktioon **vain ne kohdat, joita haluat muuttaa**. Usein pelkkä yksi rivi riittää:
+
+``` r
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  theme(legend.position = "bottom")
+```
+:::
+
+```{r}
+#| label: J4
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(
+    x = "Age (years)",
+    y = "Systolic blood pressure (mmHg)",
+    colour = "Sex",
+    title = "Age and systolic blood pressure",
+    subtitle = "Synthetic hospital data",
+    caption = "Source: NHSRdatasets"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#| label: K7
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "fill") +
+  labs(title = "NEWS-riskiluokat") +
+  theme_bw(base_size = 13) +                             # valkoinen pohjateema, perusfonttikoko 13 pt
+  theme(
+    legend.position = "bottom",                          # siirtää selitteen kuvaajan alapuolelle
+    axis.text.x = element_text(angle = 20, hjust = 1),   # kallistaa x-akselin tekstit 20°; hjust = 1 tasaa oikean reunan jakoviivaan
+    plot.title = element_text(face = "bold"),            # lihavoi kuvaajan pääotsikon
+    panel.grid.minor = element_blank()                   # poistaa ohuet apuruudukkoviivat
+  )
+```
+
+::: {.callout-important title="Järjestys ratkaisee"}
+Lisää omat `theme(...)`-säädöt aina valmiin pohjateeman (`theme_bw()`, `theme_minimal()` jne.) **jälkeen**. Jos pohjateema tulee perässä, se ylikirjoittaa omat `theme()`-säätösi.
+:::
+
+`theme()`-parametreja on kymmeniä, eikä niitä kannata opetella ulkoa. Löydät kaikki teemaosat ja valmiit pohjateemat `ggplot2`:n virallisesta dokumentaatiosta:
+
+-   [ggplot2: Modify components of a theme (`theme()`)](https://ggplot2.tidyverse.org/reference/theme.html)
+-   [ggplot2: Complete themes (`theme_bw()`, `theme_minimal()`, `theme_classic()` ym.)](https://ggplot2.tidyverse.org/reference/ggtheme.html)
+
+## Tallennus: `ggsave()` {#tallennus}
+
+{{< videokohta paiva1-osa3 kohdat="23:39–25:26" aihe="ggsave() ja vektoriformaatit" >}}
+
+Kun kuva on valmis, tallenna se aina `ggsave()`-funktiolla äläkä ota *Plots*-paneelista ruutukaappausta. Tiedoston pääte ratkaisee tiedostomuodon automaattisesti:
+
+-   **`.png`** — esitykset, Word ja verkkosivut (pikseligrafiikka)
+-   **`.pdf`** ja **`.eps`** — **vektorigrafiikka**, joka säilyy täysin terävänä millä tahansa suurennoksella (suosittu tieteellisten lehtien taittajilla)
+-   **`.tiff`** — monien lääketieteen lehtien vaatima korkean tarkkuuden pikselimuoto (lisää halutessasi `compression = "lzw"`, jotta tiedostokoko pysyy kohtuullisena)
+
+Eron pikselikuvan ja vektorikuvan välillä huomaa heti, kun kuvaa suurennetaan:
+
+![Sama ggplot2-kuva tallennettuna `.png`-pikselikuvana (vasemmalla) ja `.pdf`-vektorikuvana (oikealla) 7,5× suurennoksella. Vektoriteksti pysyy täysin terävänä millä tahansa suurennoksella.](../kuvat/png-vs-pdf-vektori.png){fig-alt="Rinnakkainen 7,5x suurennos samasta ggplot2-kuvasta: vasemmalla .png-kuvassa teksti Medium pikselöityy portaisesti, oikealla .pdf-vektorikuvassa sama teksti on täysin terävä."}
+
+Kaikkia parametreja ei tarvitse muistaa joka kerta. Lyhimmillään pelkkä tiedostonimi (ja halutessasi leveys, esim. `ggsave("kuva.png", width = 8)`) tallentaa viimeksi piirretyn kuvan työkansioosi. Tämä on Osassa 2 näytetty tapa:
+
+```{r}
+#| label: J5
+#| eval: false
+ggsave(
+  "age_syst.png",
+  width = 7, height = 5, dpi = 300
+)
+```
+
+Julkaisukuvaa viimeistellessä varmempi tapa on tallentaa valmis kuva ensin muuttujaan samalla sijoitusnuolella kuin luku (esimerkiksi `p_kuva <- ggplot(...)` — tallennettu kuvaaja ei piirry ruudulle heti, mutta sen voi antaa suoraan `ggsave()`-komennolle parametrilla `plot = p_kuva`). Samalla voit säätää mitat senttimetreinä (`units = "cm"`), tarkkuuden (`dpi = 300` riittää yleensä värikuville; tarkista lehden ohje, jos lehti vaatii viivakuville 600–1 000 dpi) ja valkoisen taustan (`bg = "white"`), jotta kuvaan ei jää läpinäkyvää taustaa:
+
+```{r}
+#| label: K9
+#| eval: false
+p_kuva <- ggplot(news, aes(age, syst)) +  # tallennetaan yksinkertainen kuvaaja muuttujaan
+  geom_point() +
+  theme_bw()
+
+ggsave(
+  "figure1_ika_verenpaine.png",  # tiedostonimi (pääte määrää muodon: .png, .pdf, .tiff)
+  plot = p_kuva,                 # mikä muuttujaan tallennettu kuvaaja tallennetaan
+  width = 16,                    # kuvan leveys
+  height = 10,                   # kuvan korkeus
+  units = "cm",                  # mittojen yksikkö ("cm", "mm" tai "in")
+  dpi = 300,                     # tarkkuus (300 dpi riittää yleensä värikuville)
+  bg = "white"                   # valkoinen tausta (estää läpinäkyvän taustan)
+)
+
+ggsave(
+  "figure1_ika_verenpaine.pdf",  # .pdf-pääte tallentaa vektorikuvana
+  plot = p_kuva,                 # sama muuttujaan tallennettu kuvaaja
+  width = 16,                    # kuvan leveys
+  height = 10,                   # kuvan korkeus
+  units = "cm"                   # mittojen yksikkö
+)
+```
+
+::: {.callout-note title="Sama nimi korvaa vanhan tiedoston"}
+`ggsave()` kirjoittaa saman nimisen tiedoston päälle kysymättä. Tämä on yleensä kätevää kuvaa hioessa, mutta käytä eri nimeä, jos haluat säilyttää aiemman version.
+:::
+
+::: {.harjoitus}
+1.  Piirrä ikäjakauma kuolleilla ja eloonjääneillä tiheyskuvaajana (`geom_density()`).
+2.  Lisää akselien nimet ja otsikko (`labs()`).
+3.  Vaihda pohjateema ja kokeile halutessasi omia värejä `scale_fill_manual()`-funktiolla.
+4.  Tallenna kuva `ggsave()`-komennolla.
+
+::: {.callout-tip collapse="true" title="Vihje"}
+Tiheyskuvaajassa ryhmät erotetaan argumentilla `fill`, joten selitteen nimi annetaan `labs()`-funktiossa myös nimellä `fill`.
+:::
+
+::: {.callout-note collapse="true" title="Malliratkaisu"}
+```{r}
+#| label: T5
+ggplot(news, aes(age, fill = outcome)) +
+  geom_density(alpha = 0.4) +
+  labs(
+    x = "Age (years)",
+    y = "Density",
+    fill = "Outcome",
+    title = "Age distribution by outcome",
+    subtitle = "Synthetic teaching data"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#| label: T5b
+#| eval: false
+ggsave(
+  "age_distribution.png",
+  width = 7, height = 5, dpi = 300
+)
+```
+:::
+:::
+
+## Resepti
+
+Jokainen julkaisukelpoinen kuvaaja syntyy samalla nelivaiheisella kaavalla:
+
+``` r
+p <- ggplot(aineisto, aes(x, y, fill = ryhmä)) +
+  geom_jotain() +
+  # scale_y_continuous(labels = scales::percent) +  # vain osuuksille (0–1)
+  scale_fill_manual(values = c("Ryhmä A" = "#0072B2", "Ryhmä B" = "#D55E00")) +
+  labs(...) +
+  theme_bw(base_size = 12) +
+  theme(legend.position = "bottom")
+
+ggsave("kuva1.png", plot = p, width = 16, height = 10, units = "cm", dpi = 300, bg = "white")
+```
+
+1.  Mitä aineistoa käytät?
+2.  Mikä muuttuja menee mihin estetiikkaan?
+3.  Millä geometrialla piirrät?
+4.  Asteikot, värit, tekstit, teema ja tallennus viimeisenä.
+
+## Yhteenveto
+
+-   `labs()` hoitaa kaikki kuvan tekstit — muista lisätä yksiköt.
+-   `scale_<estetiikka>_<tyyppi>()` on yhtenäinen logiikka sekä akseleille (`scale_y_continuous(breaks = ..., labels = scales::percent)`) että väreille.
+-   Anna omat värit nimetyllä vektorilla (`scale_fill_manual()`, `scale_colour_manual()`), suosi värisokeaystävällisiä paletteja (Okabe–Ito, ColorBrewer, `viridis`) ja muista mustavalkovaihtoehdot (`shape`, `linetype`, `scale_fill_grey()`).
+-   Aseta pohjateema (`theme_bw(base_size = ...)`) ensin ja vain tarvitsemasi `theme()`-säädöt sen jälkeen.
+-   Tallenna valmis kuva `ggsave()`-komennolla: `.png` esityksiin, `.pdf`/`.eps` vektorina julkaisuun.
+
+<!-- Luotu automaattisesti kirjan lähteistä. Muutokset tehdään lähdetiedostoon. -->

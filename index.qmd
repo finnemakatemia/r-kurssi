@@ -8,7 +8,7 @@ Tämä on kurssin *Käytännönläheinen R kliinikolle* opetusaineisto. Kurssi o
 
 Aiempaa ohjelmointikokemusta ei tarvita, mutta osallistujalla oletetaan olevan perusymmärrys tutkimuksen lukemisesta. Tavallisten kuvaajien tulkinnan tulisi olla tuttua, ja p-arvojen merkityksestä on hyvä olla käsitys.
 
-Kirjaan kootaan sama sisältö kuin lähiopetuksessa: selitykset, koodit, kuvaajat ja harjoitukset. Voit käyttää sitä kurssin aikana muistin tukena tai opiskella sen avulla itsenäisesti kurssin jälkeen.
+Kirja toimii sekä **itsenäisenä oppikirjana** että **kurssivideoiden rinnakkaismateriaalina**: se sisältää samat selitykset, ruutukaappaukset, koodiesimerkit, kuvaajat ja harjoitukset loogisessa etenemisjärjestyksessä. Voit opiskella suoraan oppikirjasta ilman videoita — tai katsoa ensin luvun alussa olevan videon, koodata mukana ja tarkistaa kirjasta koodit, käsitteet sekä videoiden ulkopuoliset lisäohjeet.
 
 ![Kurssin punainen lanka: raaka-aineistosta siistiksi aineistoksi, kuvaajaksi ja raportiksi.](kuvat/tutkimusputki.jpg){fig-alt="Kuvitus: neljä vaihetta vasemmalta oikealle. Sekava taulukko, siisti taulukko, kuvaaja ja valmis raportti."}
 
@@ -17,19 +17,19 @@ Kirjaan kootaan sama sisältö kuin lähiopetuksessa: selitykset, koodit, kuvaaj
 | | Aihe | Tila |
 |----|----|----|
 | Ennen kurssia | Asennukset ja ensimmäinen Quarto-dokumentti | [julkaistu](ennen-kurssia.qmd) |
-| Päivä 1 | Työympäristö ja kuvaajat (ggplot2) | [aloita tästä](paiva1/index.qmd) |
+| Päivä 1 | Työympäristö, aineisto ja kuvaajat (`ggplot2`) | [aloita tästä](paiva1/index.qmd) |
 | Päivä 2 | Aineiston siivoaminen, muokkaaminen ja yhdistäminen | tulossa |
 | Päivä 3 | Aineiston kuvailu ja ryhmien vertailu | tulossa |
 | Päivä 4 | Usean tekijän huomiointi ja logistinen regressio | tulossa |
 | Päivä 5 | Koko analyysi alusta loppuun ja päivittyvä raportti | tulossa |
 
-[Päivän 1 koodiesimerkit](paiva1/koodiesimerkit.qmd) ovat käytettävissä opetuksen aikana. Päivän ladattava koodi- ja tuloskooste julkaistaan opetuksen jälkeen. Luvut ja luentotallenteet lisätään myöhemmin. Päivien 2–5 sisältö on alustava ja tarkentuu kurssin edetessä.
+Päivän 1 oppikirjaluvut, koodiesimerkit ja harjoitukset muodostavat valmiin itseopiskelukokonaisuuden. Päivien 2–5 sisältö täydentyy kurssin edetessä.
 
 ## Näin käytät kirjaa
 
 -   **Kirjoita koodi itse.** Lukemalla tunnistat koodin, kirjoittamalla opit tuottamaan sitä. Kopioi vain silloin, kun teksti niin neuvoo.
 -   **Tee harjoitukset ennen ratkaisun avaamista.** Jokaisessa harjoituksessa on vihje ja malliratkaisu, jotka aukeavat klikkaamalla.
--   **Katso video, jos teksti ei riitä.** Lukujen alussa on luentotallenne, kun se on julkaistu.
+-   **Hyödynnä videomerkintöjä.** Kunkin luvun alussa ja osioissa kerrotaan selkeästi, mikä video ja mitkä aikakohdat vastaavat kyseistä tekstiä — näin videon katsoja hahmottaa heti, mitä osioita voi halutessaan silmäillä nopeammin ja mitkä tiedot löytyvät vain tekstistä.
 -   **Hae.** Sivupalkin hakukenttä etsii koko kirjasta, esimerkiksi funktion nimellä.
 
 ## Aineisto

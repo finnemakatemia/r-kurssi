@@ -1,0 +1,797 @@
+---
+title: "Päivä 1 · R-koodiesimerkit ja tulokset"
+author: "Anssi Saviluoto"
+lang: fi
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+    code-copy: true
+    code-tools: true
+    theme: cosmo
+execute:
+  echo: true
+  warning: false
+  message: false
+knitr:
+  opts_chunk:
+    fig.width: 6.5
+    fig.height: 4.2
+    dpi: 130
+---
+
+Esimerkit voi ajaa järjestyksessä puhtaassa R-istunnossa. Tarvitset paketit
+`tidyverse` ja `NHSRdatasets`. HTML sisältää valmiit tulokset; niiden lukeminen
+onnistuu selaimella ilman R:ää. Muokattavan lähdetiedoston pääte on `.qmd`.
+
+Aineisto on synteettistä opetusaineistoa. Koodauksissa oletetaan `male`: 0/1 =
+Female/Male ja `alert`: 0–3 = A/V/P/U, koska paketin dokumentaatio ei selitä
+niitä. NEWS-ryhmät ovat opetusesimerkki, eivät täydellinen kliininen riskiluokitus.
+Kuvaajien yhteydet eivät osoita syy-seuraussuhteita.
+
+```{r}
+#| include: false
+options(width = 85)
+set.seed(2026)
+```
+
+## Konsoli ja ensimmäiset komennot
+
+### R1 · R laskimena
+
+```{r esimerkki-R1}
+110 / 85
+```
+
+### R2 · Arvo talteen nimellä: sijoitus <-
+
+```{r esimerkki-R2}
+syke <- 110
+systolinen <- 85
+syke / systolinen
+```
+
+### R3 · Monta arvoa ja funktio
+
+```{r esimerkki-R3}
+sykkeet <- c(72, 88, 110, 95)
+mean(sykkeet)
+```
+
+### R4 · Ohje funktiolle
+
+Komento on mukana ajettavaksi Positronissa; sitä ei suoriteta HTML:n luonnissa.
+
+```{r esimerkki-R4}
+#| eval: false
+?mean
+```
+
+## Paketit ja synteettinen aineisto
+
+### P2 · Paketin lataus: joka istunnossa
+
+```{r esimerkki-P2}
+library(tidyverse)
+```
+
+### V0 · Aineiston valmistelu: aja tämä lohko kerran sellaisenaan
+
+```{r esimerkki-V0}
+news <- NHSRdatasets::synthetic_news_data |>
+  mutate(
+    sex = factor(male, levels = 0:1,
+                 labels = c("Female", "Male")),
+    oxygen = factor(sup, levels = 0:1,
+                    labels = c("Room air", "Oxygen")),
+    avpu = factor(alert, levels = 0:3,
+                  labels = c("A", "V", "P", "U")),
+    outcome = factor(died, levels = 0:1,
+                     labels = c("Survived", "Died")),
+    risk = cut(NEWS, breaks = c(-Inf, 4, 6, Inf),
+               labels = c("Low (0-4)", "Medium (5-6)",
+                          "High (7+)"))
+  ) |>
+  select(age, sex, NEWS, risk, resp, sat, oxygen,
+         syst, dias, pulse, temp, avpu, died, outcome)
+```
+
+### V1 · Tulosta aineisto
+
+```{r esimerkki-V1}
+news
+```
+
+### V2 · glimpse(): sarakkeet allekkain
+
+```{r esimerkki-V2}
+glimpse(news)
+```
+
+### V3 · summary(): tunnusluvut
+
+```{r esimerkki-V3}
+summary(news)
+```
+
+### V4 · count(): montako kussakin luokassa?
+
+```{r esimerkki-V4}
+count(news, risk)
+```
+
+### V5 · Taulukkonäkymä Positronissa
+
+Komento on mukana ajettavaksi Positronissa; sitä ei suoriteta HTML:n luonnissa.
+
+```{r esimerkki-V5}
+#| eval: false
+View(news)
+```
+
+### X1 · skimr: yhteenveto ja pienet histogrammit
+
+```{r esimerkki-X1}
+skimr::skim(news)
+```
+
+## Ensimmäinen hajontakuva
+
+### A1 · Data: tyhjä pohja
+
+```{r esimerkki-A1}
+ggplot(data = news)
+```
+
+### A2 · aes(): muuttujat akseleille
+
+```{r esimerkki-A2}
+ggplot(data = news, aes(x = age, y = syst))
+```
+
+### A3 · geom_point(): pisteet
+
+```{r esimerkki-A3}
+ggplot(data = news, aes(x = age, y = syst)) +
+  geom_point()
+```
+
+### A4 · Lyhyempi kirjoitustapa, sama kuva
+
+```{r esimerkki-A4}
+ggplot(news, aes(age, syst)) +
+  geom_point()
+```
+
+## Väri, läpinäkyvyys, suora ja zoomaus
+
+### B1 · Väri luokittelevan muuttujan mukaan
+
+```{r esimerkki-B1}
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point()
+```
+
+### B2 · Väri jatkuvan muuttujan mukaan: liukuväri
+
+```{r esimerkki-B2}
+ggplot(news, aes(age, syst, colour = NEWS)) +
+  geom_point()
+```
+
+### B3 · Kiinteä väri: aes():n ulkopuolelle
+
+```{r esimerkki-B3}
+ggplot(news, aes(age, syst)) +
+  geom_point(colour = "steelblue")
+```
+
+### B5 · alpha: läpinäkyvyys (pohja: B3)
+
+```{r esimerkki-B5}
+ggplot(news, aes(age, syst)) +
+  geom_point(
+    colour = "steelblue",
+    alpha = 0.3
+  )
+```
+
+### C1 · geom_smooth(): tasoitettu käyrä
+
+```{r esimerkki-C1}
+ggplot(news, aes(age, syst)) +
+  geom_point() +
+  geom_smooth()
+```
+
+### C2 · Suora: method = "lm"
+
+```{r esimerkki-C2}
+ggplot(news, aes(age, syst)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+```
+
+### C3 · Väri ggplot():ssa: oma suora kummallekin ryhmälle
+
+```{r esimerkki-C3}
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+```
+
+### C4 · Väri vain pisteille: yksi yhteinen suora
+
+```{r esimerkki-C4}
+ggplot(news, aes(age, syst)) +
+  geom_point(aes(colour = sex)) +
+  geom_smooth(method = "lm")
+```
+
+### C5 · coord_cartesian(): zoomaus, laskenta ei muutu (pohja: C2)
+
+```{r esimerkki-C5}
+ggplot(news, aes(age, syst)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  coord_cartesian(ylim = c(100, 150))
+```
+
+### C6 · ylim(): varo, poistaa rajojen ulkopuoliset havainnot
+
+```{r esimerkki-C6}
+ggplot(news, aes(age, syst)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  ylim(100, 150)
+```
+
+## Jakaumat
+
+### D1 · Histogrammi: pelkkä x riittää
+
+```{r esimerkki-D1}
+ggplot(news, aes(age)) +
+  geom_histogram()
+```
+
+### D2 · binwidth: yhden pylvään leveys on 5 vuotta
+
+```{r esimerkki-D2}
+ggplot(news, aes(age)) +
+  geom_histogram(binwidth = 5)
+```
+
+### D3 · Pylväille valkoinen reunaviiva
+
+```{r esimerkki-D3}
+ggplot(news, aes(age)) +
+  geom_histogram(binwidth = 5, colour = "white")
+```
+
+### D4 · fill: täyttöväri sukupuolen mukaan
+
+```{r esimerkki-D4}
+ggplot(news, aes(age, fill = sex)) +
+  geom_histogram(binwidth = 5, colour = "white")
+```
+
+### D5 · Tiheyskuvaaja: jakauman muoto
+
+```{r esimerkki-D5}
+ggplot(news, aes(age, fill = sex)) +
+  geom_density()
+```
+
+### D6 · alpha: molemmat jakaumat näkyviin
+
+```{r esimerkki-D6}
+ggplot(news, aes(age, fill = sex)) +
+  geom_density(alpha = 0.4)
+```
+
+## Lukumäärät, osuudet, geom_col ja vaakapylväät
+
+### E1 · geom_bar(): moniko sai lisähappea?
+
+```{r esimerkki-E1}
+ggplot(news, aes(oxygen)) +
+  geom_bar()
+```
+
+### E2 · colour värittää vain reunaviivan
+
+```{r esimerkki-E2}
+ggplot(news, aes(oxygen, colour = outcome)) +
+  geom_bar()
+```
+
+### E3 · fill värittää pylvään
+
+```{r esimerkki-E3}
+ggplot(news, aes(oxygen, fill = outcome)) +
+  geom_bar()
+```
+
+### E4 · position = "fill": osuudet lukumäärien sijaan
+
+```{r esimerkki-E4}
+ggplot(news, aes(oxygen, fill = outcome)) +
+  geom_bar(position = "fill")
+```
+
+### E5 · Sama NEWS-ryhmittäin
+
+```{r esimerkki-E5}
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "fill")
+```
+
+### E6 · position = "dodge": pylväät rinnakkain
+
+```{r esimerkki-E6}
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "dodge")
+```
+
+### K1 · geom_col(): valmiit yhteenvetoarvot
+
+```{r esimerkki-K1}
+risk_pulse <- tibble(
+  risk = factor(
+    c("Low (0-4)", "Medium (5-6)", "High (7+)"),
+    levels = c("Low (0-4)", "Medium (5-6)", "High (7+)")
+  ),
+  median_pulse = c(81.0, 95.5, 104.0)
+)
+
+ggplot(risk_pulse, aes(x = risk, y = median_pulse)) +
+  geom_col() +
+  labs(x = "NEWS risk group", y = "Median heart rate (bpm)")
+```
+
+### K2 · coord_flip(): vaakasuuntainen kuvaaja (toimii mm. laatikkokuviolle ja pylväille)
+
+```{r esimerkki-K2}
+ggplot(news, aes(x = risk, y = pulse)) +
+  geom_boxplot() +
+  coord_flip() +
+  labs(x = "NEWS risk group", y = "Heart rate (bpm)")
+```
+
+## Laatikkokuviot, havainnot ja paneelit
+
+### F1 · geom_boxplot(): syke kuolleilla ja eloonjääneillä
+
+```{r esimerkki-F1}
+ggplot(news, aes(outcome, pulse)) +
+  geom_boxplot()
+```
+
+### F2 · Sama NEWS-ryhmittäin
+
+```{r esimerkki-F2}
+ggplot(news, aes(risk, pulse)) +
+  geom_boxplot()
+```
+
+### F3 · Sama tajunnantason mukaan
+
+```{r esimerkki-F3}
+ggplot(news, aes(avpu, pulse)) +
+  geom_boxplot()
+```
+
+### F4 · Havainnot näkyviin: montako potilasta laatikon takana on?
+
+```{r esimerkki-F4}
+ggplot(news, aes(avpu, pulse)) +
+  geom_boxplot() +
+  geom_jitter(width = 0.2, height = 0)
+```
+
+### H2 · geom_smooth(): käyrä arvioi kuolleiden osuutta
+
+```{r esimerkki-H2}
+ggplot(news, aes(age, died)) +
+  geom_point() +
+  geom_smooth()
+```
+
+### I1 · facet_wrap(): oma paneeli kullekin luokalle
+
+```{r esimerkki-I1}
+ggplot(news, aes(age, syst)) +
+  geom_point() +
+  facet_wrap(vars(risk))
+```
+
+### K3 · facet_wrap() ja scales = "free_y"
+
+```{r esimerkki-K3}
+ggplot(news, aes(age)) +
+  geom_histogram(binwidth = 10, colour = "white", fill = "#0072B2") +
+  facet_wrap(vars(risk), scales = "free_y") +
+  labs(x = "Age (years)", y = "Patients")
+```
+
+### I2 · facet_grid(): rivit ja sarakkeet
+
+```{r esimerkki-I2}
+ggplot(news, aes(age, syst)) +
+  geom_point() +
+  facet_grid(
+    rows = vars(sex),
+    cols = vars(oxygen)
+  )
+```
+
+## Akselit, värit, teemat ja tallennus
+
+### J1 · Lähtökuva
+
+```{r esimerkki-J1}
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  geom_smooth(method = "lm")
+```
+
+### J2 · labs(): akselien nimet
+
+```{r esimerkki-J2}
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(
+    x = "Age (years)",
+    y = "Systolic blood pressure (mmHg)"
+  )
+```
+
+### J3 · labs(): otsikko, selitteen nimi ja lähde
+
+```{r esimerkki-J3}
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(
+    x = "Age (years)",
+    y = "Systolic blood pressure (mmHg)",
+    colour = "Sex",
+    title = "Age and systolic blood pressure",
+    subtitle = "Synthetic hospital data",
+    caption = "Source: NHSRdatasets"
+  )
+```
+
+### J4 · Teema: theme_minimal()
+
+```{r esimerkki-J4}
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(
+    x = "Age (years)",
+    y = "Systolic blood pressure (mmHg)",
+    colour = "Sex",
+    title = "Age and systolic blood pressure",
+    subtitle = "Synthetic hospital data",
+    caption = "Source: NHSRdatasets"
+  ) +
+  theme_minimal()
+```
+
+### J5 · Tallennus: ggsave() tallentaa viimeksi piirretyn kuvan
+
+Komento on mukana ajettavaksi Positronissa; sitä ei suoriteta HTML:n luonnissa.
+
+Tallenna kuva heti sen piirtämisen jälkeen. Sama tiedostonimi korvaa aiemman kuvan.
+
+```{r esimerkki-J5}
+#| eval: false
+ggsave(
+  "age_syst.png",
+  width = 7, height = 5, dpi = 300
+)
+```
+
+### K4 · Akselien välit (breaks) ja prosentit (scales::percent)
+
+```{r esimerkki-K4}
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "fill") +
+  scale_y_continuous(
+    breaks = seq(0, 1, by = 0.25),
+    labels = scales::percent
+  ) +
+  labs(x = "NEWS risk group", y = "Share of patients", fill = "Outcome")
+```
+
+### K4b · Jatkuvan x-akselin numerovälit (breaks)
+
+```{r esimerkki-K4b}
+ggplot(news, aes(age, syst)) +
+  geom_point(alpha = 0.4) +
+  scale_x_continuous(breaks = seq(20, 100, by = 20)) +
+  scale_y_continuous(breaks = seq(60, 220, by = 20)) +
+  labs(x = "Age (years)", y = "Systolic BP (mmHg)")
+```
+
+### K5 · Omat värit nimetyllä vektorilla: Survived vs. Died
+
+```{r esimerkki-K5}
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "fill") +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_manual(
+    values = c("Survived" = "#0072B2", "Died" = "#D55E00")
+  ) +
+  labs(x = "NEWS risk group", y = "Share of patients", fill = "Outcome") +
+  theme_bw()
+```
+
+### J6 · Omat värit: scale_colour_manual() (pohja: J4)
+
+```{r esimerkki-J6}
+ggplot(news, aes(age, syst, colour = sex)) +
+  geom_point() +
+  geom_smooth(method = "lm") +
+  labs(
+    x = "Age (years)",
+    y = "Systolic blood pressure (mmHg)",
+    colour = "Sex",
+    title = "Age and systolic blood pressure",
+    subtitle = "Synthetic hospital data",
+    caption = "Source: NHSRdatasets"
+  ) +
+  theme_minimal() +
+  scale_colour_manual(
+    values = c(
+      Female = "#E69F00",
+      Male = "#0072B2"
+    )
+  )
+```
+
+### J7 · Valmis paletti: scale_fill_brewer() (pohja: E5)
+
+```{r esimerkki-J7}
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "fill") +
+  labs(y = "Proportion") +
+  scale_fill_brewer(palette = "Set2")
+```
+
+### J8 · Luvuille: viridis (pohja: B2)
+
+```{r esimerkki-J8}
+ggplot(news, aes(age, syst, colour = NEWS)) +
+  geom_point() +
+  scale_colour_viridis_c()
+```
+
+### K6 · Mustavalkoinen julkaisukuva: viivatyyppi (linetype)
+
+```{r esimerkki-K6}
+ggplot(news, aes(age, syst, linetype = oxygen)) +
+  geom_point(alpha = 0.12) +
+  geom_smooth(method = "lm", colour = "black", linewidth = 1.2, se = FALSE) +
+  labs(
+    x = "Age (years)",
+    y = "Systolic BP (mmHg)",
+    linetype = "Oxygen"
+  ) +
+  theme_classic()
+```
+
+### K6b · Harmaasävyt pylväskuvaajaan: scale_fill_grey()
+
+```{r esimerkki-K6b}
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "fill", colour = "black") +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_grey(start = 0.85, end = 0.25) +
+  labs(x = "NEWS risk group", y = "Share of patients", fill = "Outcome") +
+  theme_classic()
+```
+
+### K7 · theme()-kerros: valmiit teemat, base_size ja tärkeimmät säädöt
+
+```{r esimerkki-K7}
+ggplot(news, aes(risk, fill = outcome)) +
+  geom_bar(position = "fill") +
+  labs(title = "NEWS-riskiluokat") +
+  theme_bw(base_size = 13) +                             # valkoinen pohjateema, perusfonttikoko 13 pt
+  theme(
+    legend.position = "bottom",                          # siirtää selitteen kuvaajan alapuolelle
+    axis.text.x = element_text(angle = 20, hjust = 1),   # kallistaa x-akselin tekstit 20°; hjust = 1 tasaa oikean reunan jakoviivaan
+    plot.title = element_text(face = "bold"),            # lihavoi kuvaajan pääotsikon
+    panel.grid.minor = element_blank()                   # poistaa ohuet apuruudukkoviivat
+  )
+```
+
+### K9 · ggsave(): tallennus muuttujaan tallennetusta kuvasta
+
+Komento on mukana ajettavaksi Positronissa; sitä ei suoriteta HTML:n luonnissa.
+
+```{r esimerkki-K9}
+#| eval: false
+p_kuva <- ggplot(news, aes(age, syst)) +  # tallennetaan yksinkertainen kuvaaja muuttujaan
+  geom_point() +
+  theme_bw()
+
+ggsave(
+  "figure1_ika_verenpaine.png",  # tiedostonimi (pääte määrää muodon: .png, .pdf, .tiff)
+  plot = p_kuva,                 # mikä muuttujaan tallennettu kuvaaja tallennetaan
+  width = 16,                    # kuvan leveys
+  height = 10,                   # kuvan korkeus
+  units = "cm",                  # mittojen yksikkö ("cm", "mm" tai "in")
+  dpi = 300,                     # tarkkuus (300 dpi riittää yleensä värikuville)
+  bg = "white"                   # valkoinen tausta (estää läpinäkyvän taustan)
+)
+
+ggsave(
+  "figure1_ika_verenpaine.pdf",  # .pdf-pääte tallentaa vektorikuvana
+  plot = p_kuva,                 # sama muuttujaan tallennettu kuvaaja
+  width = 16,                    # kuvan leveys
+  height = 10,                   # kuvan korkeus
+  units = "cm"                   # mittojen yksikkö
+)
+```
+
+## Harjoitusten mallivastaukset
+
+### T1 · Ikä ja syke, väri = lisähappi
+
+```{r esimerkki-T1}
+ggplot(news, aes(age, pulse, colour = oxygen)) +
+  geom_point()
+```
+
+### T2 · Diastolisen verenpaineen jakauma
+
+```{r esimerkki-T2}
+ggplot(news, aes(dias)) +
+  geom_histogram(binwidth = 5)
+```
+
+### T3 · Lämpötila NEWS-ryhmittäin
+
+```{r esimerkki-T3}
+ggplot(news, aes(risk, temp)) +
+  geom_boxplot()
+```
+
+### T4 · Kuolleiden osuus tajunnantason mukaan
+
+```{r esimerkki-T4}
+ggplot(news, aes(avpu, fill = outcome)) +
+  geom_bar(position = "fill")
+```
+
+### T5 · Oma viimeistelty kuva
+
+```{r esimerkki-T5}
+ggplot(news, aes(age, fill = outcome)) +
+  geom_density(alpha = 0.4) +
+  labs(
+    x = "Age (years)",
+    y = "Density",
+    fill = "Outcome",
+    title = "Age distribution by outcome",
+    subtitle = "Synthetic teaching data"
+  ) +
+  theme_minimal()
+```
+
+### T5b · ...ja tallennus
+
+Komento on mukana ajettavaksi Positronissa; sitä ei suoriteta HTML:n luonnissa.
+
+Tallenna kuva heti sen piirtämisen jälkeen. Sama tiedostonimi korvaa aiemman kuvan.
+
+```{r esimerkki-T5b}
+#| eval: false
+ggsave(
+  "age_distribution.png",
+  width = 7, height = 5, dpi = 300
+)
+```
+
+## Arvaa koodi
+
+### Q1 · Ikäjakauma
+
+```{r esimerkki-Q1}
+ggplot(news, aes(age)) +
+  geom_histogram(binwidth = 10)
+```
+
+### Q2 · Tajunnantason luokat
+
+```{r esimerkki-Q2}
+ggplot(news, aes(avpu)) +
+  geom_bar()
+```
+
+### Q3 · Hengitystaajuus ja happisaturaatio
+
+```{r esimerkki-Q3}
+ggplot(news, aes(resp, sat)) +
+  geom_point(alpha = 0.2)
+```
+
+### Q4 · NEWS kuolleilla ja eloonjääneillä
+
+```{r esimerkki-Q4}
+ggplot(news, aes(outcome, NEWS)) +
+  geom_boxplot()
+```
+
+### Q5 · NEWS-ryhmät ja lisähappi
+
+```{r esimerkki-Q5}
+ggplot(news, aes(risk, fill = oxygen)) +
+  geom_bar()
+```
+
+### Q6 · Lämpötilan jakauma
+
+```{r esimerkki-Q6}
+ggplot(news, aes(temp, fill = outcome)) +
+  geom_density(alpha = 0.5)
+```
+
+### Q7 · Syke ja verenpaine
+
+```{r esimerkki-Q7}
+ggplot(news, aes(pulse, syst, colour = NEWS)) +
+  geom_point()
+```
+
+### Q8 · Saturaatio ilman lisähappea ja lisähapella
+
+```{r esimerkki-Q8}
+ggplot(news, aes(sat)) +
+  geom_bar() +
+  facet_wrap(vars(oxygen))
+```
+
+### Q9 · Ikä ja NEWS sukupuolittain
+
+```{r esimerkki-Q9}
+ggplot(news, aes(age, NEWS)) +
+  geom_jitter(alpha = 0.3) +
+  facet_wrap(vars(sex))
+```
+
+### Q10 · Viimeistelty kuva
+
+```{r esimerkki-Q10}
+ggplot(news, aes(NEWS, fill = outcome)) +
+  geom_bar() +
+  labs(
+    x = "NEWS",
+    y = "Patients",
+    fill = "Outcome"
+  ) +
+  theme_minimal()
+```
+
+## Muista
+
+- Plus kuuluu edellisen rivin loppuun. Konsolin `+` tarkoittaa keskeneräistä komentoa.
+- `aes()` liittää muuttujan kuvan ominaisuuteen. Kiinteä väri annetaan sen ulkopuolella.
+- `colour` värittää viivan/pisteen, `fill` pinnan.
+- Tarkista ryhmäkoot. Tiheyskuvien pinta-alat ovat 1, eivät potilasmääriä.
+- Käyrä 0/1-vasteelle ei ole automaattisesti logistinen malli.
+- Säilytä oma Quarto-muistikirjasi. Tämä dokumentti on erillinen esimerkkikooste.
+
+## Toistettavuus
+
+```{r}
+#| code-fold: true
+#| code-summary: "R ja pakettiversiot"
+sessionInfo()
+```

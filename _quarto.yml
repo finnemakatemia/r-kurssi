@@ -13,7 +13,7 @@ shortcodes:
 
 # Vapautetut päivät: ohjaa aloitussivujen ja latausten näkyvyyttä.
 julkaistu:
-  paiva1: false
+  paiva1: true
 
 book:
   title: "Käytännönläheinen R kliinikolle"
@@ -27,6 +27,12 @@ book:
     - part: "Päivä 1 · Työympäristö ja kuvaajat"
       chapters:
         - paiva1/index.qmd
+        - paiva1/tyoymparisto.qmd
+        - paiva1/aineisto.qmd
+        - paiva1/ensimmainen-kuvaaja.qmd
+        - paiva1/jakaumat-ja-ryhmat.qmd
+        - paiva1/viimeistely.qmd
+        - paiva1/kertaus.qmd
         - paiva1/koodiesimerkit.qmd
     - part: "Seuraavat päivät"
       chapters:
