@@ -35,6 +35,25 @@ local function sekunnit(kohdat)
 end
 
 return {
+  -- Aikaleimalinkki tekstin sisällä (Videot-sivu): {{< aikaleima paiva1-osa1 "11:56" >}}
+  ["aikaleima"] = function(args, kwargs, meta)
+    local avain = pandoc.utils.stringify(args[1])
+    local kohta = args[2] and pandoc.utils.stringify(args[2]) or ""
+    local arvo = ""
+    if meta.videot and meta.videot[avain] then
+      arvo = pandoc.utils.stringify(meta.videot[avain])
+    end
+    local id = tunniste(arvo)
+    if id then
+      local href = "https://www.youtube.com/watch?v=" .. id
+      local alku = sekunnit(kohta)
+      if alku then href = href .. "&amp;t=" .. alku .. "s" end
+      return pandoc.RawInline("html", '<a class="aikaleima" href="' .. href ..
+        '" target="_blank" rel="noopener" title="Avaa video tästä kohdasta">▶ ' .. escape_html(kohta) .. "</a>")
+    end
+    return pandoc.RawInline("html", '<span class="aikaleima">' .. escape_html(kohta) .. "</span>")
+  end,
+
   ["videokohta"] = function(args, kwargs, meta)
     local avain = pandoc.utils.stringify(args[1])
     local kohdat = kwargs["kohdat"] and pandoc.utils.stringify(kwargs["kohdat"]) or ""

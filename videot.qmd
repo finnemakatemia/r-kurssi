@@ -1,0 +1,74 @@
+# Kaikki videot {#videot}
+
+Tälle sivulle on koottu kurssin videot katselujärjestyksessä. Aikaleima avaa videon YouTubessa suoraan kyseisestä kohdasta, ja oppikirjan linkki vie osioon, jossa sama asia on kirjoitettu auki koodeineen. Samat videot ovat myös YouTuben [soittolistana](https://www.youtube.com/playlist?list=PLHa1bk0KZtd8).
+
+## Ennen kurssia
+
+### Ennakkovideo: miksi R ja asennukset
+
+{{< kurssivideo ennakkovideo >}}
+
+::: {.videosisalto}
+-   {{< aikaleima ennakkovideo "00:00" >}} Miksi R kannattaa opetella
+-   {{< aikaleima ennakkovideo "07:50" >}} Asennukset: R, Positron, paketit ja ensimmäinen Quarto-dokumentti → [Asenna R ja Positron](ennen-kurssia.qmd#asenna-r-ja-positron) · [Asenna paketit](ennen-kurssia.qmd#asenna-paketit) · [Tee ensimmäinen Quarto-dokumentti](ennen-kurssia.qmd#tee-ensimmäinen-quarto-dokumentti)
+:::
+
+## Päivä 1 · Työympäristö ja kuvaajat
+
+### Osa 1: Positron, Quarto ja R:n perusteet
+
+{{< kurssivideo paiva1-osa1 >}}
+
+::: {.videosisalto}
+-   {{< aikaleima paiva1-osa1 "00:00" >}} Kurssisivu, muistikirja ja kurssin tavoitteet → [Päivä 1: aloita tästä](paiva1/index.qmd#kurssin-tavoite-ja-päivän-ohjelma)
+-   {{< aikaleima paiva1-osa1 "11:56" >}} R, CRAN ja Positron → [Työympäristö: R ja Positron](paiva1/tyoymparisto.qmd#r-ja-positron)
+-   {{< aikaleima paiva1-osa1 "16:32" >}} Positronin käyttöliittymä → [Työympäristö: Positronin käyttöliittymä](paiva1/tyoymparisto.qmd#positronin-käyttöliittymä)
+-   {{< aikaleima paiva1-osa1 "24:03" >}} Muuttujat, vektorit ja funktiot → [Työympäristö: Konsoli laskimena](paiva1/tyoymparisto.qmd#konsoli-laskimena)
+-   {{< aikaleima paiva1-osa1 "34:20" >}} Valmistelusolu, paketit ja Data Explorer → [Aineisto: Valmistelu ja muuttujat](paiva1/aineisto.qmd#valmistelu-ja-muuttujat) · [Työympäristö: Paketit ja ::-merkintä](paiva1/tyoymparisto.qmd#paketit-ja--merkintä)
+-   {{< aikaleima paiva1-osa1 "45:48" >}} Koodin ajaminen, pikanäppäimet ja Quarto → [Työympäristö: Quarto-dokumentti](paiva1/tyoymparisto.qmd#quarto-dokumentti-koodi-ja-muistiinpanot-talteen)
+-   {{< aikaleima paiva1-osa1 "59:26" >}} Preview ja Visual Editor → [Työympäristö: Text Editor vs. Visual Editor](paiva1/tyoymparisto.qmd#text-editor-vs.-quarto-visual-editor)
+-   {{< aikaleima paiva1-osa1 "1:02:37" >}} NEWS-aineisto ja muuttujatyypit → [Aineisto: Päivän aineisto](paiva1/aineisto.qmd#päivän-aineisto)
+:::
+
+### Osa 2: Visualisointi ja ggplot2
+
+{{< kurssivideo paiva1-osa2 >}}
+
+::: {.videosisalto}
+-   {{< aikaleima paiva1-osa2 "00:00" >}} Miksi aineisto kannattaa piirtää → [Aineisto: Miksi aineisto piirretään?](paiva1/aineisto.qmd#miksi-aineisto-piirretään)
+-   {{< aikaleima paiva1-osa2 "05:40" >}} Kuvaajan kielioppi: data, aes() ja geom → [Ensimmäinen kuvaaja: Kuvaajan kielioppi](paiva1/ensimmainen-kuvaaja.qmd#kuvaajan-kielioppi)
+-   {{< aikaleima paiva1-osa2 "17:05" >}} Väri, läpinäkyvyys ja sovituskäyrä → [Ensimmäinen kuvaaja: Väri ja muut estetiikat](paiva1/ensimmainen-kuvaaja.qmd#väri-ja-muut-estetiikat)
+-   {{< aikaleima paiva1-osa2 "22:01" >}} Missä aes() on, siellä se vaikuttaa → [Ensimmäinen kuvaaja: aes()-periytyminen](paiva1/ensimmainen-kuvaaja.qmd#missä-aes-on-siellä-se-vaikuttaa)
+-   {{< aikaleima paiva1-osa2 "28:40" >}} Histogrammi ja tiheyskuvaaja → [Jakaumat ja ryhmät: Yhden luvun jakauma](paiva1/jakaumat-ja-ryhmat.qmd#yhden-luvun-jakauma)
+-   {{< aikaleima paiva1-osa2 "36:16" >}} Teemat ja pylväsdiagrammit → [Jakaumat ja ryhmät: Lukumäärät, osuudet ja valmiit arvot](paiva1/jakaumat-ja-ryhmat.qmd#lukumäärät-osuudet-ja-valmiit-arvot)
+-   {{< aikaleima paiva1-osa2 "43:39" >}} Laatikkokuvio ja jitter → [Jakaumat ja ryhmät: Laatikkokuvio](paiva1/jakaumat-ja-ryhmat.qmd#luku-ryhmittäin-laatikkokuvio)
+-   {{< aikaleima paiva1-osa2 "49:36" >}} labs(), pohjateema ja ggsave() → [Viimeistely ja tallennus](paiva1/viimeistely.qmd#lähtökuva)
+-   {{< aikaleima paiva1-osa2 "57:13" >}} Arvaa koodi -kertauspeli → [Kertaus: Näin harjoittelet](paiva1/kertaus.qmd#näin-harjoittelet)
+-   {{< aikaleima paiva1-osa2 "1:04:14" >}} Mistä apua ja yhteenveto → [Kertaus: Mistä apua?](paiva1/kertaus.qmd#mistä-apua)
+:::
+
+### Osa 3: ggplot2-jatko – paneelit, asteikot ja värit
+
+{{< kurssivideo paiva1-osa3 >}}
+
+::: {.videosisalto}
+-   {{< aikaleima paiva1-osa3 "00:00" >}} Rinnakkaiset pylväät: position = "dodge" → [Jakaumat ja ryhmät: Osuudet ja rinnakkaiset pylväät](paiva1/jakaumat-ja-ryhmat.qmd#osuudet-ja-rinnakkaiset-pylväät)
+-   {{< aikaleima paiva1-osa3 "00:40" >}} geom_bar() vs. geom_col() → [Jakaumat ja ryhmät: geom_bar() vs. geom_col()](paiva1/jakaumat-ja-ryhmat.qmd#geom_bar-vs.-geom_col)
+-   {{< aikaleima paiva1-osa3 "01:20" >}} Vaakasuuntainen kuvaaja: coord_flip() → [Jakaumat ja ryhmät: Vaakasuuntainen kuvaaja](paiva1/jakaumat-ja-ryhmat.qmd#vaakasuuntainen-kuvaaja-coord_flip-tai-xy-vaihto)
+-   {{< aikaleima paiva1-osa3 "02:08" >}} Geomigalleria ja R Graph Gallery → [Jakaumat ja ryhmät: Lisää kuvaajatyyppejä](paiva1/jakaumat-ja-ryhmat.qmd#lisää-kuvaajatyyppejä-geomigalleria)
+-   {{< aikaleima paiva1-osa3 "03:00" >}} Paneelit: facet_wrap(), free_y ja facet_grid() → [Jakaumat ja ryhmät: Paneelit](paiva1/jakaumat-ja-ryhmat.qmd#paneelit-fasetointi)
+-   {{< aikaleima paiva1-osa3 "07:09" >}} Asteikkofunktioiden logiikka → [Viimeistely: Asteikkofunktioiden logiikka](paiva1/viimeistely.qmd#asteikkofunktioiden-logiikka-scale_estetiikka_tyyppi)
+-   {{< aikaleima paiva1-osa3 "07:58" >}} Akselien numerovälit ja prosentit → [Viimeistely: Akselien numerovälit ja prosentit](paiva1/viimeistely.qmd#akselien-numerovälit-ja-prosentit)
+-   {{< aikaleima paiva1-osa3 "10:02" >}} Zoomaus: ylim() vs. coord_cartesian() → [Ensimmäinen kuvaaja: Zoomaus](paiva1/ensimmainen-kuvaaja.qmd#zoomaus)
+-   {{< aikaleima paiva1-osa3 "11:49" >}} Värit nimellä, HEX- ja RGB-koodilla → [Viimeistely: Värit](paiva1/viimeistely.qmd#värit)
+-   {{< aikaleima paiva1-osa3 "13:43" >}} Omat värit: scale_fill_manual() → [Viimeistely: Omat värit nimetyllä vektorilla](paiva1/viimeistely.qmd#omat-värit-nimetyllä-vektorilla)
+-   {{< aikaleima paiva1-osa3 "14:48" >}} Värisokeaystävälliset paletit: RColorBrewer ja viridis → [Viimeistely: Valmiit paletit](paiva1/viimeistely.qmd#valmiit-värisokeaystävälliset-paletit-käyttötarkoituksen-mukaan)
+-   {{< aikaleima paiva1-osa3 "18:56" >}} Mustavalkoiset kuvat: shape, linetype ja scale_fill_grey() → [Viimeistely: Mustavalkoiset julkaisukuvat](paiva1/viimeistely.qmd#mustavalkoiset-julkaisukuvat)
+-   {{< aikaleima paiva1-osa3 "20:32" >}} Teemat: base_size ja theme() → [Viimeistely: Teemat ja theme()-kerros](paiva1/viimeistely.qmd#teemat)
+-   {{< aikaleima paiva1-osa3 "23:39" >}} Tallennus: ggsave() ja vektoriformaatit → [Viimeistely: Tallennus](paiva1/viimeistely.qmd#tallennus)
+-   {{< aikaleima paiva1-osa3 "25:26" >}} Koko aineisto yhdellä komennolla: skimr → [Aineisto: skimr](paiva1/aineisto.qmd#koko-aineisto-yhdellä-komennolla-skimr)
+:::
+
+Seuraavien päivien videot lisätään tälle sivulle sitä mukaa kuin ne julkaistaan.
+
+<!-- Luotu automaattisesti kirjan lähteistä. Muutokset tehdään lähdetiedostoon. -->

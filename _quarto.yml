@@ -21,6 +21,7 @@ book:
   author: "Anssi Saviluoto"
   chapters:
     - index.qmd
+    - videot.qmd
     - part: "Ennen kurssia"
       chapters:
         - ennen-kurssia.qmd
